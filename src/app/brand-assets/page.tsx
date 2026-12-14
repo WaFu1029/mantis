@@ -8,6 +8,10 @@ export const metadata: Metadata = {
 
 const WORDMARK = { width: 795, height: 192 };
 
+// Files in public/ need the base path when the site is served from a
+// subfolder (the GitHub Pages copy lives under /mantis).
+const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 // Sampled down the rendered swatch: brand blue at the top, then the three
 // points where the sunset turns violet, rose, and amber.
 const GRADIENT_STOPS: GradientStop[] = [
@@ -137,16 +141,16 @@ export default function BrandAssetsPage() {
         <div className="flex flex-col gap-6">
           <div className="grid gap-6 sm:grid-cols-2">
             <GlyphTile
-              src="/brand/mantis-mark-white.svg"
+              src={asset("/brand/mantis-mark-white.svg")}
               alt="Mantis mark, white"
-              href="/brand/mantis-mark-white.svg"
+              href={asset("/brand/mantis-mark-white.svg")}
               fileLabel="the white mark as SVG"
               tone="dark"
             />
             <GlyphTile
-              src="/brand/mantis-mark-glyph-blue.svg"
+              src={asset("/brand/mantis-mark-glyph-blue.svg")}
               alt="Mantis mark, brand blue"
-              href="/brand/mantis-mark-glyph-blue.svg"
+              href={asset("/brand/mantis-mark-glyph-blue.svg")}
               fileLabel="the blue mark as SVG"
               tone="light"
               className="bg-white"
@@ -155,13 +159,13 @@ export default function BrandAssetsPage() {
 
           <div className="group relative flex items-center justify-center px-8 py-12">
             <Image
-              src="/brand/mantis-wordmark-white.png"
+              src={asset("/brand/mantis-wordmark-white.png")}
               alt="Mantis wordmark, white"
               {...WORDMARK}
               className="h-auto w-full max-w-[420px]"
             />
             <DownloadHover
-              href="/brand/mantis-wordmark-white.png"
+              href={asset("/brand/mantis-wordmark-white.png")}
               fileLabel="the white wordmark as PNG"
               tone="dark"
             />
@@ -169,13 +173,13 @@ export default function BrandAssetsPage() {
 
           <div className="group relative flex items-center justify-center bg-white px-8 py-12">
             <Image
-              src="/brand/mantis-wordmark-blue.png"
+              src={asset("/brand/mantis-wordmark-blue.png")}
               alt="Mantis wordmark, brand blue"
               {...WORDMARK}
               className="h-auto w-full max-w-[420px]"
             />
             <DownloadHover
-              href="/brand/mantis-wordmark-blue.png"
+              href={asset("/brand/mantis-wordmark-blue.png")}
               fileLabel="the blue wordmark as PNG"
               tone="light"
             />
