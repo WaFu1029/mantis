@@ -43,7 +43,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           role="note"
           className="fixed inset-x-0 bottom-0 z-50 bg-neutral-950 px-4 py-2 text-center text-[13px] font-medium text-white"
         >
-          Unofficial redesign concept by Warren Fu. Not affiliated with Mantis Biotech.
+          Unofficial redesign concept by Warren Fu. Not affiliated with Mantis Biotech.{" "}
+          <a
+            href="https://mantisbiotech.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            See the original here
+          </a>
+          .
         </p>
       </body>
     </html>
