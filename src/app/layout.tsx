@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col pb-10">
         <div className="flex min-h-dvh flex-col bg-white px-4 sm:px-8">
           <SiteHeader />
           {children}
@@ -38,6 +38,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <PixelWordmark />
           <SiteFooter className="mt-12 sm:mt-16" />
         </div>
+        {/* This is a redesign concept, not Mantis Biotech's real site. */}
+        <p
+          role="note"
+          className="fixed inset-x-0 bottom-0 z-50 bg-neutral-950 px-4 py-2 text-center text-[13px] font-medium text-white"
+        >
+          Unofficial redesign concept by Warren Fu. Not affiliated with Mantis Biotech.
+        </p>
       </body>
     </html>
   );
