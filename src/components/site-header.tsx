@@ -11,19 +11,19 @@ const focusClass =
 export function SiteHeader() {
   return (
     <header className="relative z-20 flex h-(--header-height) shrink-0 items-center justify-center px-4 sm:px-8">
-      <div className="flex h-12 w-full items-center justify-between rounded-[8px] bg-ink pr-1.5 pl-2.5 md:w-auto md:justify-start">
+      <div className="flex h-12 w-full items-center justify-between rounded-[8px] bg-ink px-1.5 md:w-auto md:justify-start">
         <Link
           href="/"
-          className={`flex shrink-0 items-center gap-2 rounded-[5px] ${focusClass}`}
+          className={`flex shrink-0 items-center gap-2.5 rounded-[5px] ${focusClass}`}
         >
           <Image
             src={markBlue}
             alt=""
-            width={28}
-            height={28}
-            className="size-7 rounded-[5px]"
+            width={36}
+            height={36}
+            className="size-9 rounded-[5px]"
           />
-          <Image src={wordmark} alt="Mantis" className="h-3.5 w-auto" />
+          <Image src={wordmark} alt="Mantis" className="h-4 w-auto" />
         </Link>
 
         <SiteNav className="ml-8 hidden md:block" />
