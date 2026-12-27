@@ -3,14 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import markBlue from "@/assets/mark-blue.svg";
 import wordmark from "@/assets/wordmark-white.png";
-
-const navLinks = [
-  { label: "Vision", href: "/#vision" },
-  { label: "Open Roles", href: "/open-roles" },
-  { label: "Manifesto", href: "/manifesto" },
-  { label: "Brand Assets", href: "/brand-assets" },
-  { label: "Apply", href: "/apply" },
-];
+import { SiteNav } from "@/components/site-nav";
 
 const focusClass =
   "outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
@@ -18,7 +11,7 @@ const focusClass =
 export function SiteHeader() {
   return (
     <header className="flex h-(--header-height) shrink-0 items-center justify-center">
-      <div className="flex h-16 w-full items-center justify-between rounded-[10px] bg-ink pr-2 pl-3 lg:w-auto lg:justify-start">
+      <div className="flex h-16 w-full items-center justify-between rounded-[10px] bg-ink pr-2 pl-3 md:w-auto md:justify-start">
         <Link
           href="/"
           className={`flex shrink-0 items-center gap-3 rounded-[6px] ${focusClass}`}
@@ -33,24 +26,11 @@ export function SiteHeader() {
           <Image src={wordmark} alt="Mantis" className="h-[18px] w-auto" />
         </Link>
 
-        <nav
-          aria-label="Main"
-          className="ml-12 hidden items-center gap-10 lg:flex"
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`rounded-[4px] font-medium whitespace-nowrap text-white transition-colors hover:text-white/70 ${focusClass}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <SiteNav className="ml-12 hidden md:block" />
 
         <Link
           href="/demo"
-          className={`group inline-flex h-12 items-center gap-3 rounded-[6px] bg-brand px-5 font-medium whitespace-nowrap text-white transition-colors hover:bg-brand/85 lg:ml-12 ${focusClass}`}
+          className={`group inline-flex h-12 items-center gap-3 rounded-[6px] bg-brand px-5 font-medium whitespace-nowrap text-white transition-colors hover:bg-brand/85 md:ml-12 ${focusClass}`}
         >
           Book a demo
           <ArrowRight
