@@ -198,10 +198,11 @@ export function AsciiSkull({ className }: { className?: string }) {
     const color = getComputedStyle(canvas).color;
     // The marks carry the image; dots and pluses are texture around them, so
     // the marks are drawn at full strength and the rest stays dimmer.
-    const markColor = color.replace(
-      /^rgba?\(([^)]+?)(?:,\s*[\d.]+)?\)$/,
-      (_match, channels) => `rgb(${channels})`,
-    );
+    // Browsers report the color as either "rgba(r, g, b, a)" or, for Tailwind's
+    // color-mix opacities, "oklab(l a b / a)", so drop the alpha from both.
+    const markColor = color
+      .replace(/^rgba\((.+),[^,]+\)$/, "rgb($1)")
+      .replace(/\s*\/[^/]+\)$/, ")");
     const mark = makeMarkTile(dpr, markColor);
 
     drawRef.current = () => {
