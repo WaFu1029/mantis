@@ -21,7 +21,7 @@ export function SiteNav({ className }: { className?: string }) {
         <NavigationMenu.Item>
           <NavigationMenu.Link
             render={<Link href="/#vision" />}
-            className={itemClass}
+            className={cn(itemClass, "block")}
           >
             Vision
           </NavigationMenu.Link>
