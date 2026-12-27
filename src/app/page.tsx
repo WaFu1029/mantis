@@ -6,7 +6,7 @@ import { VisionSection } from "@/components/vision-section";
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
-      <section className="relative flex min-h-[calc(100dvh-3rem)] flex-col overflow-hidden bg-brand px-6 pt-[10vh] pb-10 sm:min-h-[calc(100dvh-3.5rem)] sm:px-12">
+      <section className="relative flex min-h-[calc(100dvh-var(--header-height))] flex-col overflow-hidden bg-brand px-6 pt-[10vh] pb-10 sm:px-12">
         <BackedBy className="relative z-10 mb-3 sm:mb-4" />
         <h1 className="relative z-10 text-[clamp(1.9rem,7.6vw,8rem)] leading-[1.02] font-medium tracking-[-0.035em] text-white">
           <span className="block whitespace-nowrap">Predictive models of</span>

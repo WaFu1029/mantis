@@ -1,57 +1,62 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import markBlue from "@/assets/mark-blue.svg";
-import wordmark from "@/assets/wordmark-dark.png";
+import wordmark from "@/assets/wordmark-white.png";
 
 const navLinks = [
   { label: "Vision", href: "/#vision" },
   { label: "Open Roles", href: "/open-roles" },
   { label: "Manifesto", href: "/manifesto" },
   { label: "Brand Assets", href: "/brand-assets" },
+  { label: "Apply", href: "/apply" },
 ];
+
+const focusClass =
+  "outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950";
 
 export function SiteHeader() {
   return (
-    <header className="grid h-12 shrink-0 grid-cols-[1fr_auto_1fr] items-center sm:h-14">
-      <Link href="/" className="flex items-center gap-2.5 justify-self-start">
-        <Image
-          src={markBlue}
-          alt=""
-          width={32}
-          height={32}
-          className="size-6 sm:size-7"
-        />
-        <Image
-          src={wordmark}
-          alt="Mantis"
-          className="h-[13px] w-auto sm:h-[15px]"
-        />
-      </Link>
+    <header className="flex h-(--header-height) shrink-0 items-center justify-center">
+      <div className="flex h-16 w-full items-center justify-between rounded-[10px] bg-neutral-950 pr-2 pl-3 lg:w-auto lg:justify-start">
+        <Link
+          href="/"
+          className={`flex shrink-0 items-center gap-3 rounded-[6px] ${focusClass}`}
+        >
+          <Image
+            src={markBlue}
+            alt=""
+            width={40}
+            height={40}
+            className="size-10 rounded-[6px]"
+          />
+          <Image src={wordmark} alt="Mantis" className="h-[18px] w-auto" />
+        </Link>
 
-      <nav aria-label="Main" className="hidden items-center gap-10 md:flex lg:gap-12">
-        {navLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className="text-[15px] text-neutral-800 transition-colors hover:text-brand"
-          >
-            {link.label}
-          </Link>
-        ))}
-      </nav>
+        <nav
+          aria-label="Main"
+          className="ml-12 hidden items-center gap-10 lg:flex"
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`rounded-[4px] font-medium whitespace-nowrap text-white transition-colors hover:text-white/70 ${focusClass}`}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-      <div className="col-start-3 flex items-center gap-2 justify-self-end sm:gap-3">
         <Link
           href="/demo"
-          className="hidden h-8 items-center rounded-[4px] bg-neutral-900 px-4 text-[15px] font-medium text-white transition-colors hover:bg-neutral-800 sm:inline-flex sm:h-9 sm:px-5"
+          className={`group inline-flex h-12 items-center gap-3 rounded-[6px] bg-brand px-5 font-medium whitespace-nowrap text-white transition-colors hover:bg-brand/85 lg:ml-12 ${focusClass}`}
         >
           Book a demo
-        </Link>
-        <Link
-          href="/apply"
-          className="inline-flex h-8 items-center rounded-[4px] bg-brand px-4 text-[15px] font-medium text-white transition-colors hover:bg-brand/90 sm:h-9 sm:px-5"
-        >
-          Apply
+          <ArrowRight
+            aria-hidden
+            className="size-[18px] transition-transform group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     </header>
