@@ -6,6 +6,7 @@
 
 @theme inline {
   --color-brand: #3763c8;
+  --color-ink: #1a181d;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -50,6 +51,7 @@
 }
 
 :root {
+  --header-height: 6rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
