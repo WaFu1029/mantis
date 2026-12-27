@@ -13,12 +13,12 @@ const navLinks = [
 ];
 
 const focusClass =
-  "outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950";
+  "outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
 
 export function SiteHeader() {
   return (
     <header className="flex h-(--header-height) shrink-0 items-center justify-center">
-      <div className="flex h-16 w-full items-center justify-between rounded-[10px] bg-neutral-950 pr-2 pl-3 lg:w-auto lg:justify-start">
+      <div className="flex h-16 w-full items-center justify-between rounded-[10px] bg-ink pr-2 pl-3 lg:w-auto lg:justify-start">
         <Link
           href="/"
           className={`flex shrink-0 items-center gap-3 rounded-[6px] ${focusClass}`}
