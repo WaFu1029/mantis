@@ -14,7 +14,7 @@ const sectionLabelClass =
 
 export default function ApplyPage() {
   return (
-    <main className="flex flex-1 flex-col bg-white px-6 pt-[8vh] pb-24 sm:px-12">
+    <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
       <div className="mx-auto w-full max-w-3xl">
         <h1 className="text-4xl font-semibold tracking-tight text-neutral-950 sm:text-5xl">
           Show us the numbers.

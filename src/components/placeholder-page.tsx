@@ -6,7 +6,7 @@ export function PlaceholderPage({
   eyebrow?: string;
 }) {
   return (
-    <main className="flex flex-1 flex-col bg-white px-6 pt-10 pb-10 sm:px-12">
+    <main className="flex flex-1 flex-col bg-white px-10 pt-10 pb-10 sm:px-20">
       {eyebrow ? (
         <p className="text-sm font-medium tracking-wide text-neutral-500 uppercase">
           {eyebrow}

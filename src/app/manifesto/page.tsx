@@ -43,7 +43,7 @@ function Journal({ children }: { children: React.ReactNode }) {
 
 export default function ManifestoPage() {
   return (
-    <main className="flex flex-1 flex-col bg-white px-6 pt-[8vh] pb-24 sm:px-12">
+    <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
       <article className="mx-auto w-full max-w-3xl">
         <p className={labelClass}>Mantis Biotech — July 2026</p>
         <h1 className="mt-4 text-5xl font-semibold tracking-tight text-neutral-950 sm:text-7xl">

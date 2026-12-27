@@ -24,7 +24,7 @@ const COMPANY_TYPES = [
 
 export default function DemoPage() {
   return (
-    <main className="flex flex-1 flex-col bg-white pt-[8vh] pb-24">
+    <main className="flex flex-1 flex-col bg-white px-4 pt-[8vh] pb-24 sm:px-8">
       <div className="mx-auto w-full max-w-3xl">
         <h1 className="text-4xl font-semibold tracking-tight text-neutral-950 sm:text-5xl">
           See what we can do.
