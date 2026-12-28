@@ -1,37 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
   title: "Open Roles",
   description:
     "Mantis is hiring its first commercial person in New York, under whichever of four titles fits you best.",
 };
-
-// Roles and terms come from Mantis's own careers page, which is also where
-// applications go. Check them against it when that page changes.
-const APPLY_URL = "https://mantisbiotech.com/careers.html#apply";
-
-const ROLES = [
-  {
-    title: "Medical Sales Representative",
-    description:
-      "For the seller who runs the whole cycle. You understand clinical buyers and hospital procurement, and you can keep a technical product moving through a long sale.",
-  },
-  {
-    title: "Account Executive",
-    description:
-      "For the seller who owns named accounts from start to finish. You close the first contract, run the onboarding, and grow the account from there.",
-  },
-  {
-    title: "Growth Lead",
-    description:
-      "For the person who would rather build the pipeline. You work out which segments to pursue, open the channels, and bring in the first meetings.",
-  },
-  {
-    title: "Account Executive & Growth",
-    description:
-      "For the person who wants all of it, which is the closest description of the job. You find the business, close it, and look after the account through renewal.",
-  },
-];
 
 const DUTIES = [
   "Build, qualify, and forecast the sales pipeline.",
@@ -109,15 +84,13 @@ export default function OpenRolesPage() {
               </div>
               <div className="max-w-2xl">
                 <p className={bodyClass}>{role.description}</p>
-                <a
-                  href={APPLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Apply as ${role.title} on mantisbiotech.com`}
+                <Link
+                  href={`/apply?role=${role.slug}`}
+                  aria-label={`Apply as ${role.title}`}
                   className="mt-5 inline-block rounded-[4px] bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Apply
-                </a>
+                </Link>
               </div>
             </li>
           ))}
