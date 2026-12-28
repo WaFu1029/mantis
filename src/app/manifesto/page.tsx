@@ -133,7 +133,10 @@ function Cite({ n }: { n: number }) {
 export default function ManifestoPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
-      <article className="mx-auto grid w-full max-w-3xl lg:max-w-[65rem] lg:grid-cols-[12rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+      {/* The contents sit at the page's left margin. The first column pushes the
+          text to just right of center, and never gets narrower than the contents
+          plus a gap. */}
+      <article className="mx-auto grid w-full max-w-3xl lg:max-w-none lg:grid-cols-[max(16rem,50%-16.5rem)_minmax(0,48rem)] lg:grid-rows-[auto_1fr]">
         <header className="lg:col-start-2">
           <h1 className="font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
             Manifesto
@@ -147,7 +150,7 @@ export default function ManifestoPage() {
 
         <ContentsPanel
           groups={CONTENTS_GROUPS}
-          className="mt-12 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:pt-4"
+          className="mt-12 lg:col-start-1 lg:w-48 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:pt-4"
         />
 
         <div className="min-w-0 lg:col-start-2">

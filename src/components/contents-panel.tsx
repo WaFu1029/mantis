@@ -52,19 +52,21 @@ export function ContentsPanel({
 
   return (
     <nav aria-label="Contents" className={className}>
-      {/* On short windows the list scrolls, clear of the concept banner. */}
-      <div className="lg:sticky lg:top-12 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
+      {/* On short windows the list scrolls, clear of the concept banner. The
+          side padding leaves room for the links' boxes, which stick out so that
+          their text lines up with the heading. */}
+      <div className="-mx-2 px-2 lg:sticky lg:top-12 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
         <p className="text-sm font-medium text-ink">Contents</p>
         {groups.map((entries) => (
-          <ul key={entries[0].id} className="mt-3 space-y-2 lg:mt-4 lg:space-y-2.5">
+          <ul key={entries[0].id} className="mt-2 space-y-0.5 lg:mt-3 lg:space-y-1">
             {entries.map((entry) => (
               <li key={entry.id}>
                 <a
                   href={`#${entry.id}`}
                   aria-current={entry.id === current ? "location" : undefined}
                   className={cn(
-                    "block text-sm leading-snug text-neutral-500 transition-colors hover:text-ink",
-                    entry.id === current && "lg:text-brand",
+                    "-mx-2 block rounded-[5px] px-2 py-1 text-sm leading-snug text-neutral-500 transition-colors hover:bg-ink/10 hover:text-ink",
+                    entry.id === current && "lg:bg-[#f0fe73] lg:text-ink lg:hover:bg-[#f0fe73]",
                   )}
                 >
                   {entry.label}
