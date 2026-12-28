@@ -62,21 +62,14 @@ export function PlatformSection() {
       </p>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
-        <div className="relative lg:col-span-2">
-          <Panel
-            title="Follow every patient"
-            text="Visits, lab samples and scans share one timeline, so you can see what is holding things up."
-            halo="#f4b6e4"
-          >
-            <TimelineDemo className="relative w-full max-w-[560px]" />
-          </Panel>
-          {/* Stays in view while the panel scrolls past. */}
-          <div className="pointer-events-none absolute inset-0 hidden xl:block">
-            <p className="sticky top-6 ml-auto flex h-52 w-56 rounded-[8px] bg-brand p-6 font-heading text-xl leading-snug tracking-tight text-white">
-              Mantis works with the systems your trial already uses.
-            </p>
-          </div>
-        </div>
+        <Panel
+          title="Follow every patient"
+          text="Visits, lab samples and scans share one timeline, so you can see what is holding things up."
+          halo="#f4b6e4"
+          className="lg:col-span-2"
+        >
+          <TimelineDemo className="relative w-full max-w-[560px]" />
+        </Panel>
         <Panel
           title="Match records across systems"
           text="Each system has its own ID for the same site. Mantis links them and shows how sure it is of every match."
