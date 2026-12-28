@@ -1,7 +1,7 @@
 "use client";
 
 import { NavigationMenu } from "@base-ui/react/navigation-menu";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -63,6 +63,19 @@ export function SiteNav({
               ))}
             </ul>
           </NavigationMenu.Content>
+        </NavigationMenu.Item>
+
+        <NavigationMenu.Item>
+          <NavigationMenu.Link
+            href="https://joinparva.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(itemClass, "gap-1")}
+          >
+            Parva
+            <ArrowUpRight aria-hidden className="size-3.5" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </NavigationMenu.Link>
         </NavigationMenu.Item>
       </NavigationMenu.List>
 
