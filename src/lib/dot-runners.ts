@@ -2,7 +2,7 @@
 // grid cells, x points the way they run and y points up from the ground.
 
 /** A limb: a line from one point to another, with a radius at each end. */
-type Limb = [
+export type Limb = [
   ax: number,
   ay: number,
   bx: number,

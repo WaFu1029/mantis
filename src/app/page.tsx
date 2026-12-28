@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BackedBy } from "@/components/backed-by";
+import { ClimbSection } from "@/components/climb-section";
 import { CustomerBar } from "@/components/customer-bar";
 import { DotRunners } from "@/components/dot-runners";
 import { DotTransition } from "@/components/dot-transition";
@@ -42,6 +43,7 @@ export default function Home() {
       <CustomerBar />
       <Findings />
       <VisionSection />
+      <ClimbSection />
     </main>
   );
 }
