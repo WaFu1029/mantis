@@ -45,15 +45,15 @@ const STEPS = [
 ];
 
 const headingClass =
-  "font-heading text-3xl font-normal tracking-tight text-ink sm:text-4xl";
-const bodyClass = "text-[17px] leading-relaxed text-ink";
+  "font-heading text-2xl font-normal tracking-tight text-ink sm:text-[1.75rem]";
+const bodyClass = "text-sm leading-relaxed text-ink";
 // Shared so the intro and roles line up with the rows below them.
 const columnsClass = "grid gap-x-12 lg:grid-cols-[2fr_3fr]";
-const rowClass = `${columnsClass} gap-y-6 border-t border-neutral-300 py-10`;
+const rowClass = `${columnsClass} gap-y-4 border-t border-neutral-300 py-7`;
 
 function BulletList({ items }: { items: string[] }) {
   return (
-    <ul className={`list-disc space-y-2 pl-5 marker:text-neutral-400 ${bodyClass}`}>
+    <ul className={`list-disc space-y-1.5 pl-4 marker:text-neutral-400 ${bodyClass}`}>
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -64,13 +64,13 @@ function BulletList({ items }: { items: string[] }) {
 export default function OpenRolesPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-10 pb-24 sm:px-20">
-      <div className={`${columnsClass} mt-2 gap-y-12 pb-10`}>
+      <div className={`${columnsClass} mt-2 gap-y-9 pb-7`}>
         {/* Stays in view while the roles scroll past it. */}
         <div className="self-start lg:sticky lg:top-12">
-          <h1 className="font-heading text-5xl font-normal tracking-tight text-balance text-ink sm:text-6xl">
+          <h1 className="font-heading text-4xl font-normal tracking-tight text-balance text-ink sm:text-[2.75rem] sm:leading-[1.05]">
             Get hired by the end of the week
           </h1>
-          <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink">
+          <p className="mt-4 max-w-md text-base leading-relaxed text-ink">
             We have one opening: the first person to sell Mantis. It’s listed
             under four titles with the same work, requirements, and pay, so
             apply under the one that sounds like you.
@@ -82,19 +82,19 @@ export default function OpenRolesPage() {
             {ROLES.map((role) => (
               <li
                 key={role.title}
-                className="py-10 first:pt-0 last:pb-0 lg:first:pt-2"
+                className="py-7 first:pt-0 last:pb-0 lg:first:pt-1.5"
               >
                 <h2 className={headingClass}>{role.title}</h2>
-                <p className="mt-3 text-[15px] text-neutral-500">
+                <p className="mt-2 text-[13px] text-neutral-500">
                   New York, hybrid, full-time
                 </p>
-                <p className={`mt-5 max-w-2xl ${bodyClass}`}>
+                <p className={`mt-3.5 max-w-xl ${bodyClass}`}>
                   {role.description}
                 </p>
                 <Link
                   href={`/apply?role=${role.slug}`}
                   aria-label={`Apply as ${role.title}`}
-                  className="mt-5 inline-block rounded-[4px] bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="mt-4 inline-block rounded-[4px] bg-brand px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-brand/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Apply
                 </Link>
@@ -106,7 +106,7 @@ export default function OpenRolesPage() {
 
       <section className={rowClass}>
         <h2 className={headingClass}>Pay</h2>
-        <p className={`max-w-2xl ${bodyClass}`}>
+        <p className={`max-w-xl ${bodyClass}`}>
           $85,000 to $110,000 base, depending on experience, plus an uncapped
           15% commission on the first year of every contract you close.
         </p>
@@ -114,27 +114,27 @@ export default function OpenRolesPage() {
 
       <section className={rowClass}>
         <h2 className={headingClass}>What you’ll do</h2>
-        <div className="max-w-2xl">
+        <div className="max-w-xl">
           <BulletList items={DUTIES} />
         </div>
       </section>
 
       <section className={rowClass}>
         <h2 className={headingClass}>What you need</h2>
-        <div className="max-w-2xl">
+        <div className="max-w-xl">
           <BulletList items={REQUIREMENTS} />
         </div>
       </section>
 
       <section className={rowClass}>
         <h2 className={headingClass}>How we hire</h2>
-        <ol className="grid max-w-2xl gap-x-10 gap-y-7 sm:grid-cols-2">
+        <ol className="grid max-w-xl gap-x-8 gap-y-5 sm:grid-cols-2">
           {STEPS.map((step, index) => (
             <li key={step.title}>
-              <h3 className="text-[17px] font-medium text-ink">
+              <h3 className="text-sm font-medium text-ink">
                 {index + 1}. {step.title}
               </h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-ink">
+              <p className="mt-1 text-sm leading-relaxed text-ink">
                 {step.description}
               </p>
             </li>
@@ -142,7 +142,7 @@ export default function OpenRolesPage() {
         </ol>
       </section>
 
-      <p className={`border-t border-neutral-300 pt-10 ${bodyClass}`}>
+      <p className={`border-t border-neutral-300 pt-7 ${bodyClass}`}>
         Questions before you apply? Write to{" "}
         <a
           href="mailto:georgia@mantisbiotech.com"
