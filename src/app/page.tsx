@@ -5,6 +5,7 @@ import { CustomerBar } from "@/components/customer-bar";
 import { DotRunners } from "@/components/dot-runners";
 import { DotTransition } from "@/components/dot-transition";
 import { Findings } from "@/components/findings";
+import { PlatformSection } from "@/components/platform-section";
 import { VisionSection } from "@/components/vision-section";
 
 export default function Home() {
@@ -43,6 +44,7 @@ export default function Home() {
       <CustomerBar />
       <Findings />
       <VisionSection />
+      <PlatformSection />
       <ClimbSection />
     </main>
   );
