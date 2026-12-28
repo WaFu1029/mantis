@@ -12,7 +12,7 @@ const DESCRIPTIONS: { title: string; body: string }[] = [
   },
   {
     title: "Stable routines",
-    body: "Habit- and constraint-anchored patterns: where you sleep, your commute, your spending categories. Most weeks look a lot like the last one, which makes the next one easier to predict.",
+    body: "Habit- and constraint-anchored patterns: where you sleep, your commute, your spending categories. Most weeks look a lot like the last one. The next one, therefore, is easier to predict.",
   },
   {
     title: "Stable aggregates",
