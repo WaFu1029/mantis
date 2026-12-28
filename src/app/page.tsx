@@ -16,7 +16,7 @@ export default function Home() {
         </h1>
         <p className="relative z-10 mt-4 max-w-xl text-base leading-normal text-balance text-white">
           Mantis builds living digital twins of human physiology and behavior,
-          forecast to the horizon where a decision still has to be made.
+          enabling better decision-making.
         </p>
         <Link
           href="/manifesto"
