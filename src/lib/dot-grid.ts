@@ -1,5 +1,5 @@
-// The dot grid in the home hero, shared by the still background and the
-// runners drawn on top of it. The hero rounds its height to PITCH, so change
+// The dot grid in the home hero, shared by the still background and what is
+// drawn on top of it. The hero rounds its height to PITCH, so change
 // both together.
 
 /** Size of one grid cell, in px. */

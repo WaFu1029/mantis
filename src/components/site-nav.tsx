@@ -12,7 +12,7 @@ const companyLinks = [
 ];
 
 const itemClass =
-  "rounded-[4px] text-sm font-medium whitespace-nowrap text-ink outline-none transition-colors hover:text-ink/60 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white";
+  "rounded-[4px] text-sm font-medium whitespace-nowrap text-ink outline-none transition-colors hover:text-ink/60 focus-visible:text-ink/60 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 
 export function SiteNav({ className }: { className?: string }) {
   return (
@@ -31,7 +31,7 @@ export function SiteNav({ className }: { className?: string }) {
           <NavigationMenu.Trigger
             className={cn(
               itemClass,
-              "group flex cursor-pointer items-center gap-1",
+              "group flex cursor-pointer items-center gap-1 data-popup-open:text-ink/60",
             )}
           >
             Company
@@ -47,7 +47,7 @@ export function SiteNav({ className }: { className?: string }) {
                   <NavigationMenu.Link
                     closeOnClick
                     render={<Link href={link.href} />}
-                    className="block rounded-[5px] px-3 py-2 text-sm font-medium whitespace-nowrap text-ink outline-none transition-colors hover:bg-ink/5 focus-visible:bg-ink/5 focus-visible:ring-2 focus-visible:ring-brand"
+                    className="block rounded-[5px] px-3 py-2 text-sm font-medium whitespace-nowrap text-ink outline-none transition-colors hover:bg-ink/10 focus-visible:bg-ink/10 focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     {link.label}
                   </NavigationMenu.Link>
