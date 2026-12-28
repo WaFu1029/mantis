@@ -16,7 +16,7 @@ const DESCRIPTIONS: { title: string; body: string }[] = [
   },
   {
     title: "Stable aggregates",
-    body: "Resting-heart-rate trends, sleep architecture, adherence rates, the slow drift of a cognitive baseline. The average behavior over the chaos is highly forecastable. This is where diagnostics live.",
+    body: "Resting-heart-rate trends, sleep architecture, adherence rates, the slow drift of a cognitive baseline. The average behavior over the chaos is highly forecastable. This is where we gain diagnoses.",
   },
 ];
 
