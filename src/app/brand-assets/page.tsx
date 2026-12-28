@@ -101,14 +101,15 @@ function GlyphTile({
 
 export default function BrandAssetsPage() {
   return (
-    <main className="-mt-(--header-height) flex flex-1 flex-col bg-brand px-10 pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:px-20">
-      <h1 className="font-heading text-5xl font-normal tracking-tight text-white sm:text-7xl">
+    <main className="-mt-(--header-height) flex flex-1 flex-col bg-white px-10 pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:px-20">
+      <h1 className="font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
         Brand Assets
       </h1>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        {/* Left column: the hero lockup, then its usage note. */}
-        <div className="flex flex-col">
+        {/* Each column is its artwork, then its usage note. The columns share
+            two rows, so the artwork ends and the notes start level. */}
+        <div className="flex flex-col gap-6 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
           <div className="relative flex min-h-[420px] flex-1 items-center justify-center overflow-hidden bg-brand p-10 lg:min-h-[640px]">
             {/* Same sunset rising into blue as the hero. */}
             <div
@@ -118,7 +119,7 @@ export default function BrandAssetsPage() {
             <GradientStops stops={GRADIENT_STOPS} />
           </div>
 
-          <div className="flex min-h-[200px] flex-col justify-between gap-6 bg-white p-6">
+          <div className="flex flex-col justify-between gap-6">
             <div className="flex max-w-prose flex-col gap-4 text-[15px] leading-relaxed text-ink">
               <p>
                 The blue (#3763C8) can be used individually or with the three
@@ -138,54 +139,57 @@ export default function BrandAssetsPage() {
         </div>
 
         {/* Right column: mark and wordmark, each shown on light and on brand. */}
-        <div className="flex flex-col gap-6">
-          <div className="grid gap-6 sm:grid-cols-2">
-            <GlyphTile
-              src={asset("/brand/mantis-mark-white.svg")}
-              alt="Mantis mark, white"
-              href={asset("/brand/mantis-mark-white.svg")}
-              fileLabel="the white mark as SVG"
-              tone="dark"
-            />
-            <GlyphTile
-              src={asset("/brand/mantis-mark-glyph-blue.svg")}
-              alt="Mantis mark, brand blue"
-              href={asset("/brand/mantis-mark-glyph-blue.svg")}
-              fileLabel="the blue mark as SVG"
-              tone="light"
-              className="bg-white"
-            />
+        <div className="flex flex-col gap-6 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
+          <div className="flex flex-col gap-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <GlyphTile
+                src={asset("/brand/mantis-mark-white.svg")}
+                alt="Mantis mark, white"
+                href={asset("/brand/mantis-mark-white.svg")}
+                fileLabel="the white mark as SVG"
+                tone="dark"
+                className="bg-brand"
+              />
+              <GlyphTile
+                src={asset("/brand/mantis-mark-glyph-blue.svg")}
+                alt="Mantis mark, brand blue"
+                href={asset("/brand/mantis-mark-glyph-blue.svg")}
+                fileLabel="the blue mark as SVG"
+                tone="light"
+                className="border border-neutral-300"
+              />
+            </div>
+
+            <div className="group relative flex items-center justify-center bg-brand px-8 py-12">
+              <Image
+                src={asset("/brand/mantis-wordmark-white.png")}
+                alt="Mantis wordmark, white"
+                {...WORDMARK}
+                className="h-auto w-full max-w-[420px]"
+              />
+              <DownloadHover
+                href={asset("/brand/mantis-wordmark-white.png")}
+                fileLabel="the white wordmark as PNG"
+                tone="dark"
+              />
+            </div>
+
+            <div className="group relative flex items-center justify-center border border-neutral-300 px-8 py-12">
+              <Image
+                src={asset("/brand/mantis-wordmark-blue.png")}
+                alt="Mantis wordmark, brand blue"
+                {...WORDMARK}
+                className="h-auto w-full max-w-[420px]"
+              />
+              <DownloadHover
+                href={asset("/brand/mantis-wordmark-blue.png")}
+                fileLabel="the blue wordmark as PNG"
+                tone="light"
+              />
+            </div>
           </div>
 
-          <div className="group relative flex items-center justify-center px-8 py-12">
-            <Image
-              src={asset("/brand/mantis-wordmark-white.png")}
-              alt="Mantis wordmark, white"
-              {...WORDMARK}
-              className="h-auto w-full max-w-[420px]"
-            />
-            <DownloadHover
-              href={asset("/brand/mantis-wordmark-white.png")}
-              fileLabel="the white wordmark as PNG"
-              tone="dark"
-            />
-          </div>
-
-          <div className="group relative flex items-center justify-center bg-white px-8 py-12">
-            <Image
-              src={asset("/brand/mantis-wordmark-blue.png")}
-              alt="Mantis wordmark, brand blue"
-              {...WORDMARK}
-              className="h-auto w-full max-w-[420px]"
-            />
-            <DownloadHover
-              href={asset("/brand/mantis-wordmark-blue.png")}
-              fileLabel="the blue wordmark as PNG"
-              tone="light"
-            />
-          </div>
-
-          <div className="flex min-h-[200px] flex-col justify-between gap-6 bg-white p-6">
+          <div className="flex flex-col justify-between gap-6">
             <div className="flex max-w-prose flex-col gap-4 text-[15px] leading-relaxed text-ink">
               <p>
                 The logo and the wordmark can be displayed freely, including

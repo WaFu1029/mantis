@@ -10,17 +10,13 @@ import wordmarkLight from "@/assets/wordmark-light.png";
 import { SiteNav } from "@/components/site-nav";
 import { cn } from "@/lib/utils";
 
-// Pages that open on brand blue get the light bar. All others are off white
-// at the top and get the dark one.
-const COLORED_PAGES = ["/", "/brand-assets"];
-
 const focusClass =
   "outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white dark:focus-visible:ring-offset-ink";
 
 export function SiteHeader() {
-  // The GitHub Pages copy ends its paths in a slash.
-  const page = usePathname().replace(/(.)\/$/, "$1");
-  const dark = !COLORED_PAGES.includes(page);
+  // The home page opens on brand blue and gets the light bar. All other pages
+  // are off white and get the dark one.
+  const dark = usePathname() !== "/";
 
   return (
     <header
