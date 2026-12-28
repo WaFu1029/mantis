@@ -12,11 +12,11 @@ export function CustomerDisclaimer() {
   return (
     <div
       role="note"
-      className="relative mb-12 rounded-[4px] bg-white/10 py-3 pr-12 pl-4 text-sm leading-normal text-white"
+      className="relative mb-10 rounded-[4px] bg-white/10 py-3 pr-12 pl-4 text-sm leading-normal text-white"
     >
       This section is hypothetical. These aren&rsquo;t actual companies
       contracted with Mantis, and none of them are affiliated with this site or
-      endorse Mantis. The people and quotes are made up too.
+      endorse Mantis.
       <button
         type="button"
         onClick={() => setOpen(false)}
