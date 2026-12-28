@@ -1,51 +1,42 @@
-import { MAX_RADIUS, MIN_RADIUS, PITCH } from "@/lib/dot-grid";
+import { GROWING_ROWS, MIN_RADIUS, PITCH } from "@/lib/dot-grid";
 import { cn } from "@/lib/utils";
 
-const PINK = "#f4b6e4";
-const YELLOW = "#f0fe73";
-
-// Pink dots grow while they are still on the panel, then carry on past its
-// edge at full size, where yellow takes over and shrinks away.
-const ON_PANEL = 14;
-const PINK_PAST_EDGE = 6;
-const YELLOW_ROWS = 16;
-const ROWS = ON_PANEL + PINK_PAST_EDGE + YELLOW_ROWS;
+const HEIGHT = GROWING_ROWS * PITCH;
+/** Dots this size cover their whole cell, so the first row reads as solid. */
+const SOLID_RADIUS = PITCH * Math.SQRT1_2;
 
 function radius(row: number) {
-  const size = Math.min(1, row / ON_PANEL, (ROWS - 1 - row) / YELLOW_ROWS);
-  return MIN_RADIUS + (MAX_RADIUS - MIN_RADIUS) * size;
+  const shrink = row / (GROWING_ROWS - 1);
+  return SOLID_RADIUS + (MIN_RADIUS - SOLID_RADIUS) * shrink;
 }
 
 /**
- * Breaks up the bottom edge of the panel above it into the hero's dots. Takes
- * up the space past the edge, and reaches back over the panel.
+ * Breaks up the bottom edge of the panel above it into dots on the hero's grid.
+ * The dots take the text color, which should match the panel.
  */
 export function DotEdge({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
       className={cn("relative", className)}
-      style={{ height: (ROWS - ON_PANEL) * PITCH }}
+      style={{ height: HEIGHT }}
     >
-      <svg
-        className="absolute bottom-0 w-full"
-        style={{ height: ROWS * PITCH }}
-      >
+      {/* Tucked a pixel under the panel, so no hairline shows between them. */}
+      <svg className="absolute -top-px w-full" style={{ height: HEIGHT }}>
         <defs>
           <pattern
             id="dots-edge"
-            x="50%"
             width={PITCH}
-            height={ROWS * PITCH}
+            height={HEIGHT}
             patternUnits="userSpaceOnUse"
           >
-            {Array.from({ length: ROWS }, (_, row) => (
+            {Array.from({ length: GROWING_ROWS }, (_, row) => (
               <circle
                 key={row}
                 cx={PITCH / 2}
                 cy={(row + 0.5) * PITCH}
                 r={Number(radius(row).toFixed(2))}
-                fill={row < ON_PANEL + PINK_PAST_EDGE ? PINK : YELLOW}
+                fill="currentColor"
               />
             ))}
           </pattern>
