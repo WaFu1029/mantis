@@ -5,6 +5,7 @@ const COLORS: Record<Color, string> = {
   ink: "var(--color-ink)",
   white: "var(--color-white)",
   yellow: "#f0fe73",
+  pink: "#f4b6e4",
 };
 /** Width of a dot, as a share of its cell. */
 const DOT = 0.84;
