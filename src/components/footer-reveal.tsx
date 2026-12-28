@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DotEdge } from "@/components/dot-edge";
+import { ClimbSection } from "@/components/climb-section";
 
 /** Room kept above a footer link that gets keyboard focus, in px. */
 const ROOM_ABOVE = 16;
@@ -11,11 +10,10 @@ const ROOM_ABOVE = 16;
 const ROOM_BELOW = 96;
 
 /**
- * The end of the home page. A full-screen call to action lifts away with the
- * scroll and uncovers the footer, which holds still behind it. The panel's
- * bottom edge breaks up into dots, which scroll away with it. With reduced
- * motion the footer just follows the panel, and on all other pages the footer
- * stands alone.
+ * The end of the home page. Its last section lifts away with the scroll and
+ * uncovers the footer, which holds still behind it. With reduced motion the
+ * footer just follows the section, and on all other pages the footer stands
+ * alone.
  */
 export function FooterReveal({ children }: { children: React.ReactNode }) {
   return usePathname() === "/" ? <Reveal>{children}</Reveal> : children;
@@ -71,34 +69,8 @@ function Reveal({ children }: { children: React.ReactNode }) {
 
   return (
     <div ref={holderRef} className="relative isolate">
-      <div ref={panelRef} className="pointer-events-none relative z-10">
-        <section
-          aria-labelledby="closing-title"
-          className="pointer-events-auto flex min-h-lvh flex-col items-center justify-center bg-brand px-10 py-24 text-center text-white sm:px-20"
-        >
-          <h2
-            id="closing-title"
-            className="max-w-xl font-heading text-[clamp(1.9rem,3.5vw,3.5rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance"
-          >
-            See what&rsquo;s coming before it happens.
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-normal text-balance">
-            Book a demo and see a living digital twin at work.
-          </p>
-          <Link
-            href="/demo"
-            className="group mt-8 inline-flex h-9 items-center gap-2 rounded-[4px] bg-white px-4 text-sm font-medium text-brand transition-colors hover:bg-white/90"
-          >
-            Book a demo
-            <span
-              aria-hidden
-              className="transition-transform group-hover:translate-x-0.5"
-            >
-              &rarr;
-            </span>
-          </Link>
-        </section>
-        <DotEdge className="text-brand motion-reduce:bg-ink" />
+      <div ref={panelRef} className="relative z-10">
+        <ClimbSection />
       </div>
 
       {/* Held against the bottom of the window. A footer taller than the window

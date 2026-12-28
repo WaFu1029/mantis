@@ -1,6 +1,6 @@
-// The dot grid in the home hero, the Vision chart and the edge of the closing
-// panel, shared by the still background and what is drawn on top of it. The hero
-// rounds its height to PITCH, so change both together.
+// The dot grid in the home hero, the Vision chart and other dot pictures, shared
+// by the still background and what is drawn on top of it. The hero rounds its
+// height to PITCH, so change both together.
 
 /** Size of one grid cell, in px. */
 export const PITCH = 8;
