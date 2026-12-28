@@ -1,16 +1,4 @@
-// Size of one grid cell, in px.
-const PITCH = 10;
-// Dots grow over this many rows, then stay at the largest size.
-const GROWING_ROWS = 18;
-const MIN_RADIUS = 0.5;
-// Under half a cell, so the color behind always shows between the dots.
-const MAX_RADIUS = 4;
-
-const radii = Array.from(
-  { length: GROWING_ROWS },
-  (_, row) =>
-    MIN_RADIUS + ((MAX_RADIUS - MIN_RADIUS) * row) / (GROWING_ROWS - 1),
-);
+import { GROWING_ROWS, MAX_RADIUS, PITCH, rowRadius } from "@/lib/dot-grid";
 
 /** A grid of dots that grow row by row, then hold their size to the bottom. */
 export function DotTransition({ className }: { className?: string }) {
@@ -26,12 +14,12 @@ export function DotTransition({ className }: { className?: string }) {
           height={growingHeight}
           patternUnits="userSpaceOnUse"
         >
-          {radii.map((radius, row) => (
+          {Array.from({ length: GROWING_ROWS }, (_, row) => (
             <circle
               key={row}
               cx={PITCH / 2}
               cy={(row + 0.5) * PITCH}
-              r={Number(radius.toFixed(2))}
+              r={Number(rowRadius(row).toFixed(2))}
               fill="currentColor"
             />
           ))}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BackedBy } from "@/components/backed-by";
+import { DotRunners } from "@/components/dot-runners";
 import { DotTransition } from "@/components/dot-transition";
 import { VisionSection } from "@/components/vision-section";
 
@@ -29,8 +30,11 @@ export default function Home() {
             &rarr;
           </span>
         </Link>
-        {/* Rounded to the 10px dot grid, so no row is cut off at the bottom. */}
-        <DotTransition className="pointer-events-none absolute inset-x-0 bottom-0 h-[round(down,39%,10px)] w-full text-[#f4b6e4]" />
+        {/* Rounded to the 8px dot grid, so no row is cut off at the bottom. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[round(down,39%,8px)]">
+          <DotTransition className="size-full text-[#f4b6e4]" />
+          <DotRunners className="absolute bottom-0 left-1/2 -translate-x-1/2" />
+        </div>
       </section>
 
       <VisionSection />
