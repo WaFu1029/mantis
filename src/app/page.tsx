@@ -6,19 +6,19 @@ export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
       {/* Pulled up under the header, so the color runs to the top of the page. */}
-      <section className="relative -mt-(--header-height) flex min-h-dvh flex-col overflow-hidden bg-brand-light px-10 pt-[calc(var(--header-height)+10vh)] pb-10 sm:px-20">
-        <BackedBy className="relative z-10 mb-3 sm:mb-4" />
-        <h1 className="relative z-10 text-[clamp(1.9rem,7.6vw,8rem)] leading-[1.02] font-heading font-normal tracking-[-0.03em] text-ink">
+      <section className="relative -mt-(--header-height) flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-brand-light px-10 py-(--header-height) text-center sm:px-20">
+        <BackedBy className="relative z-10 mb-5" />
+        <h1 className="relative z-10 text-[clamp(1.9rem,3.5vw,3.5rem)] leading-[1.05] font-heading font-normal tracking-[-0.03em] text-ink">
           <span className="block whitespace-nowrap">Predictive models of</span>
           <span className="block whitespace-nowrap">human beings</span>
         </h1>
-        <p className="relative z-10 mt-6 max-w-xl text-[17px] leading-relaxed text-ink sm:mt-8 sm:text-xl lg:max-w-3xl">
+        <p className="relative z-10 mt-4 max-w-xl text-base leading-normal text-balance text-ink">
           Mantis builds living digital twins of human physiology and behavior,
           forecast to the horizon where a decision still has to be made.
         </p>
         <Link
           href="/manifesto"
-          className="group relative z-10 mt-8 inline-flex h-11 w-fit items-center gap-2 rounded-[4px] bg-white px-5 text-[15px] font-medium text-brand transition-colors hover:bg-white/90 sm:mt-10 sm:h-12 sm:px-6 sm:text-base"
+          className="group relative z-10 mt-6 inline-flex h-9 w-fit items-center gap-2 rounded-[4px] bg-white px-4 text-sm font-medium text-brand transition-colors hover:bg-white/90"
         >
           Read our manifesto
           <span
