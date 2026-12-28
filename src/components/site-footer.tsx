@@ -42,7 +42,7 @@ export function SiteFooter() {
   return (
     <footer className="overflow-hidden bg-brand text-white">
       {/* All heights here are whole rows of the 8px dot grid. */}
-      <div className="relative flex h-[328px] justify-center pt-[56px] [--pitch:4px] [--scale:1] sm:[--pitch:8px] xl:h-[448px] xl:[--scale:2] min-[112.5rem]:h-[552px] min-[112.5rem]:[--scale:3]">
+      <div className="relative flex h-[304px] justify-center pt-[56px] [--pitch:2px] sm:h-[368px] sm:[--pitch:4px] xl:h-[504px] xl:[--pitch:8px]">
         <DotTransition className="absolute inset-0 size-full -scale-y-100 text-[#f4b6e4]" />
         <PixelWordmark className="shrink-0" />
       </div>
