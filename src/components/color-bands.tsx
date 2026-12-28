@@ -47,8 +47,6 @@ export function ColorBands({ colors }: { colors: ColorBand[] }) {
             light
               ? "text-ink focus-visible:outline-ink"
               : "text-white focus-visible:outline-white",
-            // The page is this same off-white, so the band needs an edge.
-            hex === "#F5F5F7" && "border border-b-0 border-neutral-300",
           )}
         >
           <span
