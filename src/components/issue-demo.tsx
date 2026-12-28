@@ -204,7 +204,7 @@ export function IssueDemo({ className }: { className?: string }) {
                   tabIndex={0}
                   role="region"
                   aria-label="Contributing sites"
-                  className="relative mt-1.5 min-h-0 flex-1 overflow-y-auto rounded-[6px] pb-7 outline-none mask-[linear-gradient(to_bottom,black_calc(100%-28px),transparent)] focus-visible:ring-2 focus-visible:ring-brand"
+                  className="relative mt-1.5 min-h-0 flex-1 overflow-y-auto rounded-[6px] pb-5 outline-none mask-[linear-gradient(to_bottom,black_calc(100%-20px),transparent)] focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <ul className="space-y-2">
                     {SITES.map(({ number, name, queries, points }, site) => (

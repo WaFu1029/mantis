@@ -14,7 +14,7 @@ function Panel({
   title: string;
   text: string;
   halo: string;
-  /** Spans the grid, with the words beside the component instead of above. */
+  /** Spans the grid. */
   wide?: boolean;
   children: ReactNode;
 }) {
@@ -22,14 +22,19 @@ function Panel({
     <article
       className={cn(
         "relative flex flex-col gap-6 rounded-[8px] bg-white p-7",
-        wide && "lg:col-span-2 lg:flex-row lg:gap-10 lg:p-8",
+        wide && "lg:col-span-2",
       )}
     >
-      <div className={cn(wide && "lg:w-[240px] lg:shrink-0")}>
+      <div>
         <h3 className="font-heading text-2xl leading-tight tracking-tight text-balance">
           {title}
         </h3>
-        <p className="mt-2 max-w-md text-[15px] leading-normal text-pretty">
+        <p
+          className={cn(
+            "mt-2 max-w-md text-[15px] leading-normal text-pretty",
+            wide && "lg:max-w-none",
+          )}
+        >
           {text}
         </p>
       </div>
@@ -70,7 +75,7 @@ export function PlatformSection() {
         >
           {/* A set height, so opening a row never moves the page. With the words
               it has to fit a laptop window. */}
-          <div className="relative h-[620px] w-full max-w-[880px]">
+          <div className="relative h-[600px] w-full max-w-[880px]">
             <IssueDemo className="max-h-full" />
           </div>
         </Panel>
