@@ -8,6 +8,12 @@ export const metadata: Metadata = {
     "The application form for Mantis's open roles, as a design concept.",
 };
 
+const REQUIREMENTS = [
+  "At least two years in medical sales. This one is firm.",
+  "A computer science degree, or hands-on medical experience with the sales record to back it up.",
+  "Your real figures: the total volume you’ve closed, and with how many different buyers.",
+];
+
 export default function ApplyPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
@@ -46,6 +52,17 @@ export default function ApplyPage() {
                 </a>
                 .
               </p>
+
+              <section className="mt-10">
+                <h2 className="font-heading text-2xl font-normal tracking-tight text-ink sm:text-[1.75rem]">
+                  What you need
+                </h2>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-[17px] leading-relaxed text-ink marker:text-neutral-400">
+                  {REQUIREMENTS.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
 
               <section className="mt-10 rounded-[4px] border border-[#FB651E] bg-[#FB651E]/5 p-5 sm:p-6">
                 <h2 className="text-[15px] font-medium text-[#FB651E]">

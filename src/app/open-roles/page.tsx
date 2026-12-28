@@ -9,13 +9,6 @@ export const metadata: Metadata = {
     "Mantis is hiring its first commercial person in New York, under whichever of four titles fits you best.",
 };
 
-const REQUIREMENTS = [
-  "At least two years in medical sales. This one is firm.",
-  "A computer science degree, or hands-on medical experience with the sales record to back it up.",
-  "Your real figures: the total volume you’ve closed, and with how many different buyers.",
-  "A home base in New York, with part of each week in the office.",
-];
-
 const STEPS = [
   {
     title: "Apply",
@@ -44,16 +37,6 @@ const bodyClass = "text-sm leading-relaxed text-ink";
 // Shared so the intro and roles line up with the rows below them.
 const columnsClass = "grid gap-x-12 lg:grid-cols-[2fr_3fr]";
 const rowClass = `${columnsClass} gap-y-4 border-t border-neutral-300 py-7`;
-
-function BulletList({ items }: { items: string[] }) {
-  return (
-    <ul className={`list-disc space-y-1.5 pl-4 marker:text-neutral-400 ${bodyClass}`}>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
-  );
-}
 
 export default function OpenRolesPage() {
   return (
@@ -100,13 +83,6 @@ export default function OpenRolesPage() {
           </ul>
         </section>
       </div>
-
-      <section className={rowClass}>
-        <h2 className={headingClass}>What you need</h2>
-        <div className="max-w-xl">
-          <BulletList items={REQUIREMENTS} />
-        </div>
-      </section>
 
       <section className={rowClass}>
         <h2 className={headingClass}>How we hire</h2>
