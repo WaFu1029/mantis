@@ -20,9 +20,6 @@ export default function ApplyPage() {
         <ApplyForm
           intro={
             <>
-              <h1 className="font-heading text-4xl font-normal tracking-tight text-ink sm:text-5xl">
-                Show us the numbers.
-              </h1>
               <p className="mt-5 text-[17px] leading-relaxed text-ink">
                 What you&apos;ve closed is more important to us than where
                 you&apos;ve worked. Have your figures ready and be specific.
