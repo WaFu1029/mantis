@@ -108,7 +108,8 @@ export function VisionSection() {
           place while the page scrolls past it. */}
       <div className="sticky top-0 flex h-dvh flex-col px-10 py-20 sm:px-20">
         <h2 className="max-w-4xl font-heading text-2xl leading-snug font-normal tracking-tight text-balance sm:text-4xl">
-          Raw behavior is chaotic, but it&rsquo;s not when you zoom out.
+          Our goal at Mantis is to empower clinicians, hospitals, and patients to
+          better make these predictions.
         </h2>
 
         <div className="mt-8 grid flex-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
