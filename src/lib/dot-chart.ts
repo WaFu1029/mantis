@@ -41,6 +41,13 @@ function ramp(progress: number, [from, to]: number[]) {
   return t * t * (3 - 2 * t);
 }
 
+/** Which shape the trace is closest to: 0 aggregate, 1 routine, 2 chaos. */
+export function phaseAt(progress: number) {
+  return [MORPH_ONE, MORPH_TWO].filter(
+    ([from, to]) => progress >= (from + to) / 2,
+  ).length;
+}
+
 /**
  * The grid row the trace crosses in each column. Aggregate -> routine -> chaos:
  * the second blend runs on the result of the first, so each phase holds before
