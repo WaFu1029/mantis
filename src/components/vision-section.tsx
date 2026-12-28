@@ -1,7 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { drawTrace, gridSize, traceRows } from "@/lib/dot-chart";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { drawTrace, gridSize, phaseAt, traceRows } from "@/lib/dot-chart";
+import { cn } from "@/lib/utils";
+
+// The text beside the graph, one per shape the graph takes, in that order.
+const DESCRIPTIONS: { title: string; tag: string; body: ReactNode }[] = [
+  {
+    title: "Stable aggregates",
+    tag: "The target",
+    body: "Resting-heart-rate trends, sleep architecture, adherence rates, the slow drift of a cognitive baseline. Averages over the chaos beneath them — highly forecastable. This is where diagnostics live.",
+  },
+  {
+    title: "Stable routines",
+    tag: "Reachable",
+    body: (
+      <>
+        Habit- and constraint-anchored patterns: where you sleep, your commute,
+        your spending categories. Measured at up to 93% predictability in the{" "}
+        <em>Science</em> mobility work.
+      </>
+    ),
+  },
+  {
+    title: "Micro-chaos",
+    tag: "The long game",
+    body: "The next word you’ll type, one impulse purchase, a momentary mood spike. Beyond today’s models — and exactly where we’re headed. The long-term goal is perfect prediction.",
+  },
+];
 
 // Scroll distance the section holds for, as a multiple of the viewport.
 const HOLD = 6;
@@ -9,6 +35,7 @@ const HOLD = 6;
 export function VisionSection() {
   const holderRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [phase, setPhase] = useState(0);
 
   useEffect(() => {
     const holder = holderRef.current;
@@ -28,10 +55,14 @@ export function VisionSection() {
       const rect = holder.getBoundingClientRect();
       // Distance the section stays pinned for.
       const span = rect.height - window.innerHeight;
-      const progress =
-        reducedMotion.matches || span <= 0
-          ? 0
-          : Math.min(1, Math.max(0, -rect.top / span));
+      const scrolled =
+        span <= 0 ? 0 : Math.min(1, Math.max(0, -rect.top / span));
+      const current = phaseAt(scrolled);
+      setPhase(current);
+      // With reduced motion the graph is one still picture per description.
+      const progress = reducedMotion.matches
+        ? current / (DESCRIPTIONS.length - 1)
+        : scrolled;
 
       const { columns, rows } = gridSize(width, height);
       const trace = traceRows(progress, columns, rows);
@@ -99,7 +130,34 @@ export function VisionSection() {
               }}
             />
           </div>
-          <div className="min-h-64 border border-white/15 bg-white/5" />
+          {/* The descriptions share one cell, so the box fits the longest. Only
+              the current one shows, but screen readers get all three. */}
+          <div className="grid min-h-64 border border-white/15 bg-white/5 p-6 lg:p-8">
+            {DESCRIPTIONS.map(({ title, tag, body }, index) => (
+              <div
+                key={title}
+                className={cn(
+                  "col-start-1 row-start-1 transition-opacity duration-300 motion-reduce:transition-none",
+                  // The old text is gone before the new one fades in.
+                  index === phase
+                    ? "delay-200"
+                    : "pointer-events-none opacity-0",
+                )}
+              >
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <h3 className="font-heading text-2xl leading-tight font-normal tracking-tight lg:text-3xl">
+                    {title}
+                  </h3>
+                  <span className="rounded-[4px] border border-white/30 px-2 py-1 text-[13px] leading-none font-medium">
+                    {tag}
+                  </span>
+                </div>
+                <p className="mt-4 max-w-md text-base leading-relaxed text-pretty text-white/80 lg:text-lg lg:leading-relaxed">
+                  {body}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
