@@ -12,7 +12,7 @@ export function ClimbSection() {
           id="climb-title"
           className="max-w-xl font-heading text-[clamp(1.9rem,3.5vw,3.5rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance"
         >
-          Know the next move before you make it.
+          Let’s climb this mountain together.
         </h2>
         <p className="mt-5 max-w-md text-base leading-normal text-pretty">
           Your twin tries each choice first, so you can see where it leads
