@@ -477,10 +477,10 @@ export default function ManifestoPage() {
             measurements per day, and that stream carries early warning of
             illness. In a 2020{" "}
             <Journal>Nature Biomedical Engineering</Journal> study from Snyder’s
-            lab at Stanford, 81% of COVID-19 cases showed detectable
-            physiological deviations — in resting heart rate, sleep, and
-            activity — at or before symptom onset, some as much as nine days
-            early.
+            lab at Stanford, 81% of COVID-19 cases (26 of 32) showed detectable
+            physiological deviations in resting heart rate, sleep, or activity.
+            Where symptom onset was known, the deviations came at or before it
+            in 22 of 25 cases, four of them at least nine days early.
             <Cite n={8} /> The signal that you are getting sick exists in your data
             before it exists in your awareness.
           </p>
