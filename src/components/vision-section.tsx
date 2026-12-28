@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 // The text beside the graph, one per shape the graph takes, in that order.
 const DESCRIPTIONS: { title: string; body: ReactNode }[] = [
   {
-    title: "Stable aggregates",
-    body: "Resting-heart-rate trends, sleep architecture, adherence rates, the slow drift of a cognitive baseline. Averages over the chaos beneath them — highly forecastable. This is where diagnostics live.",
+    title: "Micro-chaos",
+    body: "The next word you’ll type, one impulse purchase, a momentary mood spike. Beyond today’s models — and exactly where we’re headed. The long-term goal is perfect prediction.",
   },
   {
     title: "Stable routines",
@@ -21,13 +21,15 @@ const DESCRIPTIONS: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: "Micro-chaos",
-    body: "The next word you’ll type, one impulse purchase, a momentary mood spike. Beyond today’s models — and exactly where we’re headed. The long-term goal is perfect prediction.",
+    title: "Stable aggregates",
+    body: "Resting-heart-rate trends, sleep architecture, adherence rates, the slow drift of a cognitive baseline. Averages over the chaos beneath them — highly forecastable. This is where diagnostics live.",
   },
 ];
 
 // Scroll distance the section holds for, as a multiple of the viewport.
 const HOLD = 6;
+// How long the graph takes to change from one shape to the next, in ms.
+const CHANGE = 500;
 
 export function VisionSection() {
   const holderRef = useRef<HTMLElement>(null);
@@ -45,6 +47,9 @@ export function VisionSection() {
     let width = 0;
     let height = 0;
     let shown = "";
+    // The shape on screen, which follows the current phase.
+    let shape = -1;
+    let last = 0;
 
     const apply = () => {
       frame = 0;
@@ -61,8 +66,18 @@ export function VisionSection() {
         ? current / (DESCRIPTIONS.length - 1)
         : scrolled;
 
+      // The graph changes by itself, along with the text, so that it never
+      // rests between two shapes.
+      const now = performance.now();
+      const step = last ? (now - last) / CHANGE : 0;
+      if (shape < 0 || reducedMotion.matches) shape = current;
+      else if (shape < current) shape = Math.min(current, shape + step);
+      else shape = Math.max(current, shape - step);
+      last = shape === current ? 0 : now;
+      if (last) queue();
+
       const { columns, rows } = gridSize(width, height);
-      const trace = traceRows(progress, columns, rows);
+      const trace = traceRows(progress, shape, columns, rows);
       // Only redraw when a dot changes.
       const key = trace.join();
       if (key === shown) return;
