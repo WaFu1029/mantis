@@ -30,7 +30,7 @@ export default function Home() {
           </span>
         </Link>
         {/* Rounded to the 10px dot grid, so no row is cut off at the bottom. */}
-        <DotTransition className="pointer-events-none absolute inset-x-0 bottom-0 h-[round(down,39%,10px)] w-full text-[#ff9e60]" />
+        <DotTransition className="pointer-events-none absolute inset-x-0 bottom-0 h-[round(down,39%,10px)] w-full text-[#f4b6e4]" />
       </section>
 
       <VisionSection />
