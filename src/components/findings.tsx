@@ -14,7 +14,7 @@ const FINDINGS: {
   {
     art: PIN,
     title: "Where you go is up to 93% predictable",
-    text: "Three months of phone records set that as the upper limit, and it barely changed from one person to the next.",
+    text: "That’s the most any model could get right, based on three months of phone records from about 45,000 people. The limit was nearly the same for everyone.",
     source: "Song et al., Science (2010)",
     href: "https://doi.org/10.1126/science.1177170",
     className: "bg-brand text-white",
