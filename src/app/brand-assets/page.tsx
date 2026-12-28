@@ -82,10 +82,10 @@ const MARKS: {
     className: "bg-brand",
   },
   {
-    color: "yellow",
-    file: "/brand/mantis-mark-yellow.svg",
-    tone: "dark",
-    className: "bg-ink",
+    color: "near-black",
+    file: "/brand/mantis-mark-black.svg",
+    tone: "light",
+    className: "bg-[#f4b6e4]",
   },
   {
     color: "pink",
