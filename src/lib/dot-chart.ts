@@ -11,8 +11,8 @@ import { GROWING_ROWS, PITCH, rowRadius } from "@/lib/dot-grid";
 
 // Width of the chart in curve units, and how far it pans while scrolling. The
 // traces themselves are 3000 wide.
-const WINDOW = 1000;
-const TRAVEL = 2000;
+const WINDOW = 1500;
+const TRAVEL = 1500;
 // Where in the pinned scroll the trace takes on its second and third shape.
 const CHANGES = [0.34, 0.67];
 

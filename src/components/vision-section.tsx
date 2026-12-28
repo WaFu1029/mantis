@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { drawTrace, gridSize, phaseAt, traceRows } from "@/lib/dot-chart";
 import { cn } from "@/lib/utils";
 
-// The text beside the graph, one per shape the graph takes, in that order.
+// The text above the graph, one per shape the graph takes, in that order.
 const DESCRIPTIONS: { title: string; body: ReactNode }[] = [
   {
     title: "Micro-chaos",
@@ -127,45 +127,41 @@ export function VisionSection() {
           better make these predictions.
         </h2>
 
-        <div className="mt-8 grid flex-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
-          <div className="relative min-h-64">
-            {/* Out of the flow, so its pixel size can never stretch the box it
-                is measured from. Inline, so that holds even while CSS is
-                missing. */}
-            <canvas
-              ref={canvasRef}
-              aria-hidden
-              style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-              }}
-            />
-          </div>
-          {/* The descriptions share one cell, so the box fits the longest. Only
-              the current one shows, but screen readers get all three. */}
-          <div className="grid min-h-64 border border-white/15 bg-white/5 p-6 lg:p-8">
-            {DESCRIPTIONS.map(({ title, body }, index) => (
-              <div
-                key={title}
-                className={cn(
-                  "col-start-1 row-start-1 transition-opacity duration-300 motion-reduce:transition-none",
-                  // The old text is gone before the new one fades in.
-                  index === phase
-                    ? "delay-200"
-                    : "pointer-events-none opacity-0",
-                )}
-              >
-                <h3 className="font-heading text-2xl leading-tight font-normal tracking-tight lg:text-3xl">
-                  {title}
-                </h3>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-pretty text-white/80 lg:text-lg lg:leading-relaxed">
-                  {body}
-                </p>
-              </div>
-            ))}
-          </div>
+        {/* The descriptions share one cell, so the graph below never moves. Only
+            the current one shows, but screen readers get all three. */}
+        <div className="mt-8 grid">
+          {DESCRIPTIONS.map(({ title, body }, index) => (
+            <div
+              key={title}
+              className={cn(
+                "col-start-1 row-start-1 grid gap-x-6 gap-y-3 transition-opacity duration-300 motion-reduce:transition-none lg:grid-cols-[1fr_2fr]",
+                // The old text is gone before the new one fades in.
+                index === phase ? "delay-200" : "pointer-events-none opacity-0",
+              )}
+            >
+              <h3 className="font-heading text-2xl leading-tight font-normal tracking-tight lg:text-3xl">
+                {title}
+              </h3>
+              <p className="max-w-4xl text-base leading-relaxed text-pretty text-white/80 lg:text-lg lg:leading-relaxed">
+                {body}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="relative mt-8 min-h-40 flex-1">
+          {/* Out of the flow, so its pixel size can never stretch the box it is
+              measured from. Inline, so that holds even while CSS is missing. */}
+          <canvas
+            ref={canvasRef}
+            aria-hidden
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+            }}
+          />
         </div>
       </div>
     </section>
