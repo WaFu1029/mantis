@@ -122,7 +122,7 @@ export default function DemoPage() {
           <div className="pt-2">
             <button
               type="submit"
-              className="inline-flex h-11 items-center rounded-[4px] bg-neutral-950 px-5 text-[15px] font-medium text-white transition-colors hover:bg-neutral-800"
+              className="inline-flex h-11 items-center rounded-[4px] bg-ink px-5 text-[15px] font-medium text-white transition-colors hover:bg-ink/85"
             >
               Request a demo
             </button>
