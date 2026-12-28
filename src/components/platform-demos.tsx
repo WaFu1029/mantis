@@ -76,7 +76,7 @@ export function TimelineDemo({ className }: { className?: string }) {
             )}
             <span
               className={cn(
-                "flex size-8 shrink-0 items-center justify-center rounded-full",
+                "flex size-8 shrink-0 items-center justify-center rounded-[8px]",
                 alert ? "bg-ink text-[#f0fe73]" : SYSTEMS[system].className,
               )}
             >
