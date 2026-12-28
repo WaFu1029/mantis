@@ -9,39 +9,14 @@ export const metadata: Metadata = {
     "Mantis is hiring its first commercial person in New York, under whichever of four titles fits you best.",
 };
 
-const STEPS = [
-  {
-    title: "Apply",
-    description: "Send your numbers, your résumé, and a short video.",
-  },
-  {
-    title: "Talk to the founder",
-    description:
-      "A 30-minute call about your track record and your questions, usually within a day.",
-  },
-  {
-    title: "Sell us something",
-    description:
-      "One working session. You present a deal you ran, then critique our pitch.",
-  },
-  {
-    title: "Get an offer",
-    description:
-      "We check references, then give you a decision and the reasons for it.",
-  },
-];
-
 const headingClass =
   "font-heading text-2xl font-normal tracking-tight text-ink sm:text-[1.75rem]";
 const bodyClass = "text-sm leading-relaxed text-ink";
-// Shared so the intro and roles line up with the rows below them.
-const columnsClass = "grid gap-x-12 lg:grid-cols-[2fr_3fr]";
-const rowClass = `${columnsClass} gap-y-4 border-t border-neutral-300 py-7`;
 
 export default function OpenRolesPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-10 pb-24 sm:px-20">
-      <div className={`${columnsClass} mt-2 gap-y-9 pb-7`}>
+      <div className="mt-2 grid gap-x-12 gap-y-9 lg:grid-cols-[2fr_3fr]">
         {/* Stays in view while the roles scroll past it. */}
         <div className="self-start lg:sticky lg:top-12">
           <PageTitle>
@@ -83,22 +58,6 @@ export default function OpenRolesPage() {
           </ul>
         </section>
       </div>
-
-      <section className={rowClass}>
-        <h2 className={headingClass}>How we hire</h2>
-        <ol className="grid max-w-xl gap-x-8 gap-y-5 sm:grid-cols-2">
-          {STEPS.map((step, index) => (
-            <li key={step.title}>
-              <h3 className="text-sm font-medium text-ink">
-                {index + 1}. {step.title}
-              </h3>
-              <p className="mt-1 text-sm leading-relaxed text-ink">
-                {step.description}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
     </main>
   );
 }
