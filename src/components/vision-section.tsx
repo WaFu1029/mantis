@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const DESCRIPTIONS: { title: string; body: string }[] = [
   {
     title: "Micro-chaos",
-    body: "The next word you’ll type, one impulse purchase, a momentary mood spike. This is beyond today’s models, but exactly where we’re headed. The long-term goal is perfect prediction.",
+    body: "The next word you’ll type, an impulse purchase, a momentary mood spike. This is beyond today’s models, but exactly where we’re headed. The long-term goal is perfect prediction.",
   },
   {
     title: "Stable routines",
