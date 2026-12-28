@@ -1,50 +1,47 @@
-// One heartbeat for the home hero, worked out once as cells on the dot grid.
+// The heartbeat in the home hero, worked out once as cells on the dot grid.
 
-/** The trace as [column, height] corners, with height counted from the resting line. */
+/** The beat as [column, height] corners, with height counted from the resting line. */
 const TRACE: [number, number][] = [
-  [0, 0],
-  [26, 0],
+  // Reaches past both ends, so the beat joins the resting line cleanly.
+  [-4, 0],
+  [2, 0],
   // The small bump before the beat.
-  [28, 2],
-  [30, 3],
-  [32, 2],
-  [34, 0],
-  [37, 0],
+  [4, 2],
+  [6, 3],
+  [8, 2],
+  [10, 0],
+  [13, 0],
   // The spike.
-  [38.5, -2],
-  [42, 15],
-  [46, -5],
-  [48, 0],
-  [51, 0],
+  [14.5, -2],
+  [18, 15],
+  [22, -5],
+  [24, 0],
+  [27, 0],
   // The rounded bump after it.
-  [53.5, 3],
-  [56.5, 5],
-  [59.5, 3],
-  [62, 0],
-  [68, 0],
+  [29.5, 3],
+  [32.5, 5],
+  [35.5, 3],
+  [38, 0],
+  [44, 0],
 ];
 
-/** Length of the trace, in cells. */
-export const BEAT_COLUMNS = 68;
+/** Width of the beat, in cells. */
+export const BEAT_COLUMNS = 40;
 /** Column of the top of the spike. */
-export const SPIKE_COLUMN = 42;
+export const SPIKE_COLUMN = 18;
 const TOP = 17;
 const BOTTOM = -7;
 
-/** The trace fades in over this many columns, which gives it a tail. */
-const TAIL = 24;
 /** Half the thickness of the line, in cells. */
 const LINE = 0.8;
 /** Width of the clear outline around the line, in cells. */
 const OUTLINE = 1.4;
 
 export type Cell = {
-  column: number;
   /** Rows above the resting line. */
   height: number;
+  /** Part of the line, rather than the clear outline around it. */
   lit: boolean;
-  /** From 0 at the end of the tail to 1. */
-  strength: number;
 };
 
 function distanceToTrace(x: number, y: number) {
@@ -61,21 +58,22 @@ function distanceToTrace(x: number, y: number) {
   return nearest;
 }
 
-/** Every cell the heartbeat covers, including the clear outline. */
-export function heartbeat(): Cell[] {
+function cellsAt(column: number): Cell[] {
   const cells: Cell[] = [];
-  for (let column = 0; column < BEAT_COLUMNS; column++) {
-    for (let height = BOTTOM; height <= TOP; height++) {
-      // Half a cell up, so the resting line is two dots thick.
-      const d = distanceToTrace(column + 0.5, height + 0.5);
-      if (d > LINE + OUTLINE) continue;
-      cells.push({
-        column,
-        height,
-        lit: d <= LINE,
-        strength: Math.min(1, (column + 0.5) / TAIL),
-      });
-    }
+  for (let height = BOTTOM; height <= TOP; height++) {
+    // Half a cell up, so the resting line is two dots thick.
+    const d = distanceToTrace(column + 0.5, height + 0.5);
+    if (d <= LINE + OUTLINE) cells.push({ height, lit: d <= LINE });
   }
   return cells;
+}
+
+/** The cells of the beat, column by column. */
+export function heartbeat(): Cell[][] {
+  return Array.from({ length: BEAT_COLUMNS }, (_, column) => cellsAt(column));
+}
+
+/** The cells in one column of the resting line. */
+export function restingLine(): Cell[] {
+  return cellsAt(-2);
 }

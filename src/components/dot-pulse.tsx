@@ -2,13 +2,16 @@
 
 import { useEffect, useRef } from "react";
 import { MAX_RADIUS, PITCH } from "@/lib/dot-grid";
-import { BEAT_COLUMNS, heartbeat, SPIKE_COLUMN } from "@/lib/heartbeat";
+import {
+  BEAT_COLUMNS,
+  heartbeat,
+  restingLine,
+  SPIKE_COLUMN,
+} from "@/lib/heartbeat";
 
 const YELLOW = "#f0fe73";
-// The hero's own colors, for clearing dots around the line and bringing them
-// back along the tail.
+// The hero background, painted over the dots right around the line.
 const BLUE = "#3763c8";
-const PINK = "#f4b6e4";
 
 /** Height of the drawing, in cells. */
 const ROWS = 32;
@@ -18,12 +21,13 @@ const BASELINE = 13;
 const STEPS_PER_SECOND = 16;
 /** Columns the beat moves each time. */
 const STEP = 4;
-/** Empty moves after a beat has left, before the next one starts. */
+/** Moves the line stays flat for after a beat has left. */
 const REST = 8;
 
 /**
- * One heartbeat at a time, crossing the hero's dot grid from left to right.
- * Has to sit at the bottom center of DotTransition so that the grids line up.
+ * A line across the hero's dot grid that is always lit, with one heartbeat at a
+ * time traveling along it from left to right. Has to sit at the bottom center of
+ * DotTransition so that the grids line up.
  */
 export function DotPulse({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -34,7 +38,8 @@ export function DotPulse({ className }: { className?: string }) {
     const context = canvas?.getContext("2d");
     if (!canvas || !holder || !context) return;
 
-    const cells = heartbeat();
+    const beat = heartbeat();
+    const rest = restingLine();
     const scale = Math.max(2, Math.ceil(window.devicePixelRatio || 1));
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let columns = 0;
@@ -43,35 +48,29 @@ export function DotPulse({ className }: { className?: string }) {
     let started = 0;
     let shown: number | null = null;
 
-    function dot(x: number, y: number, radius: number, color: string) {
-      context!.fillStyle = color;
-      context!.beginPath();
-      context!.arc(x, y, radius, 0, Math.PI * 2);
-      context!.fill();
-    }
-
-    /** Draws the beat with its tail starting at the given column. */
+    /** Draws the line, with the beat starting at the given column. */
     function draw(start: number) {
       if (start === shown) return;
       shown = start;
       context!.clearRect(0, 0, columns * PITCH, ROWS * PITCH);
 
-      for (const { column, height, lit, strength } of cells) {
-        const left = (start + column) * PITCH;
-        if (left < 0 || left >= columns * PITCH) continue;
-        const top = (ROWS - BASELINE - height - 1) * PITCH;
-        const x = left + PITCH / 2;
-        const y = top + PITCH / 2;
-
-        context!.fillStyle = BLUE;
-        context!.fillRect(left, top, PITCH, PITCH);
-        if (lit) {
-          if (strength < 1) dot(x, y, MAX_RADIUS, PINK);
-          context!.globalAlpha = strength;
-          dot(x, y, MAX_RADIUS + 0.3 * strength, YELLOW);
-          context!.globalAlpha = 1;
-        } else if (strength < 1) {
-          dot(x, y, MAX_RADIUS * (1 - strength), PINK);
+      for (let column = 0; column < columns; column++) {
+        for (const { height, lit } of beat[column - start] ?? rest) {
+          const left = column * PITCH;
+          const top = (ROWS - BASELINE - height - 1) * PITCH;
+          context!.fillStyle = BLUE;
+          context!.fillRect(left, top, PITCH, PITCH);
+          if (!lit) continue;
+          context!.fillStyle = YELLOW;
+          context!.beginPath();
+          context!.arc(
+            left + PITCH / 2,
+            top + PITCH / 2,
+            MAX_RADIUS + 0.3,
+            0,
+            Math.PI * 2,
+          );
+          context!.fill();
         }
       }
     }
@@ -103,6 +102,8 @@ export function DotPulse({ className }: { className?: string }) {
       canvas!.style.width = `${columns * PITCH}px`;
       context!.scale(scale, scale);
       shown = null;
+      // The flat line shows right away, before the first beat.
+      draw(-BEAT_COLUMNS);
       update();
     }
 
