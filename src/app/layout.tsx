@@ -30,7 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistSerifRegular.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body
+        // Some browser extensions add an attribute here before React loads.
+        suppressHydrationWarning
+        className="min-h-full flex flex-col"
+      >
         <script dangerouslySetInnerHTML={{ __html: conceptBannerScript }} />
         <div className="flex min-h-dvh flex-col bg-white">
           <SiteHeader />
