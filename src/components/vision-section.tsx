@@ -5,15 +5,13 @@ import { drawTrace, gridSize, phaseAt, traceRows } from "@/lib/dot-chart";
 import { cn } from "@/lib/utils";
 
 // The text beside the graph, one per shape the graph takes, in that order.
-const DESCRIPTIONS: { title: string; tag: string; body: ReactNode }[] = [
+const DESCRIPTIONS: { title: string; body: ReactNode }[] = [
   {
     title: "Stable aggregates",
-    tag: "The target",
     body: "Resting-heart-rate trends, sleep architecture, adherence rates, the slow drift of a cognitive baseline. Averages over the chaos beneath them — highly forecastable. This is where diagnostics live.",
   },
   {
     title: "Stable routines",
-    tag: "Reachable",
     body: (
       <>
         Habit- and constraint-anchored patterns: where you sleep, your commute,
@@ -24,7 +22,6 @@ const DESCRIPTIONS: { title: string; tag: string; body: ReactNode }[] = [
   },
   {
     title: "Micro-chaos",
-    tag: "The long game",
     body: "The next word you’ll type, one impulse purchase, a momentary mood spike. Beyond today’s models — and exactly where we’re headed. The long-term goal is perfect prediction.",
   },
 ];
@@ -133,7 +130,7 @@ export function VisionSection() {
           {/* The descriptions share one cell, so the box fits the longest. Only
               the current one shows, but screen readers get all three. */}
           <div className="grid min-h-64 border border-white/15 bg-white/5 p-6 lg:p-8">
-            {DESCRIPTIONS.map(({ title, tag, body }, index) => (
+            {DESCRIPTIONS.map(({ title, body }, index) => (
               <div
                 key={title}
                 className={cn(
@@ -144,14 +141,9 @@ export function VisionSection() {
                     : "pointer-events-none opacity-0",
                 )}
               >
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <h3 className="font-heading text-2xl leading-tight font-normal tracking-tight lg:text-3xl">
-                    {title}
-                  </h3>
-                  <span className="rounded-[4px] border border-white/30 px-2 py-1 text-[13px] leading-none font-medium">
-                    {tag}
-                  </span>
-                </div>
+                <h3 className="font-heading text-2xl leading-tight font-normal tracking-tight lg:text-3xl">
+                  {title}
+                </h3>
                 <p className="mt-4 max-w-md text-base leading-relaxed text-pretty text-white/80 lg:text-lg lg:leading-relaxed">
                   {body}
                 </p>
