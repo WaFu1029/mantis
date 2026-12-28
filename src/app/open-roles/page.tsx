@@ -76,10 +76,6 @@ export default function OpenRolesPage() {
             under four titles with the same work, requirements, and pay, so
             apply under the one that sounds like you.
           </p>
-          <p className="mt-3 max-w-md text-[13px] leading-relaxed text-neutral-500">
-            Base pay depends on experience. Commission is on the first year of
-            every contract you close.
-          </p>
         </div>
 
         <section aria-label="Roles">
