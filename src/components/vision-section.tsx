@@ -85,10 +85,18 @@ export function VisionSection() {
 
         <div className="mt-8 grid flex-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
           <div className="relative min-h-64">
+            {/* Out of the flow, so its pixel size can never stretch the box it
+                is measured from. Inline, so that holds even while CSS is
+                missing. */}
             <canvas
               ref={canvasRef}
               aria-hidden
-              className="absolute inset-0 size-full"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+              }}
             />
           </div>
           <div className="min-h-64 border border-white/15 bg-white/5" />
