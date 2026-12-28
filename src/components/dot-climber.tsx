@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { cliff, climber, rock, slide, STILL_POSE } from "@/lib/dot-climber";
 import { MAX_RADIUS, PITCH } from "@/lib/dot-grid";
 import { distance } from "@/lib/dot-runners";
+import { cn } from "@/lib/utils";
 
 const PINK = "#f4b6e4";
 const YELLOW = "#f0fe73";
@@ -134,5 +135,14 @@ export function DotClimber({ className }: { className?: string }) {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden className={className} />;
+  return (
+    <div aria-hidden className={cn("relative", className)}>
+      {/* Out of the flow, so its pixel size can never stretch the box it is
+          measured from. Inline, so that holds even while CSS is missing. */}
+      <canvas
+        ref={canvasRef}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+      />
+    </div>
+  );
 }

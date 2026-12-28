@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { MAX_RADIUS, MIN_RADIUS, PITCH } from "@/lib/dot-grid";
+import { cn } from "@/lib/utils";
 
 /** A glow made of dots, largest in the middle and shrinking to nothing at the
     edge of its box. */
@@ -47,5 +48,14 @@ export function DotHalo({
     return () => resize.disconnect();
   }, [color]);
 
-  return <canvas ref={canvasRef} aria-hidden className={className} />;
+  return (
+    <div aria-hidden className={cn("relative", className)}>
+      {/* Out of the flow, so its pixel size can never stretch the box it is
+          measured from. Inline, so that holds even while CSS is missing. */}
+      <canvas
+        ref={canvasRef}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+      />
+    </div>
+  );
 }
