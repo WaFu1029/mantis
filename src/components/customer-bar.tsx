@@ -60,7 +60,7 @@ export function CustomerBar() {
         </li>
       </ul>
 
-      <div className="mt-14 grid gap-10 border-t border-white/15 pt-14 md:grid-cols-3">
+      <div className="mt-24 grid gap-10 md:grid-cols-3">
         {QUOTES.map(({ text, name, role }) => (
           <figure key={name} className="flex flex-col justify-between gap-6">
             <blockquote className="font-heading text-2xl leading-snug tracking-tight text-balance">
