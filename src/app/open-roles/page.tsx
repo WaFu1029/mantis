@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageTitle } from "@/components/page-title";
 import { ROLES } from "@/lib/roles";
 
 export const metadata: Metadata = {
@@ -67,9 +68,9 @@ export default function OpenRolesPage() {
       <div className={`${columnsClass} mt-2 gap-y-9 pb-7`}>
         {/* Stays in view while the roles scroll past it. */}
         <div className="self-start lg:sticky lg:top-12">
-          <h1 className="font-heading text-4xl font-normal tracking-tight text-balance text-ink sm:text-[2.75rem] sm:leading-[1.05]">
+          <PageTitle>
             Get hired by the end of the week
-          </h1>
+          </PageTitle>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink">
             We have one opening: the first person to sell Mantis. It’s listed
             under four titles with the same work, requirements, and pay, so
