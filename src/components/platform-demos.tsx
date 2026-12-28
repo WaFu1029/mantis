@@ -92,7 +92,7 @@ export function TimelineDemo({ className }: { className?: string }) {
                 )}
                 <span
                   className={cn(
-                    "flex size-7 shrink-0 items-center justify-center rounded-full",
+                    "flex size-7 shrink-0 items-center justify-center rounded-[8px]",
                     SYSTEMS[system],
                   )}
                 >
