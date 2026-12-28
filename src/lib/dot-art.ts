@@ -8,7 +8,7 @@ export const ROWS = 24;
 export const FRAMES = 8;
 
 export type Dot = [column: number, row: number];
-export type Color = "ink" | "white" | "yellow";
+export type Color = "ink" | "white" | "yellow" | "pink";
 export type Layer = { color: Color; frames: Dot[][] };
 
 const LETTERS: Record<string, Color> = { "#": "ink", o: "white", "*": "yellow" };
@@ -149,7 +149,7 @@ function inWatch(column: number, row: number) {
 export const WATCH: Layer[] = [
   { color: "ink", frames: [where((c, r) => inFace(c, r) || inWatch(c, r))] },
   {
-    color: "yellow",
+    color: "pink",
     frames: eachFrame((frame) =>
       PULSE.slice(0, frame * 2 + 2).flatMap(([low, high], column) =>
         Array.from(
