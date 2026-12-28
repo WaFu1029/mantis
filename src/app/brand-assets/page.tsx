@@ -102,7 +102,7 @@ function GlyphTile({
 export default function BrandAssetsPage() {
   return (
     <main className="-mt-(--header-height) flex flex-1 flex-col bg-brand px-10 pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:px-20">
-      <h1 className="text-5xl font-semibold tracking-tight text-white sm:text-7xl">
+      <h1 className="font-heading text-5xl font-normal tracking-tight text-white sm:text-7xl">
         Brand Assets
       </h1>
 
