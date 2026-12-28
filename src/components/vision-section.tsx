@@ -18,12 +18,12 @@ const HOLD = 6;
 const MORPH_ONE = [0.24, 0.38];
 const MORPH_TWO = [0.62, 0.76];
 
-const EDGE = "rgba(255,255,255,0.18)";
+const EDGE = "rgba(26,24,29,0.16)";
 // The tiled background draws a line at the start of every cell, which gives
 // the top and left edges. A border on the other two sides completes the frame
 // -- tiling alone would either double an edge or leave one open.
 const GRID = [
-  "bg-[linear-gradient(to_right,rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(to_right,rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.18)_1px,transparent_1px)]",
+  "bg-[linear-gradient(to_right,rgba(26,24,29,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(26,24,29,0.07)_1px,transparent_1px),linear-gradient(to_right,rgba(26,24,29,0.16)_1px,transparent_1px),linear-gradient(to_bottom,rgba(26,24,29,0.16)_1px,transparent_1px)]",
   "[background-size:calc(100%/60)_calc(100%/30),calc(100%/60)_calc(100%/30),calc(100%/12)_calc(100%/6),calc(100%/12)_calc(100%/6)]",
   "border-r border-b",
 ].join(" ");
@@ -97,13 +97,13 @@ export function VisionSection() {
     <section
       id="vision"
       ref={holderRef}
-      className="relative scroll-mt-0 bg-ink"
+      className="relative scroll-mt-0 bg-white"
       style={{ height: `${HOLD * 100}vh` }}
     >
       {/* Pinned for the length of the holder above, so the trace changes in
           place while the page scrolls past it. */}
       <div className="sticky top-0 flex h-dvh flex-col px-10 py-20 sm:px-20 sm:py-28">
-        <h2 className="max-w-4xl font-heading text-2xl leading-snug font-normal tracking-tight text-balance text-white sm:text-4xl">
+        <h2 className="max-w-4xl font-heading text-2xl leading-snug font-normal tracking-tight text-balance text-ink sm:text-4xl">
           Raw behavior is chaotic, but it&rsquo;s not when you zoom out.
         </h2>
 
@@ -116,7 +116,7 @@ export function VisionSection() {
               viewBox={`0 0 ${WINDOW} 200`}
               preserveAspectRatio="none"
               aria-hidden
-              className="h-28 w-full text-white sm:h-36"
+              className="h-28 w-full text-ink sm:h-36"
             >
               <g ref={groupRef}>
                 <path
@@ -132,7 +132,7 @@ export function VisionSection() {
               </g>
             </svg>
           </div>
-          <div className="min-h-64 border border-white/15 bg-white/5" />
+          <div className="min-h-64 border border-neutral-200 bg-neutral-50" />
         </div>
       </div>
     </section>
