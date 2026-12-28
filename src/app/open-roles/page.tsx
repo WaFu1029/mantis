@@ -99,17 +99,6 @@ export default function OpenRolesPage() {
           ))}
         </ol>
       </section>
-
-      <p className={`border-t border-neutral-300 pt-7 ${bodyClass}`}>
-        Questions before you apply? Write to{" "}
-        <a
-          href="mailto:georgia@mantisbiotech.com"
-          className="text-brand underline hover:no-underline"
-        >
-          georgia@mantisbiotech.com
-        </a>
-        .
-      </p>
     </main>
   );
 }
