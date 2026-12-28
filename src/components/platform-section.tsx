@@ -1,10 +1,7 @@
 import type { ReactNode } from "react";
 import { DotHalo } from "@/components/dot-halo";
-import {
-  CausesDemo,
-  IdentityDemo,
-  TimelineDemo,
-} from "@/components/platform-demos";
+import { IssueDemo } from "@/components/issue-demo";
+import { IdentityDemo, TimelineDemo } from "@/components/platform-demos";
 import { cn } from "@/lib/utils";
 
 function Panel({
@@ -36,7 +33,7 @@ function Panel({
       <div className="relative mt-10 flex flex-1 items-center justify-center py-10">
         <DotHalo
           color={halo}
-          className="absolute top-1/2 left-1/2 h-full w-full max-w-[880px] -translate-1/2"
+          className="absolute top-1/2 left-1/2 h-[calc(100%+3rem)] w-[calc(100%+3rem)] max-w-[1160px] -translate-1/2"
         />
         {children}
       </div>
@@ -63,26 +60,29 @@ export function PlatformSection() {
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
         <Panel
-          title="Follow every patient"
-          text="Visits, lab samples and scans share one timeline, so you can see what is holding things up."
+          title="Trace every issue to its source"
+          text="Open a category to see the sites, the records and the exact checks that failed."
           halo="#f4b6e4"
           className="lg:col-span-2"
         >
-          <TimelineDemo className="relative w-full max-w-[560px]" />
+          {/* Tall enough for the open list, so the page below stays put. */}
+          <div className="relative w-full max-w-[880px] lg:min-h-[830px]">
+            <IssueDemo />
+          </div>
         </Panel>
         <Panel
-          title="Match records across systems"
-          text="Each system has its own ID for the same site. Mantis links them and shows how sure it is of every match."
-          halo="#3763c8"
-        >
-          <IdentityDemo className="relative w-full max-w-[400px]" />
-        </Panel>
-        <Panel
-          title="Trace a delay to its cause"
-          text="Start with the biggest problem and open it up, down to the one reading that is missing."
+          title="Follow every subject"
+          text="EDC, lab and imaging events share one timeline, so you can see what no single system shows."
           halo="#f0fe73"
         >
-          <CausesDemo className="relative w-full max-w-[400px]" />
+          <TimelineDemo className="relative w-full max-w-[500px]" />
+        </Panel>
+        <Panel
+          title="Match sites across systems"
+          text="Each system has its own ID for the same site. Mantis maps them to one ID and scores every match."
+          halo="#3763c8"
+        >
+          <IdentityDemo className="relative w-full max-w-[500px]" />
         </Panel>
       </div>
     </section>
