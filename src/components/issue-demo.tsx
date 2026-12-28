@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils";
 // The video opens one path: Query Resolution, its first site, that site's first
 // record, then the failed checks. Only that path opens here too.
 
+// The three largest of the five categories in the video, so the card has room to
+// breathe. The totals still count all five.
 const CATEGORIES = [
   { name: "Query Resolution", note: "Unresolved data queries", share: 72, count: 1700, color: "bg-[#f0fe73] text-ink" },
   { name: "Data Quality", note: "Data completeness and accuracy issues", share: 18, count: 420, color: "bg-[#f4b6e4] text-ink" },
   { name: "Protocol Compliance", note: "High risk scores indicating compliance issues", share: 8, count: 187, color: "bg-brand text-white" },
-  { name: "Enrollment Rate", note: "Sites behind enrollment targets", share: 2, count: 42, color: "bg-ink text-white" },
-  { name: "Site Activation", note: "Sites not yet enrolling patients", share: 0, count: 0, color: "bg-ink/40 text-transparent" },
 ];
 const MOST = CATEGORIES[0].count;
 
@@ -143,7 +143,7 @@ export function IssueDemo({ className }: { className?: string }) {
     <div
       ref={ref}
       className={cn(
-        "flex flex-col rounded-[8px] border border-ink/15 bg-white p-4 text-ink",
+        "flex flex-col rounded-[8px] border border-ink/15 bg-white p-5 text-ink",
         className,
       )}
     >
@@ -154,7 +154,7 @@ export function IssueDemo({ className }: { className?: string }) {
         Click categories &rarr; sites &rarr; records &rarr; inspection
       </p>
 
-      <ul className="mt-3 flex min-h-0 flex-1 flex-col gap-1.5">
+      <ul className="mt-4 flex min-h-0 flex-1 flex-col gap-2.5">
         {CATEGORIES.map(({ name, note, share, count, color }, i) => (
           <li
             key={name}
@@ -167,7 +167,7 @@ export function IssueDemo({ className }: { className?: string }) {
             <Row
               open={i === 0 && level >= 1}
               onToggle={i === 0 ? toggle(1) : undefined}
-              className="shrink-0 flex-wrap gap-y-0.5 px-2.5 pt-1 pb-1.5 text-[13px] leading-[18px]"
+              className="shrink-0 flex-wrap gap-y-2 px-3 pt-2.5 pb-3 text-[13px] leading-[18px]"
             >
               <span
                 className={cn("mt-1 size-2.5 shrink-0 rounded-[3px]", color)}
@@ -180,7 +180,7 @@ export function IssueDemo({ className }: { className?: string }) {
               <span className="min-w-8 text-right font-semibold tabular-nums">
                 {count}
               </span>
-              <span className="block h-[13px] w-full rounded-[4px] bg-ink/6">
+              <span className="block h-4 w-full rounded-[4px] bg-ink/6">
                 <span
                   className={cn(
                     "flex h-full min-w-1 items-center justify-end overflow-hidden rounded-[4px] text-[11px] leading-none",
@@ -195,7 +195,7 @@ export function IssueDemo({ className }: { className?: string }) {
             </Row>
 
             {i === 0 && level >= 1 && (
-              <div className="flex min-h-0 flex-1 flex-col border-t border-ink/12 bg-ink/3 px-2.5 pt-2">
+              <div className="flex min-h-0 flex-1 flex-col border-t border-ink/12 bg-ink/3 px-3 pt-2.5">
                 <p className="text-xs font-medium">
                   135 sites contributing to this issue:
                 </p>
@@ -204,13 +204,17 @@ export function IssueDemo({ className }: { className?: string }) {
                   tabIndex={0}
                   role="region"
                   aria-label="Contributing sites"
-                  className="relative mt-1.5 min-h-0 flex-1 overflow-y-auto rounded-[6px] pb-5 outline-none mask-[linear-gradient(to_bottom,black_calc(100%-20px),transparent)] focus-visible:ring-2 focus-visible:ring-brand"
+                  className={cn(
+                    "relative mt-2 min-h-0 flex-1 overflow-y-auto rounded-[6px] pb-[23px] outline-none mask-[linear-gradient(to_bottom,black_calc(100%-20px),transparent)] focus-visible:ring-2 focus-visible:ring-brand",
+                    // Scrolling a closed list always stops on whole rows.
+                    level < 2 && "snap-y snap-mandatory",
+                  )}
                 >
                   <ul className="space-y-2">
                     {SITES.map(({ number, name, queries, points }, site) => (
                       <li
                         key={number}
-                        className="rounded-[6px] border border-ink/12 bg-white"
+                        className="snap-start rounded-[6px] border border-ink/12 bg-white"
                       >
                         <Row
                           open={site === 0 && level >= 2}
@@ -303,7 +307,7 @@ export function IssueDemo({ className }: { className?: string }) {
         ))}
       </ul>
 
-      <dl className="mt-3 grid grid-cols-3 border-t border-ink/12 pt-2.5 text-center">
+      <dl className="mt-4 grid grid-cols-3 border-t border-ink/12 pt-4 text-center">
         {[
           ["Total Issues", "2349"],
           ["Sites Affected", "239"],
@@ -311,7 +315,7 @@ export function IssueDemo({ className }: { className?: string }) {
         ].map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse">
             <dt className="text-xs text-ink/60">{label}</dt>
-            <dd className="leading-tight font-semibold">{value}</dd>
+            <dd className="text-lg leading-tight font-semibold">{value}</dd>
           </div>
         ))}
       </dl>
