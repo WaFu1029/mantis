@@ -2,7 +2,8 @@ import { DotArt } from "@/components/dot-art";
 import { type Layer, PIN, THUMB, WATCH } from "@/lib/dot-art";
 import { cn } from "@/lib/utils";
 
-// Worded to match the papers, so check them again before changing a number.
+// The numbers come from the papers, so check them again before changing one.
+// Song et al. give 93% as the most any model could reach, not a result.
 const FINDINGS: {
   art: Layer[];
   title: string;
@@ -14,23 +15,23 @@ const FINDINGS: {
   {
     art: PIN,
     title: "Up to 93% of your moves can be guessed",
-    text: "That’s the most any model could get right, based on three months of phone records from about 45,000 people. The limit was nearly the same for everyone.",
+    text: "Models were able to guess 93% of physical movements made by 45,000 people based on about three months of their phone records.",
     source: "Song et al., Science (2010)",
     href: "https://doi.org/10.1126/science.1177170",
     className: "bg-brand text-white",
   },
   {
     art: THUMB,
-    title: "300 Likes can know you better than a spouse",
-    text: "With about that many Facebook Likes, a model judged personality more accurately than the average spouse did.",
+    title: "Facebook knows you better than your spouse",
+    text: "With around 300 Facebook likes, models were able to judge personality more accurately than the average spouse.",
     source: "Youyou et al., PNAS (2015)",
     href: "https://doi.org/10.1073/pnas.1418680112",
     className: "bg-[#f4b6e4] text-ink",
   },
   {
     art: WATCH,
-    title: "A watch can notice illness before you do",
-    text: "Of 25 COVID-19 cases that showed up in smartwatch data, 22 did so by the time symptoms began, four of them at least nine days early.",
+    title: "Your watch can detect illness before you do",
+    text: "Of 25 COVID-19 cases that showed up in smartwatch data, 22 did so by the time symptoms began, and four of them did so at least nine days early.",
     source: "Mishra et al., Nature Biomedical Engineering (2020)",
     href: "https://doi.org/10.1038/s41551-020-00640-6",
     className: "bg-[#f0fe73] text-ink",
