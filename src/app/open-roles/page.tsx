@@ -73,7 +73,7 @@ const headingClass =
   "font-heading text-3xl font-normal tracking-tight text-ink sm:text-4xl";
 const bodyClass = "text-[17px] leading-relaxed text-ink";
 const rowClass =
-  "grid gap-x-12 gap-y-6 border-t border-neutral-200 py-10 lg:grid-cols-[2fr_3fr]";
+  "grid gap-x-12 gap-y-6 border-t border-neutral-300 py-10 lg:grid-cols-[2fr_3fr]";
 
 function BulletList({ items }: { items: string[] }) {
   return (
@@ -162,7 +162,7 @@ export default function OpenRolesPage() {
         </ol>
       </section>
 
-      <p className={`border-t border-neutral-200 pt-10 ${bodyClass}`}>
+      <p className={`border-t border-neutral-300 pt-10 ${bodyClass}`}>
         Questions before you apply? Write to{" "}
         <a
           href="mailto:georgia@mantisbiotech.com"

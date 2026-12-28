@@ -10,7 +10,7 @@ const fieldClass =
 const labelClass = "block text-[15px] font-medium text-ink";
 const helpClass = "mt-1.5 font-mono text-xs leading-relaxed text-neutral-500";
 const sectionLabelClass =
-  "border-b border-neutral-200 pb-2 font-mono text-xs tracking-widest text-neutral-500 uppercase";
+  "border-b border-neutral-300 pb-2 font-mono text-xs tracking-widest text-neutral-500 uppercase";
 
 export default function ApplyPage() {
   return (
@@ -283,7 +283,7 @@ export default function ApplyPage() {
               required
               accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               aria-describedby="resume-help"
-              className={`mt-2 ${fieldClass} file:mr-3 file:rounded-[4px] file:border file:border-neutral-300 file:bg-neutral-50 file:px-3 file:py-1 file:font-mono file:text-xs file:text-ink`}
+              className={`mt-2 ${fieldClass} file:mr-3 file:rounded-[4px] file:border file:border-neutral-300 file:bg-ink/5 file:px-3 file:py-1 file:font-mono file:text-xs file:text-ink`}
             />
             <p id="resume-help" className={helpClass}>
               PDF or Word, up to 3 MB.
@@ -320,7 +320,7 @@ export default function ApplyPage() {
             />
           </div>
 
-          <div className="mt-10 border-t border-neutral-200 pt-6">
+          <div className="mt-10 border-t border-neutral-300 pt-6">
             <div className="flex gap-3">
               <input
                 id="ad-measurement"
