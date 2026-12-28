@@ -276,12 +276,8 @@ export function ApplyForm({ intro }: { intro: React.ReactNode }) {
             type="url"
             required
             placeholder="https://loom.com/share/..."
-            aria-describedby="video-help"
             className={`mt-2 ${fieldClass}`}
           />
-          <p id="video-help" className={helpClass}>
-            One to two minutes. Make sure anyone with the link can view it.
-          </p>
         </div>
 
         <div className="mt-10 border-t border-neutral-300 pt-6">
