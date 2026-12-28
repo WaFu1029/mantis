@@ -62,14 +62,14 @@ export function PlatformSection() {
         See whole trials in one place.
       </h2>
       <p className="mt-5 max-w-md text-base leading-normal text-pretty">
-        Mantis connects the systems a clinical trial runs on, so finding an
-        answer takes one search.
+        Mantis connects the many systems clinical trials run on. Finding an
+        answer takes only one search.
       </p>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
         <Panel
           title="Trace every issue to its source"
-          text="Open a category to see the sites, the records and the exact checks that failed."
+          text="Open a category to see the sites, records, and exact checks that failed."
           halo="#f4b6e4"
           wide
         >
