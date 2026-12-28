@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { GeistPixelCircle } from "geist/font/pixel/circle";
 import { ColorBands, type ColorBand } from "@/components/color-bands";
 import { PageTitle } from "@/components/page-title";
 
@@ -68,7 +69,7 @@ function DownloadHover({
   );
 }
 
-// The mark in each color, on its background. Drawn as a two by two box.
+// The mark in each color, on its background. Stacked in one column beside the fonts.
 const MARKS: {
   color: string;
   file: string;
@@ -82,18 +83,6 @@ const MARKS: {
     className: "bg-brand",
   },
   {
-    color: "near-black",
-    file: "/brand/mantis-mark-black.svg",
-    tone: "light",
-    className: "bg-[#f4b6e4]",
-  },
-  {
-    color: "pink",
-    file: "/brand/mantis-mark-pink.svg",
-    tone: "dark",
-    className: "bg-ink",
-  },
-  {
     color: "blue",
     file: "/brand/mantis-mark-glyph-blue.svg",
     tone: "light",
@@ -101,15 +90,30 @@ const MARKS: {
   },
 ];
 
-// The site's typefaces, with the weights it uses. Each fills half of a box.
+// The typefaces, in a box three squares wide and two tall. The two main ones
+// are two squares wide, with room to show their letters.
 const FONTS = [
   {
     name: "Geist Serif",
+    wide: true,
     className: "bg-[#f4b6e4] font-heading text-ink",
     weights: [{ name: "Regular", className: "font-normal" }],
   },
   {
+    name: "Geist Mono",
+    wide: false,
+    className: "bg-ink font-mono text-white",
+    weights: [],
+  },
+  {
+    name: "Geist Pixel",
+    wide: false,
+    className: `bg-[#f0fe73] text-ink ${GeistPixelCircle.className}`,
+    weights: [],
+  },
+  {
     name: "Geist Sans",
+    wide: true,
     className: "bg-brand font-sans text-[#f0fe73]",
     weights: [
       { name: "Regular", className: "font-normal" },
@@ -117,6 +121,8 @@ const FONTS = [
     ],
   },
 ];
+
+const LETTERS = ["ABCDEFGHIJKLM", "NOPQRSTUVWXYZ", "abcdefghijklm", "nopqrstuvwxyz", "0123456789"];
 
 export default function BrandAssetsPage() {
   return (
@@ -152,12 +158,12 @@ export default function BrandAssetsPage() {
         {/* Right column: the mark, the fonts, then the wordmark. */}
         <div className="flex flex-col gap-6 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
           <div className="flex flex-col gap-6">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="grid aspect-square grid-cols-2">
+            <div className="grid gap-6 sm:grid-cols-[1fr_3fr]">
+              <div className="grid grid-cols-2 sm:grid-cols-1">
                 {MARKS.map(({ color, file, tone, className }) => (
                   <div
                     key={color}
-                    className={`group relative flex aspect-square items-center justify-center p-5 ${className}`}
+                    className={`group relative flex aspect-square items-center justify-center p-4 ${className}`}
                   >
                     <Image
                       src={asset(file)}
@@ -175,24 +181,35 @@ export default function BrandAssetsPage() {
                 ))}
               </div>
 
-              <div className="grid aspect-square grid-rows-2">
-                {FONTS.map(({ name, className, weights }) => (
+              <div className="grid aspect-3/2 grid-cols-3 grid-rows-2 sm:aspect-auto">
+                {FONTS.map(({ name, wide, className, weights }) => (
                   <div
                     key={name}
-                    className={`flex flex-col justify-center px-4 xl:px-6 ${className}`}
+                    className={`flex flex-col justify-between p-3 xl:p-4 ${wide ? "col-span-2" : ""} ${className}`}
                   >
-                    <p aria-hidden className="text-4xl leading-none tracking-tight xl:text-7xl">
-                      Aa
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-[15px] xl:mt-3">
-                      <p>{name}</p>
-                      <p className="flex gap-3 text-[13px]">
-                        {weights.map((weight) => (
-                          <span key={weight.name} className={weight.className}>
-                            {weight.name}
-                          </span>
-                        ))}
+                    <div aria-hidden className="flex items-start justify-between">
+                      <p className="text-4xl leading-none tracking-tight xl:text-7xl">
+                        Aa
                       </p>
+                      {wide && (
+                        <div className="text-[10px] leading-snug xl:text-[13px]">
+                          {LETTERS.map((line) => (
+                            <p key={line}>{line}</p>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-baseline justify-between gap-x-3 text-[11px] xl:text-[15px]">
+                      <p className="whitespace-nowrap">{name}</p>
+                      {weights.length > 0 && (
+                        <p className="flex gap-2 text-[11px] xl:gap-3 xl:text-[13px]">
+                          {weights.map((weight) => (
+                            <span key={weight.name} className={weight.className}>
+                              {weight.name}
+                            </span>
+                          ))}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -243,7 +260,8 @@ export default function BrandAssetsPage() {
               </p>
               <p>
                 Geist Serif is for titles and larger headings. Geist Sans is for
-                everything else.
+                everything else. Geist Mono is for data and small labels, and
+                Geist Pixel is for decoration.
               </p>
             </div>
             <span className="text-[13px] font-medium text-neutral-500">
