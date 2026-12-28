@@ -22,14 +22,14 @@ const QUESTIONS = [
 export function Faq({ className }: { className?: string }) {
   return (
     <section aria-labelledby="faq-title" className={className}>
-      <h2 id="faq-title" className="sr-only">
-        Frequently asked questions
+      <h2 id="faq-title" className="mb-1 text-[15px] text-white/60">
+        Questions
       </h2>
       {QUESTIONS.map(({ question, answer }) => (
         <details
           key={question}
           name="faq"
-          className="group border-b border-white/15 transition-colors has-[summary:focus-visible]:border-[#f0fe73] has-[summary:hover]:border-[#f0fe73] first-of-type:-mt-4"
+          className="group border-b border-white/15"
         >
           <summary className="group/question flex cursor-pointer list-none items-center justify-between gap-6 rounded-[4px] py-4 text-lg transition-colors outline-none hover:text-[#f0fe73] focus-visible:text-[#f0fe73] focus-visible:ring-2 focus-visible:ring-[#f0fe73] [&::-webkit-details-marker]:hidden">
             {question}
