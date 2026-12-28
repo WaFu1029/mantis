@@ -6,7 +6,6 @@
 
 @theme inline {
   --color-brand: #3763c8;
-  --color-brand-light: #7ba3f5;
   --color-ink: #1a181d;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
