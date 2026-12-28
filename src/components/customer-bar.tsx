@@ -29,7 +29,7 @@ export function CustomerBar() {
   return (
     <section
       aria-label="Hypothetical customers"
-      className="border-b border-white/15 bg-ink px-10 py-16 text-white sm:px-20 sm:py-20"
+      className="bg-ink px-10 py-16 text-white sm:px-20 sm:py-20"
     >
       <CustomerDisclaimer />
 
