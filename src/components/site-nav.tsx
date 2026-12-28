@@ -3,6 +3,7 @@
 import { NavigationMenu } from "@base-ui/react/navigation-menu";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { SectionLink } from "@/components/section-link";
 import { cn } from "@/lib/utils";
 
 const companyLinks = [
@@ -28,7 +29,7 @@ export function SiteNav({
       <NavigationMenu.List className="flex items-center gap-1">
         <NavigationMenu.Item>
           <NavigationMenu.Link
-            render={<Link href="/#vision" />}
+            render={<SectionLink href="/#vision" />}
             className={itemClass}
           >
             Vision

@@ -36,6 +36,9 @@ function Reveal({ children }: { children: React.ReactNode }) {
     // one would not scroll to it. Lift the panel clear of it.
     const onFocus = ({ target }: FocusEvent) => {
       if (reducedMotion.matches || !(target instanceof HTMLElement)) return;
+      // A clicked link is in view already, and moving now would undo the scroll
+      // that the click itself starts.
+      if (!target.matches(":focus-visible")) return;
       requestAnimationFrame(() => {
         // The footer moves with the page until the panel fills the window, so
         // a jump from far above can take a second pass.
