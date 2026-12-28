@@ -76,6 +76,10 @@ export default function OpenRolesPage() {
             under four titles with the same work, requirements, and pay, so
             apply under the one that sounds like you.
           </p>
+          <p className="mt-3 max-w-md text-[13px] leading-relaxed text-neutral-500">
+            Base pay depends on experience. Commission is on the first year of
+            every contract you close.
+          </p>
         </div>
 
         <section aria-label="Roles">
@@ -88,6 +92,9 @@ export default function OpenRolesPage() {
                 <h2 className={headingClass}>{role.title}</h2>
                 <p className="mt-2 text-[13px] text-neutral-500">
                   New York, hybrid, full-time
+                </p>
+                <p className="mt-0.5 text-[13px] text-neutral-500">
+                  $85,000 to $110,000 base, plus uncapped 15% commission
                 </p>
                 <p className={`mt-3.5 max-w-xl ${bodyClass}`}>
                   {role.description}
@@ -104,14 +111,6 @@ export default function OpenRolesPage() {
           </ul>
         </section>
       </div>
-
-      <section className={rowClass}>
-        <h2 className={headingClass}>Pay</h2>
-        <p className={`max-w-xl ${bodyClass}`}>
-          $85,000 to $110,000 base, depending on experience, plus an uncapped
-          15% commission on the first year of every contract you close.
-        </p>
-      </section>
 
       <section className={rowClass}>
         <h2 className={headingClass}>What you’ll do</h2>
