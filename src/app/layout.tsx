@@ -3,6 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { GeistSerifRegular } from "geist/font/serif/regular";
 import { ConceptBanner } from "@/components/concept-banner";
+import { FooterReveal } from "@/components/footer-reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { conceptBannerScript } from "@/lib/concept-banner";
@@ -35,7 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           {children}
         </div>
-        <SiteFooter />
+        <FooterReveal>
+          <SiteFooter />
+        </FooterReveal>
         <ConceptBanner />
       </body>
     </html>
