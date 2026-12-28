@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Faq } from "@/components/faq";
 import { Wordmark } from "@/components/wordmark";
 
 const COLUMNS = [
@@ -37,25 +38,30 @@ export function SiteFooter() {
     // Fills the screen, and grows past it when the screen is short. The extra
     // space at the bottom keeps the concept banner off the content.
     <footer className="flex min-h-dvh flex-col justify-between gap-24 bg-ink px-10 pt-20 pb-26 text-white in-data-banner-dismissed:pb-16 sm:px-20">
-      <nav aria-label="Footer" className="flex gap-12 sm:justify-end sm:gap-20">
-        {COLUMNS.map((column) => (
-          <div key={column.heading}>
-            <h2 className="text-[15px] font-medium">{column.heading}</h2>
-            <ul className="mt-3 space-y-2">
-              {column.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[15px] underline-offset-4 hover:underline"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </nav>
+      <div className="flex flex-col gap-16 lg:flex-row lg:justify-between">
+        {/* Tall enough for the longest answer, so opening one moves nothing. */}
+        <Faq className="min-h-80 w-full max-w-lg sm:min-h-72" />
+
+        <nav aria-label="Footer" className="flex gap-12 sm:gap-20">
+          {COLUMNS.map((column) => (
+            <div key={column.heading}>
+              <h2 className="text-[15px] font-medium">{column.heading}</h2>
+              <ul className="mt-3 space-y-2">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-[15px] underline-offset-4 hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
 
       {/* In a reversed wrap, items-start lines things up at the bottom. */}
       <div className="flex flex-wrap-reverse items-start justify-between gap-x-12 gap-y-12">
