@@ -9,11 +9,11 @@ export default function Home() {
       {/* Pulled up under the header, so the color runs to the top of the page. */}
       <section className="relative -mt-(--header-height) flex min-h-dvh flex-col overflow-hidden bg-brand px-10 pt-[calc(var(--header-height)+10vh)] pb-10 sm:px-20">
         <BackedBy className="relative z-10 mb-3 sm:mb-4" />
-        <h1 className="relative z-10 text-[clamp(1.9rem,7.6vw,8rem)] leading-[1.02] font-medium tracking-[-0.035em] text-white">
+        <h1 className="relative z-10 text-[clamp(1.9rem,7.6vw,8rem)] leading-[1.02] font-medium tracking-[-0.035em] text-ink">
           <span className="block whitespace-nowrap">Predictive models of</span>
           <span className="block whitespace-nowrap">human beings</span>
         </h1>
-        <p className="relative z-10 mt-6 max-w-xl text-[17px] leading-relaxed text-white/80 sm:mt-8 sm:text-xl lg:max-w-3xl">
+        <p className="relative z-10 mt-6 max-w-xl text-[17px] leading-relaxed text-ink sm:mt-8 sm:text-xl lg:max-w-3xl">
           Mantis builds living digital twins of human physiology and behavior,
           forecast to the horizon where a decision still has to be made.
         </p>

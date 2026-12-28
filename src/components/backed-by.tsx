@@ -5,7 +5,7 @@ import yCombinatorMark from "@/assets/y-combinator.svg";
 export function BackedBy({ className }: { className?: string }) {
   return (
     <div className={className}>
-      <div className="inline-flex items-center gap-3 rounded-full bg-white/12 py-1.5 pr-4 pl-4 ring-1 ring-white/25 backdrop-blur-sm">
+      <div className="inline-flex items-center gap-3 rounded-full bg-ink px-4 py-1.5">
         <span className="text-[13px] font-medium text-white sm:text-sm">
           Backed by
         </span>
