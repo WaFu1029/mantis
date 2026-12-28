@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Faq } from "@/components/faq";
+import { SectionLink } from "@/components/section-link";
 import { Wordmark } from "@/components/wordmark";
 
 // The same pages as the navbar, under the same names.
@@ -55,9 +56,9 @@ export function SiteFooter() {
                 {column.links.map(({ label, href }) => (
                   <li key={href}>
                     {href.startsWith("/") ? (
-                      <Link href={href} className={linkStyle}>
+                      <SectionLink href={href} className={linkStyle}>
                         {label}
-                      </Link>
+                      </SectionLink>
                     ) : (
                       <a
                         href={href}
