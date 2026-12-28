@@ -27,9 +27,11 @@ const APPENDIX_CONTENTS = [
 
 const CONTENTS_GROUPS = [CONTENTS, APPENDIX_CONTENTS];
 
-// Section headings are the size of the body text, set apart by the serif and space.
+// Section headings are the size of the body text, set apart by the serif, its
+// weight and space. Geist Serif has no medium, so a hairline stroke thickens the
+// regular to match.
 const headingClass =
-  "scroll-mt-24 font-heading text-[17px] leading-relaxed font-normal text-ink";
+  "scroll-mt-24 font-heading text-[17px] leading-relaxed font-normal text-ink [-webkit-text-stroke:0.025em_currentColor]";
 const bodyClass = "text-[17px] leading-relaxed text-ink";
 const leadInClass = "font-medium text-ink";
 const labelClass =
