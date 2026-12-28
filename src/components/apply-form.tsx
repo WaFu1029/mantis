@@ -60,7 +60,7 @@ function Confirmation() {
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
         <a
           href={MANTIS_APPLY_URL}
-          className="inline-flex h-11 items-center rounded-[4px] bg-neutral-950 px-5 text-[15px] font-medium text-white transition-colors hover:bg-neutral-800"
+          className="inline-flex h-11 items-center rounded-[4px] bg-ink px-5 text-[15px] font-medium text-white transition-colors hover:bg-ink/85"
         >
           Apply on Mantis&apos;s site
         </a>
@@ -307,24 +307,9 @@ export function ApplyForm({ intro }: { intro: React.ReactNode }) {
         </div>
 
         <div className="mt-8">
-          <p
-            id="concept-note"
-            className="mb-5 text-[15px] leading-relaxed text-ink"
-          >
-            This is a design concept, so nothing you enter is sent or saved. To
-            apply for real, use{" "}
-            <a
-              href={MANTIS_APPLY_URL}
-              className="text-brand underline hover:no-underline"
-            >
-              Mantis&apos;s application page
-            </a>
-            .
-          </p>
           <button
             type="submit"
-            aria-describedby="concept-note"
-            className="inline-flex h-11 items-center rounded-[4px] bg-neutral-950 px-5 text-[15px] font-medium text-white transition-colors hover:bg-neutral-800"
+            className="inline-flex h-11 items-center rounded-[4px] bg-ink px-5 text-[15px] font-medium text-white transition-colors hover:bg-ink/85"
           >
             Send application
           </button>

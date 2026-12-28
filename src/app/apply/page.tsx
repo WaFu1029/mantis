@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ApplyForm } from "@/components/apply-form";
-import { MANTIS_APPLY_URL } from "@/lib/roles";
 
 export const metadata: Metadata = {
   title: "Apply",
@@ -28,18 +27,6 @@ export default function ApplyPage() {
                 What you&apos;ve closed is more important to us than where
                 you&apos;ve worked. Have your figures ready and be specific.
                 Everything here is required.
-              </p>
-
-              <p className="mt-5 text-[17px] leading-relaxed text-ink">
-                This form is a design concept and doesn&apos;t send anything. To
-                apply for real, use{" "}
-                <a
-                  href={MANTIS_APPLY_URL}
-                  className="text-brand underline hover:no-underline"
-                >
-                  Mantis&apos;s application page
-                </a>
-                .
               </p>
 
               <p className="mt-5 text-[17px] leading-relaxed text-ink">
