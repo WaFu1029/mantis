@@ -6,9 +6,8 @@ export const metadata: Metadata = {
 };
 
 const fieldClass =
-  "w-full rounded-[4px] border border-neutral-300 bg-white px-3 py-2.5 text-[15px] text-neutral-950 placeholder:text-neutral-400 focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none";
-const labelClass = "block text-[15px] font-medium text-neutral-950";
-const helpClass = "mt-1.5 font-mono text-xs leading-relaxed text-neutral-500";
+  "w-full rounded-[4px] border border-neutral-300 bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-neutral-400 focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none";
+const labelClass = "block text-[15px] font-medium text-ink";
 
 const COMPANY_TYPES = [
   "Prime Contractor",
@@ -26,10 +25,10 @@ export default function DemoPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-4 pt-[8vh] pb-24 sm:px-8">
       <div className="mx-auto w-full max-w-3xl">
-        <h1 className="font-heading text-4xl font-normal tracking-tight text-neutral-950 sm:text-5xl">
+        <h1 className="font-heading text-4xl font-normal tracking-tight text-ink sm:text-5xl">
           See what we can do.
         </h1>
-        <p className="mt-5 text-[17px] leading-relaxed text-neutral-700">
+        <p className="mt-5 text-[17px] leading-relaxed text-ink">
           Fill out the form and we will get back to you shortly.
         </p>
 
@@ -116,13 +115,8 @@ export default function DemoPage() {
               id="details"
               name="details"
               rows={5}
-              aria-describedby="details-help"
               className={`mt-2 ${fieldClass}`}
             />
-            <p id="details-help" className={helpClass}>
-              What you&apos;re working on, which decisions you&apos;re trying to
-              forecast, anything we should know before we meet.
-            </p>
           </div>
 
           <div className="pt-2">

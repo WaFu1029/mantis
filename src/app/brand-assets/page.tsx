@@ -58,7 +58,7 @@ function DownloadHover({
       className={`absolute top-3 right-3 rounded-[4px] p-1.5 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 ${
         tone === "dark"
           ? "text-white outline-white hover:bg-white/15"
-          : "text-neutral-700 outline-brand hover:bg-neutral-900/10"
+          : "text-ink outline-brand hover:bg-neutral-900/10"
       }`}
     >
       <DownloadIcon />
@@ -119,7 +119,7 @@ export default function BrandAssetsPage() {
           </div>
 
           <div className="flex min-h-[200px] flex-col justify-between gap-6 bg-white p-6">
-            <div className="flex max-w-prose flex-col gap-4 text-[15px] leading-relaxed text-neutral-700">
+            <div className="flex max-w-prose flex-col gap-4 text-[15px] leading-relaxed text-ink">
               <p>
                 The blue (#3763C8) can be used individually or with the three
                 colors composing the &ldquo;sunset&rdquo; (#906EB8, #C57C97, and
@@ -186,7 +186,7 @@ export default function BrandAssetsPage() {
           </div>
 
           <div className="flex min-h-[200px] flex-col justify-between gap-6 bg-white p-6">
-            <div className="flex max-w-prose flex-col gap-4 text-[15px] leading-relaxed text-neutral-700">
+            <div className="flex max-w-prose flex-col gap-4 text-[15px] leading-relaxed text-ink">
               <p>
                 The logo and the wordmark can be displayed freely, including
                 together.

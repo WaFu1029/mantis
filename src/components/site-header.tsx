@@ -11,7 +11,7 @@ const focusClass =
 export function SiteHeader() {
   return (
     <header className="relative z-20 flex h-(--header-height) shrink-0 items-center justify-center px-4 sm:px-8">
-      <div className="flex h-12 w-full items-center justify-between rounded-[8px] bg-white px-1.5 shadow-sm ring-1 ring-ink/10 md:w-auto md:justify-start">
+      <div className="flex h-12 w-full items-center justify-between rounded-[8px] bg-white px-1.5 ring-1 ring-ink/10 md:w-auto md:justify-start">
         <Link
           href="/"
           className={`flex shrink-0 items-center gap-2.5 rounded-[5px] ${focusClass}`}
