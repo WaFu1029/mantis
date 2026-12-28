@@ -13,10 +13,8 @@ import { GROWING_ROWS, PITCH, rowRadius } from "@/lib/dot-grid";
 // traces themselves are 3000 wide.
 const WINDOW = 1000;
 const TRAVEL = 2000;
-// Where each morph happens within the pinned scroll. Outside these ranges only
-// the pan moves, so every phase gets read before it changes.
-const MORPH_ONE = [0.24, 0.38];
-const MORPH_TWO = [0.62, 0.76];
+// Where in the pinned scroll the trace takes on its second and third shape.
+const CHANGES = [0.34, 0.67];
 
 // Vertical fit: the curve value that sits at CENTER (a share of the height),
 // and how many curve units fill the whole height.
@@ -35,40 +33,39 @@ const FILL = "#f4b6e4";
 const EMPTY = "rgba(245,245,247,0.22)";
 const EMPTY_RADIUS = 0.9;
 
-// Flat, then a smooth transition, then flat again.
-function ramp(progress: number, [from, to]: number[]) {
-  const t = Math.min(1, Math.max(0, (progress - from) / (to - from)));
-  return t * t * (3 - 2 * t);
-}
-
-/** Which shape the trace is closest to: 0 aggregate, 1 routine, 2 chaos. */
+/** Which shape the trace has: 0 chaos, 1 routine, 2 aggregate. */
 export function phaseAt(progress: number) {
-  return [MORPH_ONE, MORPH_TWO].filter(
-    ([from, to]) => progress >= (from + to) / 2,
-  ).length;
+  return CHANGES.filter((change) => progress >= change).length;
 }
 
 /**
- * The grid row the trace crosses in each column. Aggregate -> routine -> chaos:
- * the second blend runs on the result of the first, so each phase holds before
- * the next one takes over.
+ * The grid row the trace crosses in each column. A `shape` between two phases
+ * is a blend of them. `progress` only pans the trace.
  */
-export function traceRows(progress: number, columns: number, rows: number) {
-  const toRoutine = ramp(progress, MORPH_ONE);
-  const toChaos = ramp(progress, MORPH_TWO);
+export function traceRows(
+  progress: number,
+  shape: number,
+  columns: number,
+  rows: number,
+) {
   const unitsPerColumn = WINDOW / columns;
   // Pan by whole columns, so a shape keeps its dots as it moves.
   const pan = Math.round((progress * TRAVEL) / unitsPerColumn);
+  const from = Math.min(1, Math.floor(shape));
+  const t = shape - from;
+  const mix = t * t * (3 - 2 * t);
 
   return Array.from({ length: columns }, (_, column) => {
     const i = Math.min(
       CURVE_AGGREGATE.length - 1,
       Math.round(((pan + column) * unitsPerColumn) / CURVE_STEP),
     );
-    const settled =
-      CURVE_AGGREGATE[i] + (CURVE_ROUTINE[i] - CURVE_AGGREGATE[i]) * toRoutine;
-    const chaos = CHAOS_MEAN + (CURVE_CHAOS[i] - CHAOS_MEAN) * CHAOS_GAIN;
-    const value = settled + (chaos - settled) * toChaos;
+    const values = [
+      CHAOS_MEAN + (CURVE_CHAOS[i] - CHAOS_MEAN) * CHAOS_GAIN,
+      CURVE_ROUTINE[i],
+      CURVE_AGGREGATE[i],
+    ];
+    const value = values[from] + (values[from + 1] - values[from]) * mix;
     const row = Math.round((CENTER + (value - MIDDLE) / UNITS) * rows);
     return Math.min(rows - 1, Math.max(0, row));
   });
