@@ -6,12 +6,14 @@
 
 @theme inline {
   --color-brand: #3763c8;
+  --color-brand-light: #7ba3f5;
   --color-ink: #1a181d;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  /* Geist Serif only comes in regular, so pair this with font-normal. */
+  --font-heading: var(--font-geist-serif-regular);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

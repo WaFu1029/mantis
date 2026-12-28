@@ -103,7 +103,7 @@ export function VisionSection() {
       {/* Pinned for the length of the holder above, so the trace changes in
           place while the page scrolls past it. */}
       <div className="sticky top-0 flex h-dvh flex-col px-10 py-20 sm:px-20 sm:py-28">
-        <h2 className="max-w-4xl text-2xl leading-snug tracking-tight text-balance text-white sm:text-4xl">
+        <h2 className="max-w-4xl font-heading text-2xl leading-snug font-normal tracking-tight text-balance text-white sm:text-4xl">
           Raw behavior is chaotic, but it&rsquo;s not when you zoom out.
         </h2>
 

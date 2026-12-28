@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { AsciiSkull } from "@/components/ascii-skull";
 import { BackedBy } from "@/components/backed-by";
 import { VisionSection } from "@/components/vision-section";
 
@@ -7,9 +6,9 @@ export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
       {/* Pulled up under the header, so the color runs to the top of the page. */}
-      <section className="relative -mt-(--header-height) flex min-h-dvh flex-col overflow-hidden bg-brand px-10 pt-[calc(var(--header-height)+10vh)] pb-10 sm:px-20">
+      <section className="relative -mt-(--header-height) flex min-h-dvh flex-col overflow-hidden bg-brand-light px-10 pt-[calc(var(--header-height)+10vh)] pb-10 sm:px-20">
         <BackedBy className="relative z-10 mb-3 sm:mb-4" />
-        <h1 className="relative z-10 text-[clamp(1.9rem,7.6vw,8rem)] leading-[1.02] font-medium tracking-[-0.035em] text-ink">
+        <h1 className="relative z-10 text-[clamp(1.9rem,7.6vw,8rem)] leading-[1.02] font-heading font-normal tracking-[-0.03em] text-ink">
           <span className="block whitespace-nowrap">Predictive models of</span>
           <span className="block whitespace-nowrap">human beings</span>
         </h1>
@@ -32,9 +31,7 @@ export default function Home() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.16)_0.5px,transparent_0.5px)] [background-position:right_bottom] [background-size:5.4px_9px]"
-        >
-          <AsciiSkull className="absolute hidden font-mono text-white/60 select-none md:block" />
-        </div>
+        />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-[linear-gradient(to_top,rgba(255,158,96,0.92)_0%,rgba(255,140,120,0.8)_18%,rgba(238,120,158,0.62)_38%,rgba(168,118,214,0.34)_62%,rgba(120,120,230,0)_100%)]"

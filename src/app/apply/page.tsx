@@ -16,7 +16,7 @@ export default function ApplyPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
       <div className="mx-auto w-full max-w-3xl">
-        <h1 className="text-4xl font-semibold tracking-tight text-neutral-950 sm:text-5xl">
+        <h1 className="font-heading text-4xl font-normal tracking-tight text-neutral-950 sm:text-5xl">
           Show us the numbers.
         </h1>
         <p className="mt-5 text-[17px] leading-relaxed text-neutral-700">

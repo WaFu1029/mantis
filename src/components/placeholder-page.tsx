@@ -12,7 +12,7 @@ export function PlaceholderPage({
           {eyebrow}
         </p>
       ) : null}
-      <h1 className="mt-2 text-5xl font-semibold tracking-tight text-neutral-950 sm:text-7xl">
+      <h1 className="mt-2 font-heading text-5xl font-normal tracking-tight text-neutral-950 sm:text-7xl">
         {title}
       </h1>
     </main>

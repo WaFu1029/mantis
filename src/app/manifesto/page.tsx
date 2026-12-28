@@ -23,7 +23,7 @@ const APPENDIX_CONTENTS = [
 ];
 
 const headingClass =
-  "scroll-mt-24 text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl";
+  "scroll-mt-24 font-heading text-2xl font-normal tracking-tight text-neutral-950 sm:text-3xl";
 const bodyClass = "text-[17px] leading-relaxed text-neutral-700";
 const leadInClass = "font-medium text-neutral-950";
 const labelClass =
@@ -46,7 +46,7 @@ export default function ManifestoPage() {
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
       <article className="mx-auto w-full max-w-3xl">
         <p className={labelClass}>Mantis Biotech — July 2026</p>
-        <h1 className="mt-4 text-5xl font-semibold tracking-tight text-neutral-950 sm:text-7xl">
+        <h1 className="mt-4 font-heading text-5xl font-normal tracking-tight text-neutral-950 sm:text-7xl">
           Manifesto
         </h1>
         <p className="mt-8 text-xl leading-relaxed text-neutral-950 sm:text-2xl">
@@ -268,7 +268,7 @@ export default function ManifestoPage() {
 
         <div className="mt-20 border-t border-neutral-200 pt-10">
           <p className={labelClass}>Appendix</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl">
+          <h2 className="mt-4 font-heading text-3xl font-normal tracking-tight text-neutral-950 sm:text-4xl">
             Supporting theory and evidence
           </h2>
         </div>
