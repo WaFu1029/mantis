@@ -37,7 +37,7 @@ const SOCIALS = [
 export function SiteFooter({ className }: { className?: string }) {
   return (
     <div className={className}>
-      <div className="border-t border-neutral-200 pt-8">
+      <div className="border-t border-neutral-300 pt-8">
         <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
           <div className="flex h-fit flex-col gap-5">
             <Link href="/" className="flex items-center gap-2.5">

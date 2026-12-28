@@ -26,11 +26,11 @@ export function SiteHeader() {
           <Image src={wordmark} alt="Mantis" className="h-4 w-auto" />
         </Link>
 
-        <SiteNav className="ml-8 hidden md:block" />
+        <SiteNav className="ml-5 hidden md:block" />
 
         <Link
           href="/demo"
-          className={`group inline-flex h-9 items-center gap-2 rounded-[5px] bg-brand px-4 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-brand/85 md:ml-8 ${focusClass}`}
+          className={`group inline-flex h-9 items-center gap-2 rounded-[5px] bg-brand px-4 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-brand/85 md:ml-5 ${focusClass}`}
         >
           Book a demo
           <ArrowRight

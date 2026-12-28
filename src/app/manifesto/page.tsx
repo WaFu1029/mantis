@@ -51,7 +51,7 @@ export default function ManifestoPage() {
 
         <nav
           aria-label="Contents"
-          className="mt-12 border-y border-neutral-200 py-6"
+          className="mt-12 border-y border-neutral-300 py-6"
         >
           <p className={labelClass}>Contents</p>
           <ol className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -261,7 +261,7 @@ export default function ManifestoPage() {
           </p>
         </section>
 
-        <div className="mt-20 border-t border-neutral-200 pt-10">
+        <div className="mt-20 border-t border-neutral-300 pt-10">
           <p className={labelClass}>Appendix</p>
           <h2 className="mt-4 font-heading text-3xl font-normal tracking-tight text-ink sm:text-4xl">
             Supporting theory and evidence
