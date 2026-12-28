@@ -8,15 +8,15 @@ import { cn } from "@/lib/utils";
 const DESCRIPTIONS: { title: string; body: string }[] = [
   {
     title: "Micro-chaos",
-    body: "The next word you’ll type, an impulse purchase, a momentary mood spike. This is beyond today’s models, but exactly where we’re headed. The long-term goal is perfect prediction.",
+    body: "These are the next word you’ll type, an impulse purchase, or a momentary mood spike. Predicting these is beyond today’s models, but it’s exactly where we’re headed. Our long-term goal is perfect prediction.",
   },
   {
     title: "Stable routines",
-    body: "Habit- and constraint-anchored patterns: where you sleep, your commute, your spending categories. Most weeks look a lot like the last one. The next one, therefore, is easier to predict.",
+    body: "These are habit- and constraint-anchored patterns, like where you sleep, your commute, or your spending categories. Most weeks look a lot like the last one. The next one, therefore, is easier to predict.",
   },
   {
     title: "Stable aggregates",
-    body: "Resting-heart-rate trends, sleep architecture, adherence rates, the slow drift of a cognitive baseline. The average behavior over the chaos is highly forecastable. This is where we gain diagnoses.",
+    body: "These are resting-heart-rate trends, sleep architecture, adherence rates, and the slow drift of a cognitive baseline. The average behavior over all the chaos is highly forecastable. This is where we gain diagnoses.",
   },
 ];
 
