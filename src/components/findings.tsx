@@ -48,7 +48,7 @@ export function Findings() {
         id="findings-title"
         className="text-center font-heading text-[clamp(1.9rem,3.5vw,3.5rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance"
       >
-        The ceiling has been measured.
+        Humans are predictable.
       </h2>
 
       <ul className="mt-12 grid gap-6 lg:grid-cols-3">
