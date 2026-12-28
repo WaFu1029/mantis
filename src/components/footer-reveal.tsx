@@ -98,7 +98,7 @@ function Reveal({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
         </section>
-        <DotEdge className="motion-reduce:bg-ink" />
+        <DotEdge className="text-brand motion-reduce:bg-ink" />
       </div>
 
       {/* Held against the bottom of the window. A footer taller than the window
