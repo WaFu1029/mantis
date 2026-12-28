@@ -4,7 +4,7 @@ import {
   CURVE_ROUTINE,
   CURVE_STEP,
 } from "@/lib/vision-curves";
-import { GROWING_ROWS, MAX_RADIUS, PITCH, rowRadius } from "@/lib/dot-grid";
+import { GROWING_ROWS, PITCH, rowRadius } from "@/lib/dot-grid";
 
 // The Vision chart, drawn on the same kind of dot grid as the hero: the trace
 // is a line of lit dots, and the dots under it shrink away with depth.
@@ -28,7 +28,9 @@ const UNITS = 190;
 const CHAOS_MEAN = 101;
 const CHAOS_GAIN = 1.8;
 
-const LINE = "#f0fe73";
+const LINE = "#3763c8";
+/** Nearly touching, so the blue holds up against the near-black. */
+const LINE_RADIUS = 3.9;
 const FILL = "#f4b6e4";
 const EMPTY = "rgba(245,245,247,0.22)";
 const EMPTY_RADIUS = 0.9;
@@ -106,7 +108,7 @@ export function drawTrace(
       let radius = EMPTY_RADIUS;
       if (r >= top && r <= bottom) {
         path = line;
-        radius = MAX_RADIUS + 0.3;
+        radius = LINE_RADIUS;
       } else if (depth > 0 && depth < GROWING_ROWS) {
         const size = rowRadius(GROWING_ROWS - 1 - depth);
         if (size > EMPTY_RADIUS) {
