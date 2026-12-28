@@ -94,8 +94,7 @@ export default function ApplyPage() {
                       <strong className="font-medium text-ink">
                         Unpolished is fine.
                       </strong>{" "}
-                      A phone in one take beats anything edited. We&apos;re
-                      listening to how you talk, not watching a production.
+                      A phone in one take beats anything edited.
                     </span>
                   </li>
                   <li className="flex gap-2.5">
