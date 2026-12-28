@@ -51,8 +51,8 @@ export default function ApplyPage() {
                 </ul>
               </section>
 
-              <section className="mt-10 rounded-[4px] border border-[#FB651E] bg-[#FB651E]/5 p-5 sm:p-6">
-                <h2 className="text-[15px] font-medium text-[#FB651E]">
+              <section className="mt-10 rounded-[4px] border border-[#F4B6E4] bg-[#F4B6E4]/20 p-5 sm:p-6">
+                <h2 className="text-[15px] font-medium text-ink">
                   Required: one to two minutes of video
                 </h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink">
@@ -62,7 +62,7 @@ export default function ApplyPage() {
                 </p>
                 <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink">
                   <li className="flex gap-2.5">
-                    <span aria-hidden className="text-[#FB651E]">
+                    <span aria-hidden>
                       &bull;
                     </span>
                     <span>
@@ -72,7 +72,7 @@ export default function ApplyPage() {
                     </span>
                   </li>
                   <li className="flex gap-2.5">
-                    <span aria-hidden className="text-[#FB651E]">
+                    <span aria-hidden>
                       &bull;
                     </span>
                     <span>
@@ -83,7 +83,7 @@ export default function ApplyPage() {
                     </span>
                   </li>
                   <li className="flex gap-2.5">
-                    <span aria-hidden className="text-[#FB651E]">
+                    <span aria-hidden>
                       &bull;
                     </span>
                     <span>
@@ -92,7 +92,7 @@ export default function ApplyPage() {
                       </strong>{" "}
                       <a
                         href="https://www.loom.com"
-                        className="text-[#FB651E] underline hover:no-underline"
+                        className="text-brand underline hover:no-underline"
                       >
                         Loom
                       </a>{" "}
