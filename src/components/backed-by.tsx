@@ -5,10 +5,8 @@ import yCombinatorMark from "@/assets/y-combinator.svg";
 export function BackedBy({ className }: { className?: string }) {
   return (
     <div className={className}>
-      <div className="inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1">
-        <span className="text-xs font-medium text-white">
-          Backed by
-        </span>
+      <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1">
+        <span className="text-xs font-medium text-ink">Backed by</span>
         <span className="flex items-center gap-1.5">
           <Image
             src={decibelMark}

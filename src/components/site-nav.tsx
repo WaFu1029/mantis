@@ -12,7 +12,7 @@ const companyLinks = [
 ];
 
 const itemClass =
-  "rounded-[4px] text-sm font-medium whitespace-nowrap text-white outline-none transition-colors hover:text-white/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
+  "rounded-[4px] text-sm font-medium whitespace-nowrap text-ink outline-none transition-colors hover:text-ink/60 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white";
 
 export function SiteNav({ className }: { className?: string }) {
   return (
@@ -47,7 +47,7 @@ export function SiteNav({ className }: { className?: string }) {
                   <NavigationMenu.Link
                     closeOnClick
                     render={<Link href={link.href} />}
-                    className="block rounded-[5px] px-3 py-2 text-sm font-medium whitespace-nowrap text-white outline-none transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
+                    className="block rounded-[5px] px-3 py-2 text-sm font-medium whitespace-nowrap text-ink outline-none transition-colors hover:bg-ink/5 focus-visible:bg-ink/5 focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     {link.label}
                   </NavigationMenu.Link>
@@ -65,7 +65,7 @@ export function SiteNav({ className }: { className?: string }) {
           sideOffset={22}
           className="z-50 before:absolute before:inset-x-0 before:-top-5.5 before:h-5.5"
         >
-          <NavigationMenu.Popup className="min-w-40 origin-top rounded-[8px] bg-ink shadow-lg transition-[opacity,translate] duration-150 data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none">
+          <NavigationMenu.Popup className="min-w-40 origin-top rounded-[8px] bg-white shadow-lg ring-1 ring-ink/10 transition-[opacity,translate] duration-150 data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none">
             <NavigationMenu.Viewport />
           </NavigationMenu.Popup>
         </NavigationMenu.Positioner>
