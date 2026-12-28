@@ -1,8 +1,18 @@
 "use client";
 
+import { Select } from "@base-ui/react/select";
+import { Check, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import { PageTitle } from "@/components/page-title";
 import { MANTIS_APPLY_URL, ROLES } from "@/lib/roles";
 
 const fieldClass =
@@ -12,27 +22,104 @@ const helpClass = "mt-1.5 text-[13px] leading-relaxed text-neutral-500";
 const sectionLabelClass =
   "border-b border-neutral-300 pb-2 text-[15px] font-medium text-neutral-500";
 
-function RoleSelect({ slug }: { slug?: string | null }) {
-  const role = ROLES.find((option) => option.slug === slug) ?? ROLES[0];
+type Role = (typeof ROLES)[number];
+
+// The role lives in the URL, where the Apply buttons put it, so the heading and
+// the dropdown can't disagree. Reading it happens in the browser, inside
+// Suspense, so the page can stay static.
+function useRole() {
+  const slug = useSearchParams().get("role");
+  return ROLES.find((role) => role.slug === slug);
+}
+
+function setRole(slug: string | null) {
+  if (slug) window.history.replaceState(null, "", `?role=${slug}`);
+}
+
+function Heading({ role }: { role?: Role }) {
+  return <PageTitle>{role ? `Apply: ${role.title}` : "Apply"}</PageTitle>;
+}
+
+function HeadingFromUrl() {
+  const role = useRole();
+
+  // Next adds the page's own title to the head after this runs on a fresh load,
+  // so watch for that and put the role back. A layout effect stops watching
+  // before the next page's title arrives.
+  useLayoutEffect(() => {
+    const title = `${role ? `Apply: ${role.title}` : "Apply"} - Mantis Biotech`;
+    function update() {
+      if (document.title !== title) document.title = title;
+    }
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.head, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [role]);
+
+  return <Heading role={role} />;
+}
+
+const roleItems = ROLES.map((role) => ({ value: role.slug, label: role.title }));
+
+// Styled after the Company dropdown in the nav.
+function RoleSelect({ role }: { role?: Role }) {
   return (
-    <select
-      id="title"
+    <Select.Root
+      items={roleItems}
+      value={role?.slug ?? null}
+      onValueChange={setRole}
       required
-      defaultValue={role.slug}
-      className={`mt-2 ${fieldClass}`}
+      modal={false}
     >
-      {ROLES.map((option) => (
-        <option key={option.slug} value={option.slug}>
-          {option.title}
-        </option>
-      ))}
-    </select>
+      <Select.Label className={labelClass}>
+        Which title are you applying for?
+      </Select.Label>
+      <Select.Trigger
+        className={`group mt-2 flex cursor-pointer items-center justify-between gap-3 text-left data-popup-open:border-brand data-popup-open:ring-1 data-popup-open:ring-brand ${fieldClass}`}
+      >
+        <Select.Value
+          placeholder="Choose a title"
+          className="truncate data-placeholder:text-neutral-400"
+        />
+        <Select.Icon className="shrink-0">
+          <ChevronDown
+            aria-hidden
+            className="size-4 transition-transform group-data-popup-open:rotate-180 motion-reduce:transition-none"
+          />
+        </Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner
+          align="start"
+          sideOffset={6}
+          alignItemWithTrigger={false}
+          className="z-50 outline-none"
+        >
+          <Select.Popup className="w-(--anchor-width) origin-top rounded-[8px] bg-white p-1.5 shadow-lg outline-none transition-[opacity,translate] duration-150 data-ending-style:-translate-y-1 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none">
+            <Select.List className="flex flex-col gap-1 outline-none">
+              {roleItems.map((item) => (
+                <Select.Item
+                  key={item.value}
+                  value={item.value}
+                  className="flex min-h-9 cursor-pointer items-center justify-between gap-3 rounded-[5px] px-3 py-1.5 text-sm font-medium text-ink outline-none transition-colors select-none data-highlighted:bg-ink/10"
+                >
+                  <Select.ItemText>{item.label}</Select.ItemText>
+                  <Select.ItemIndicator className="shrink-0">
+                    <Check aria-hidden className="size-4 text-brand" />
+                  </Select.ItemIndicator>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
   );
 }
 
-// Reading the URL happens in the browser, so the page can stay static.
 function RoleSelectFromUrl() {
-  return <RoleSelect slug={useSearchParams().get("role")} />;
+  return <RoleSelect role={useRole()} />;
 }
 
 function Confirmation() {
@@ -90,6 +177,9 @@ export function ApplyForm({ intro }: { intro: React.ReactNode }) {
 
   return (
     <>
+      <Suspense fallback={<Heading />}>
+        <HeadingFromUrl />
+      </Suspense>
       {intro}
       <form className="mt-12" onSubmit={handleSubmit}>
         <div className="grid gap-6 sm:grid-cols-2">
@@ -119,9 +209,6 @@ export function ApplyForm({ intro }: { intro: React.ReactNode }) {
           </div>
 
           <div>
-            <label htmlFor="title" className={labelClass}>
-              Which title are you applying for?
-            </label>
             <Suspense fallback={<RoleSelect />}>
               <RoleSelectFromUrl />
             </Suspense>
