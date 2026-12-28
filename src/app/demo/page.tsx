@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FormSelect } from "@/components/form-select";
 
 export const metadata: Metadata = {
   title: "Book a demo",
@@ -91,20 +92,13 @@ export default function DemoPage() {
           </div>
 
           <div>
-            <label htmlFor="company-type" className={labelClass}>
-              What type of Company are you?
-            </label>
-            <select
-              id="company-type"
+            <FormSelect
+              label="What type of Company are you?"
+              items={COMPANY_TYPES.map((type) => ({ value: type, label: type }))}
               name="companyType"
               required
               defaultValue="Prime Contractor"
-              className={`mt-2 ${fieldClass}`}
-            >
-              {COMPANY_TYPES.map((type) => (
-                <option key={type}>{type}</option>
-              ))}
-            </select>
+            />
           </div>
 
           <div>
