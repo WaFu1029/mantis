@@ -71,8 +71,7 @@ export default function ApplyPage() {
                 <p className="mt-3 text-[15px] leading-relaxed text-ink">
                   Record up to two minutes explaining exactly why you want to
                   work for Mantis. You&apos;re applying for a sales job, so
-                  treat it as one: this is the closest thing to a live pitch
-                  we&apos;ll see before we meet you.
+                  treat it as one.
                 </p>
                 <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink">
                   <li className="flex gap-2.5">
@@ -82,8 +81,7 @@ export default function ApplyPage() {
                     <span>
                       <strong className="font-medium text-ink">
                         Two minutes, maximum.
-                      </strong>{" "}
-                      One is fine. We stop watching at two.
+                      </strong>
                     </span>
                   </li>
                   <li className="flex gap-2.5">
@@ -111,20 +109,8 @@ export default function ApplyPage() {
                       >
                         Loom
                       </a>{" "}
-                      is fastest — record in the browser, copy the link.
-                      Unlisted YouTube, Google Drive, and Vimeo all work.
-                    </span>
-                  </li>
-                  <li className="flex gap-2.5">
-                    <span aria-hidden className="text-[#FB651E]">
-                      &bull;
-                    </span>
-                    <span>
-                      <strong className="font-medium text-ink">
-                        Check the sharing setting
-                      </strong>{" "}
-                      before you send. If we can&apos;t open it, we can&apos;t
-                      consider it.
+                      is preferred. Unlisted YouTube, Google Drive, and Vimeo
+                      all work.
                     </span>
                   </li>
                 </ul>
