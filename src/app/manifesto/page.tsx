@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContentsPanel } from "@/components/contents-panel";
 import { Formula } from "@/components/formula";
 
 export const metadata: Metadata = {
@@ -22,6 +23,8 @@ const APPENDIX_CONTENTS = [
   { id: "evidence", label: "C. Empirical evidence" },
   { id: "sources", label: "Sources" },
 ];
+
+const CONTENTS_GROUPS = [CONTENTS, APPENDIX_CONTENTS];
 
 const headingClass =
   "scroll-mt-24 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl";
@@ -130,37 +133,24 @@ function Cite({ n }: { n: number }) {
 export default function ManifestoPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
-      <article className="mx-auto w-full max-w-3xl">
-        <h1 className="font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
-          Manifesto
-        </h1>
-        <p className="mt-4 text-base text-neutral-500">
-          July 2026
-        </p>
-        <p className="mt-8 text-xl leading-relaxed text-ink sm:text-2xl">
-          Mantis is building the infrastructure layer for the world’s most
-          accurate digital twins of human beings.
-        </p>
+      <article className="mx-auto grid w-full max-w-3xl lg:max-w-[65rem] lg:grid-cols-[12rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16">
+        <header className="lg:col-start-2">
+          <h1 className="font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
+            Manifesto
+          </h1>
+          <p className="mt-4 text-base text-neutral-500">July 2026</p>
+          <p className="mt-8 text-xl leading-relaxed text-ink sm:text-2xl">
+            Mantis is building the infrastructure layer for the world’s most
+            accurate digital twins of human beings.
+          </p>
+        </header>
 
-        <nav
-          aria-label="Contents"
-          className="mt-12 border-y border-neutral-300 py-6"
-        >
-          <p className={labelClass}>Contents</p>
-          <ol className="mt-4 grid gap-2 sm:grid-cols-2">
-            {[...CONTENTS, ...APPENDIX_CONTENTS].map((entry) => (
-              <li key={entry.id}>
-                <a
-                  href={`#${entry.id}`}
-                  className="text-[15px] text-brand underline-offset-4 hover:underline"
-                >
-                  {entry.label}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <ContentsPanel
+          groups={CONTENTS_GROUPS}
+          className="mt-12 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:pt-4"
+        />
 
+        <div className="min-w-0 lg:col-start-2">
         <section className="mt-14">
           <h2 id="observation" className={headingClass}>
             The observation
@@ -535,6 +525,7 @@ export default function ManifestoPage() {
             ))}
           </ol>
         </section>
+        </div>
       </article>
     </main>
   );
