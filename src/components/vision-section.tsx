@@ -1,24 +1,18 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { drawTrace, gridSize, phaseAt, traceRows } from "@/lib/dot-chart";
 import { cn } from "@/lib/utils";
 
 // The text above the graph, one per shape the graph takes, in that order.
-const DESCRIPTIONS: { title: string; body: ReactNode }[] = [
+const DESCRIPTIONS: { title: string; body: string }[] = [
   {
     title: "Micro-chaos",
-    body: "The next word you’ll type, one impulse purchase, a momentary mood spike. Beyond today’s models — and exactly where we’re headed. The long-term goal is perfect prediction.",
+    body: "The next word you’ll type, one impulse purchase, a momentary mood spike. This is beyond today’s models, but exactly where we’re headed. The long-term goal is perfect prediction.",
   },
   {
     title: "Stable routines",
-    body: (
-      <>
-        Habit- and constraint-anchored patterns: where you sleep, your commute,
-        your spending categories. Measured at up to 93% predictability in the{" "}
-        <em>Science</em> mobility work.
-      </>
-    ),
+    body: "Habit- and constraint-anchored patterns: where you sleep, your commute, your spending categories. Most weeks look a lot like the last one, which makes the next one easier to predict.",
   },
   {
     title: "Stable aggregates",
