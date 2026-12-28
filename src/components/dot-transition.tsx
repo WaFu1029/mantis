@@ -1,17 +1,14 @@
-import { useId } from "react";
 import { GROWING_ROWS, MAX_RADIUS, PITCH, rowRadius } from "@/lib/dot-grid";
 
 /** A grid of dots that grow row by row, then hold their size to the bottom. */
 export function DotTransition({ className }: { className?: string }) {
   const growingHeight = GROWING_ROWS * PITCH;
-  // The hero and the footer both draw one.
-  const id = useId();
 
   return (
     <svg aria-hidden className={className}>
       <defs>
         <pattern
-          id={`${id}-growing`}
+          id="dots-growing"
           x="50%"
           width={PITCH}
           height={growingHeight}
@@ -28,7 +25,7 @@ export function DotTransition({ className }: { className?: string }) {
           ))}
         </pattern>
         <pattern
-          id={`${id}-full`}
+          id="dots-full"
           x="50%"
           width={PITCH}
           height={PITCH}
@@ -42,8 +39,8 @@ export function DotTransition({ className }: { className?: string }) {
           />
         </pattern>
       </defs>
-      <rect width="100%" height={growingHeight} fill={`url(#${id}-growing)`} />
-      <rect y={growingHeight} width="100%" height="100%" fill={`url(#${id}-full)`} />
+      <rect width="100%" height={growingHeight} fill="url(#dots-growing)" />
+      <rect y={growingHeight} width="100%" height="100%" fill="url(#dots-full)" />
     </svg>
   );
 }

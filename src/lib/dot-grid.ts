@@ -1,6 +1,6 @@
-// The dot grid in the home hero, the footer and the Vision chart, shared by the
-// still background and what is drawn on top of it. The hero rounds its height to
-// PITCH and the footer sizes its rows and letters by it, so change them together.
+// The dot grid in the home hero and the Vision chart, shared by the still
+// background and what is drawn on top of it. The hero rounds its height to
+// PITCH, so change both together.
 
 /** Size of one grid cell, in px. */
 export const PITCH = 8;
