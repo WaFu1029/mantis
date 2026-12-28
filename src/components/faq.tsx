@@ -29,13 +29,13 @@ export function Faq({ className }: { className?: string }) {
         <details
           key={question}
           name="faq"
-          className="group border-b border-white/15 first-of-type:-mt-4"
+          className="group border-b border-white/15 transition-colors has-[summary:focus-visible]:border-[#f0fe73] has-[summary:hover]:border-[#f0fe73] first-of-type:-mt-4"
         >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-[4px] py-4 text-lg outline-none focus-visible:ring-2 focus-visible:ring-white [&::-webkit-details-marker]:hidden">
+          <summary className="group/question flex cursor-pointer list-none items-center justify-between gap-6 rounded-[4px] py-4 text-lg transition-colors outline-none hover:text-[#f0fe73] focus-visible:text-[#f0fe73] focus-visible:ring-2 focus-visible:ring-[#f0fe73] [&::-webkit-details-marker]:hidden">
             {question}
             <Plus
               aria-hidden
-              className="size-5 shrink-0 text-white/70 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+              className="size-5 shrink-0 text-white/70 transition group-open:rotate-45 group-hover/question:text-current group-focus-visible/question:text-current motion-reduce:transition-none"
             />
           </summary>
           <p className="max-w-md pb-5 text-[15px] leading-relaxed text-white/70">
