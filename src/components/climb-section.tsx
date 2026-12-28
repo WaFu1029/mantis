@@ -17,7 +17,8 @@ export function ClimbSection() {
           Let’s climb this mountain together.
         </h2>
         <p className="mt-5 max-w-md text-base leading-normal text-pretty">
-          Mantis is solving some of the greatest problems in digital health.
+          Mantis is solving some of the greatest problems in digital health. We
+          would love for you to join us.
         </p>
         <Link
           href="/demo"
