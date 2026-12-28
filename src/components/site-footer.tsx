@@ -1,9 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import markWhite from "@/assets/mark-white.svg";
 import wordmark from "@/assets/wordmark-light.png";
-import { DotTransition } from "@/components/dot-transition";
-import { PixelWordmark } from "@/components/pixel-wordmark";
 
 const COLUMNS = [
   {
@@ -36,81 +33,62 @@ const SOCIALS = [
   },
 ];
 
-// The hero upside down: full dots at the top that shrink away into plain blue,
-// where the links sit.
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden bg-brand text-white">
-      {/* All heights here are whole rows of the 8px dot grid. */}
-      <div className="relative flex h-[304px] justify-center pt-[56px] [--pitch:2px] sm:h-[368px] sm:[--pitch:4px] xl:h-[504px] xl:[--pitch:8px]">
-        <DotTransition className="absolute inset-0 size-full -scale-y-100 text-[#f4b6e4]" />
-        <PixelWordmark className="shrink-0" />
-      </div>
+    // The extra space at the bottom keeps the concept banner off the content.
+    <footer className="flex flex-wrap items-end justify-between gap-x-12 gap-y-16 bg-ink px-10 pt-20 pb-26 text-white in-data-banner-dismissed:pb-16 sm:px-20">
+      <Link href="/" className="order-last sm:order-none">
+        <Image
+          src={wordmark}
+          alt="Mantis"
+          sizes="380px"
+          className="h-auto w-64 lg:w-95"
+        />
+      </Link>
 
-      {/* The extra space at the bottom keeps the concept banner off the text. */}
-      <div className="px-10 pt-12 pb-22 in-data-banner-dismissed:pb-12 sm:px-20">
-        <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
-          <div className="flex h-fit flex-col gap-5">
-            <Link href="/" className="flex items-center gap-2.5">
-              <Image
-                src={markWhite}
-                alt=""
-                width={32}
-                height={32}
-                className="size-6"
-              />
-              <Image
-                src={wordmark}
-                alt="Mantis"
-                className="h-[11px] w-auto"
-              />
-            </Link>
+      <div>
+        <nav aria-label="Footer" className="flex gap-12 sm:gap-20">
+          {COLUMNS.map((column) => (
+            <div key={column.heading}>
+              <h2 className="text-[15px] font-medium">{column.heading}</h2>
+              <ul className="mt-3 space-y-2">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-[15px] underline-offset-4 hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
-            <ul className="flex items-center gap-4">
-              {SOCIALS.map((social) => (
-                <li key={social.href}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block transition-opacity hover:opacity-70"
-                  >
-                    <span className="sr-only">{social.label}</span>
-                    <svg viewBox="0 0 24 24" aria-hidden className="size-5">
-                      <path d={social.path} fill="currentColor" />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <nav aria-label="Footer" className="flex gap-12 sm:gap-20">
-            {COLUMNS.map((column) => (
-              <div key={column.heading}>
-                <h2 className="text-[15px] font-medium">{column.heading}</h2>
-                <ul className="mt-3 space-y-2">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-[15px] underline-offset-4 hover:underline"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <div className="mt-16 flex items-center justify-between gap-8">
+          <ul className="flex items-center gap-4">
+            {SOCIALS.map((social) => (
+              <li key={social.href}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block transition-opacity hover:opacity-70"
+                >
+                  <span className="sr-only">{social.label}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden className="size-5">
+                    <path d={social.path} fill="currentColor" />
+                  </svg>
+                </a>
+              </li>
             ))}
-          </nav>
+          </ul>
+          <p className="text-[13px] text-white/70">
+            &copy; 2026 &middot; We don&apos;t sell data.
+          </p>
         </div>
-
-        <p className="mt-10 flex flex-wrap items-center gap-x-1.5 text-[15px]">
-          <span>&copy; 2026</span>
-          <span aria-hidden>&middot;</span>
-          <span>We don&apos;t sell data.</span>
-        </p>
       </div>
     </footer>
   );

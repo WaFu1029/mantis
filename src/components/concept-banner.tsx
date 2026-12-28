@@ -18,7 +18,7 @@ export function ConceptBanner() {
   return (
     <div
       role="note"
-      className="fixed inset-x-0 bottom-0 z-50 bg-neutral-950 px-12 py-2 text-center text-[13px] font-medium text-white in-data-banner-dismissed:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-neutral-950 px-12 py-2 text-center text-[13px] font-medium text-white in-data-banner-dismissed:hidden"
     >
       Unofficial redesign concept by Warren Fu. Not affiliated with Mantis Biotech.{" "}
       <a
