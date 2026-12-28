@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { GeistPixelCircle } from "geist/font/pixel/circle";
 import { ColorBands, type ColorBand } from "@/components/color-bands";
 import { PageTitle } from "@/components/page-title";
 
@@ -90,31 +89,22 @@ const MARKS: {
   },
 ];
 
-// The typefaces, in a box three squares wide and two tall. The two main ones
-// are two squares wide, with room to show their letters.
+// The site's typefaces, one to a row, in a box three squares wide and two
+// tall. Each shows a line that the home page sets in it.
 const FONTS = [
   {
     name: "Geist Serif",
-    wide: true,
     className: "bg-[#f4b6e4] font-heading text-ink",
+    sample: "Humans are predictable.",
+    sampleClassName: "text-[26px] leading-[1.1] tracking-tight",
     weights: [{ name: "Regular", className: "font-normal" }],
   },
   {
-    name: "Geist Mono",
-    wide: false,
-    className: "bg-ink font-mono text-white",
-    weights: [],
-  },
-  {
-    name: "Geist Pixel",
-    wide: false,
-    className: `bg-[#f0fe73] text-ink ${GeistPixelCircle.className}`,
-    weights: [],
-  },
-  {
     name: "Geist Sans",
-    wide: true,
     className: "bg-brand font-sans text-[#f0fe73]",
+    sample:
+      "Mantis is solving some of the greatest problems in digital health.",
+    sampleClassName: "text-[13px] leading-snug",
     weights: [
       { name: "Regular", className: "font-normal" },
       { name: "Medium", className: "font-medium" },
@@ -181,35 +171,34 @@ export default function BrandAssetsPage() {
                 ))}
               </div>
 
-              <div className="grid aspect-3/2 grid-cols-3 grid-rows-2 sm:aspect-auto">
-                {FONTS.map(({ name, wide, className, weights }) => (
+              <div className="grid aspect-3/2 grid-rows-2 sm:aspect-auto">
+                {FONTS.map(({ name, className, sample, sampleClassName, weights }) => (
                   <div
                     key={name}
-                    className={`flex flex-col justify-between p-3 xl:p-4 ${wide ? "col-span-2" : ""} ${className}`}
+                    className={`flex flex-col justify-between p-2.5 xl:p-4 ${className}`}
                   >
-                    <div aria-hidden className="flex items-start justify-between">
+                    <div aria-hidden className="flex items-start justify-between gap-6">
                       <p className="text-4xl leading-none tracking-tight xl:text-7xl">
                         Aa
                       </p>
-                      {wide && (
-                        <div className="text-[10px] leading-snug xl:text-[13px]">
-                          {LETTERS.map((line) => (
-                            <p key={line}>{line}</p>
-                          ))}
-                        </div>
-                      )}
+                      <p className={`hidden max-w-[200px] flex-1 xl:block ${sampleClassName}`}>
+                        {sample}
+                      </p>
+                      <div className="text-[10px] leading-tight xl:text-[13px] xl:leading-snug">
+                        {LETTERS.map((line) => (
+                          <p key={line}>{line}</p>
+                        ))}
+                      </div>
                     </div>
                     <div className="flex items-baseline justify-between gap-x-3 text-[11px] xl:text-[15px]">
                       <p className="whitespace-nowrap">{name}</p>
-                      {weights.length > 0 && (
-                        <p className="flex gap-2 text-[11px] xl:gap-3 xl:text-[13px]">
-                          {weights.map((weight) => (
-                            <span key={weight.name} className={weight.className}>
-                              {weight.name}
-                            </span>
-                          ))}
-                        </p>
-                      )}
+                      <p className="flex gap-2 text-[11px] xl:gap-3 xl:text-[13px]">
+                        {weights.map((weight) => (
+                          <span key={weight.name} className={weight.className}>
+                            {weight.name}
+                          </span>
+                        ))}
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -260,8 +249,7 @@ export default function BrandAssetsPage() {
               </p>
               <p>
                 Geist Serif is for titles and larger headings. Geist Sans is for
-                everything else. Geist Mono is for data and small labels, and
-                Geist Pixel is for decoration.
+                everything else.
               </p>
             </div>
             <span className="text-[13px] font-medium text-neutral-500">
