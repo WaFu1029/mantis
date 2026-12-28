@@ -63,7 +63,7 @@ export function PlatformSection() {
       </h2>
       <p className="mt-5 max-w-md text-base leading-normal text-pretty">
         Mantis connects the systems a clinical trial runs on, so finding an
-        answer takes one search instead of a data project.
+        answer takes one search.
       </p>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
