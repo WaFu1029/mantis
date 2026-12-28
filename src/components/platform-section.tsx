@@ -59,7 +59,7 @@ export function PlatformSection() {
         id="platform-title"
         className="max-w-3xl font-heading text-[clamp(1.9rem,3.5vw,3.5rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance"
       >
-        See whole trials.
+        See whole trials in one place.
       </h2>
       <p className="mt-5 max-w-md text-base leading-normal text-pretty">
         Mantis connects the systems a clinical trial runs on, so finding an
