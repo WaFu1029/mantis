@@ -85,7 +85,7 @@ const MARKS: {
     color: "blue",
     file: "/brand/mantis-mark-glyph-blue.svg",
     tone: "light",
-    className: "border border-neutral-300",
+    className: "bg-white",
   },
 ];
 
@@ -219,7 +219,7 @@ export default function BrandAssetsPage() {
               />
             </div>
 
-            <div className="group relative flex items-center justify-center border border-neutral-300 px-8 py-12">
+            <div className="group relative flex items-center justify-center px-8 py-12">
               <Image
                 src={asset("/brand/mantis-wordmark-blue.png")}
                 alt="Mantis wordmark, brand blue"
