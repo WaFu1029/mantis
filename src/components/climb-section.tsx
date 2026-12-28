@@ -17,8 +17,8 @@ export function ClimbSection() {
           Let’s climb this mountain together.
         </h2>
         <p className="mt-5 max-w-md text-base leading-normal text-pretty">
-          Your twin tries each choice first, so you can see where it leads
-          before you commit.
+          Mantis is building the future of digital health. We would love for you
+          to join us.
         </p>
         <Link
           href="/demo"
