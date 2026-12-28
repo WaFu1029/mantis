@@ -78,17 +78,25 @@ export function VisionSection() {
     >
       {/* Pinned for the length of the holder above, so the trace changes in
           place while the page scrolls past it. */}
-      <div className="sticky top-0 flex h-dvh flex-col px-10 py-20 sm:px-20 sm:py-28">
+      <div className="sticky top-0 flex h-dvh flex-col px-10 py-20 sm:px-20">
         <h2 className="max-w-4xl font-heading text-2xl leading-snug font-normal tracking-tight text-balance sm:text-4xl">
           Raw behavior is chaotic, but it&rsquo;s not when you zoom out.
         </h2>
 
         <div className="mt-8 grid flex-1 gap-6 lg:grid-cols-[1.6fr_1fr]">
           <div className="relative min-h-64">
+            {/* Out of the flow, so its pixel size can never stretch the box it
+                is measured from. Inline, so that holds even while CSS is
+                missing. */}
             <canvas
               ref={canvasRef}
               aria-hidden
-              className="absolute inset-0 size-full"
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+              }}
             />
           </div>
           <div className="min-h-64 border border-white/15 bg-white/5" />

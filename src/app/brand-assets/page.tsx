@@ -68,37 +68,55 @@ function DownloadHover({
   );
 }
 
-// A glyph on its background, with the same hover download control.
-function GlyphTile({
-  src,
-  alt,
-  href,
-  fileLabel,
-  tone,
-  className = "",
-}: {
-  src: string;
-  alt: string;
-  href: string;
-  fileLabel: string;
+// The mark in each color, on its background. Drawn as a two by two box.
+const MARKS: {
+  color: string;
+  file: string;
   tone: "dark" | "light";
-  className?: string;
-}) {
-  return (
-    <div
-      className={`group relative flex aspect-square items-center justify-center p-10 ${className}`}
-    >
-      <Image
-        src={src}
-        alt={alt}
-        width={300}
-        height={300}
-        className="h-auto w-full max-w-[220px]"
-      />
-      <DownloadHover href={href} fileLabel={fileLabel} tone={tone} />
-    </div>
-  );
-}
+  className: string;
+}[] = [
+  {
+    color: "white",
+    file: "/brand/mantis-mark-white.svg",
+    tone: "dark",
+    className: "bg-brand",
+  },
+  {
+    color: "near-black",
+    file: "/brand/mantis-mark-black.svg",
+    tone: "light",
+    className: "bg-[#f4b6e4]",
+  },
+  {
+    color: "pink",
+    file: "/brand/mantis-mark-pink.svg",
+    tone: "dark",
+    className: "bg-ink",
+  },
+  {
+    color: "blue",
+    file: "/brand/mantis-mark-glyph-blue.svg",
+    tone: "light",
+    className: "border border-neutral-300",
+  },
+];
+
+// The site's typefaces, with the weights it uses. Each fills half of a box.
+const FONTS = [
+  {
+    name: "Geist Serif",
+    className: "bg-[#f4b6e4] font-heading text-ink",
+    weights: [{ name: "Regular", className: "font-normal" }],
+  },
+  {
+    name: "Geist Sans",
+    className: "bg-brand font-sans text-[#f0fe73]",
+    weights: [
+      { name: "Regular", className: "font-normal" },
+      { name: "Medium", className: "font-medium" },
+    ],
+  },
+];
 
 export default function BrandAssetsPage() {
   return (
@@ -131,26 +149,54 @@ export default function BrandAssetsPage() {
           </div>
         </div>
 
-        {/* Right column: mark and wordmark, each shown on light and on brand. */}
+        {/* Right column: the mark, the fonts, then the wordmark. */}
         <div className="flex flex-col gap-6 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
           <div className="flex flex-col gap-6">
             <div className="grid gap-6 sm:grid-cols-2">
-              <GlyphTile
-                src={asset("/brand/mantis-mark-white.svg")}
-                alt="Mantis mark, white"
-                href={asset("/brand/mantis-mark-white.svg")}
-                fileLabel="the white mark as SVG"
-                tone="dark"
-                className="bg-brand"
-              />
-              <GlyphTile
-                src={asset("/brand/mantis-mark-glyph-blue.svg")}
-                alt="Mantis mark, brand blue"
-                href={asset("/brand/mantis-mark-glyph-blue.svg")}
-                fileLabel="the blue mark as SVG"
-                tone="light"
-                className="border border-neutral-300"
-              />
+              <div className="grid aspect-square grid-cols-2">
+                {MARKS.map(({ color, file, tone, className }) => (
+                  <div
+                    key={color}
+                    className={`group relative flex aspect-square items-center justify-center p-5 ${className}`}
+                  >
+                    <Image
+                      src={asset(file)}
+                      alt={`Mantis mark, ${color}`}
+                      width={300}
+                      height={300}
+                      className="h-auto w-full max-w-[110px]"
+                    />
+                    <DownloadHover
+                      href={asset(file)}
+                      fileLabel={`the ${color} mark as SVG`}
+                      tone={tone}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid aspect-square grid-rows-2">
+                {FONTS.map(({ name, className, weights }) => (
+                  <div
+                    key={name}
+                    className={`flex flex-col justify-center px-4 xl:px-6 ${className}`}
+                  >
+                    <p aria-hidden className="text-4xl leading-none tracking-tight xl:text-7xl">
+                      Aa
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-[15px] xl:mt-3">
+                      <p>{name}</p>
+                      <p className="flex gap-3 text-[13px]">
+                        {weights.map((weight) => (
+                          <span key={weight.name} className={weight.className}>
+                            {weight.name}
+                          </span>
+                        ))}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="group relative flex items-center justify-center bg-brand px-8 py-12">
@@ -195,9 +241,13 @@ export default function BrandAssetsPage() {
                 predictable patterns; viewed from top to bottom, it symbolizes
                 the closing gap between prediction and reality.
               </p>
+              <p>
+                Geist Serif is for titles and larger headings. Geist Sans is for
+                everything else.
+              </p>
             </div>
             <span className="text-[13px] font-medium text-neutral-500">
-              Logo, wordmark
+              Logo, fonts, wordmark
             </span>
           </div>
         </div>

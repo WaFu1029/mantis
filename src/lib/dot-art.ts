@@ -149,7 +149,7 @@ function inWatch(column: number, row: number) {
 export const WATCH: Layer[] = [
   { color: "ink", frames: [where((c, r) => inFace(c, r) || inWatch(c, r))] },
   {
-    color: "pink",
+    color: "white",
     frames: eachFrame((frame) =>
       PULSE.slice(0, frame * 2 + 2).flatMap(([low, high], column) =>
         Array.from(

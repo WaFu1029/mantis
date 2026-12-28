@@ -14,7 +14,7 @@ const FINDINGS: {
   {
     art: PIN,
     title: "Where you go is up to 93% predictable",
-    text: "Three months of phone records set that as the upper limit, and it barely changed from one person to the next.",
+    text: "That’s the most any model could get right, based on three months of phone records from about 45,000 people. The limit was nearly the same for everyone.",
     source: "Song et al., Science (2010)",
     href: "https://doi.org/10.1126/science.1177170",
     className: "bg-brand text-white",
@@ -33,7 +33,7 @@ const FINDINGS: {
     text: "Of 25 COVID-19 cases that showed up in smartwatch data, 22 did so by the time symptoms began, four of them at least nine days early.",
     source: "Mishra et al., Nature Biomedical Engineering (2020)",
     href: "https://doi.org/10.1038/s41551-020-00640-6",
-    className: "bg-white text-ink",
+    className: "bg-[#f0fe73] text-ink",
   },
 ];
 
@@ -48,7 +48,7 @@ export function Findings() {
         id="findings-title"
         className="text-center font-heading text-[clamp(1.9rem,3.5vw,3.5rem)] leading-[1.05] font-normal tracking-[-0.03em] text-balance"
       >
-        The ceiling has been measured.
+        Humans are predictable.
       </h2>
 
       <ul className="mt-12 grid gap-6 lg:grid-cols-3">
