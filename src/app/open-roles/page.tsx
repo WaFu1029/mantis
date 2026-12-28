@@ -47,8 +47,9 @@ const STEPS = [
 const headingClass =
   "font-heading text-3xl font-normal tracking-tight text-ink sm:text-4xl";
 const bodyClass = "text-[17px] leading-relaxed text-ink";
-const rowClass =
-  "grid gap-x-12 gap-y-6 border-t border-neutral-300 py-10 lg:grid-cols-[2fr_3fr]";
+// Shared so the intro and roles line up with the rows below them.
+const columnsClass = "grid gap-x-12 lg:grid-cols-[2fr_3fr]";
+const rowClass = `${columnsClass} gap-y-6 border-t border-neutral-300 py-10`;
 
 function BulletList({ items }: { items: string[] }) {
   return (
@@ -63,27 +64,33 @@ function BulletList({ items }: { items: string[] }) {
 export default function OpenRolesPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-10 pb-24 sm:px-20">
-      <h1 className="mt-2 font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
-        Get hired by the end of the week
-      </h1>
-      <p className="mt-8 max-w-3xl text-xl leading-relaxed text-ink sm:text-2xl">
-        We have one opening: the first person to sell Mantis. It’s listed under
-        four titles with the same work, requirements, and pay, so apply under
-        the one that sounds like you.
-      </p>
+      <div className={`${columnsClass} mt-2 gap-y-12 pb-10`}>
+        {/* Stays in view while the roles scroll past it. */}
+        <div className="self-start lg:sticky lg:top-12">
+          <h1 className="font-heading text-5xl font-normal tracking-tight text-balance text-ink sm:text-6xl">
+            Get hired by the end of the week
+          </h1>
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-ink">
+            We have one opening: the first person to sell Mantis. It’s listed
+            under four titles with the same work, requirements, and pay, so
+            apply under the one that sounds like you.
+          </p>
+        </div>
 
-      <section aria-label="Roles" className="mt-16">
-        <ul>
-          {ROLES.map((role) => (
-            <li key={role.title} className={rowClass}>
-              <div>
+        <section aria-label="Roles">
+          <ul className="divide-y divide-neutral-300">
+            {ROLES.map((role) => (
+              <li
+                key={role.title}
+                className="py-10 first:pt-0 last:pb-0 lg:first:pt-2"
+              >
                 <h2 className={headingClass}>{role.title}</h2>
                 <p className="mt-3 text-[15px] text-neutral-500">
                   New York, hybrid, full-time
                 </p>
-              </div>
-              <div className="max-w-2xl">
-                <p className={bodyClass}>{role.description}</p>
+                <p className={`mt-5 max-w-2xl ${bodyClass}`}>
+                  {role.description}
+                </p>
                 <Link
                   href={`/apply?role=${role.slug}`}
                   aria-label={`Apply as ${role.title}`}
@@ -91,11 +98,11 @@ export default function OpenRolesPage() {
                 >
                   Apply
                 </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section className={rowClass}>
         <h2 className={headingClass}>Pay</h2>
