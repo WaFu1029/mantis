@@ -13,7 +13,7 @@ const FINDINGS: {
 }[] = [
   {
     art: PIN,
-    title: "Where you go is up to 93% predictable",
+    title: "Up to 93% of your moves can be guessed",
     text: "That’s the most any model could get right, based on three months of phone records from about 45,000 people. The limit was nearly the same for everyone.",
     source: "Song et al., Science (2010)",
     href: "https://doi.org/10.1126/science.1177170",
