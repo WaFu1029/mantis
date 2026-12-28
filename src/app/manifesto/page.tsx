@@ -42,7 +42,7 @@ export default function ManifestoPage() {
           Manifesto
         </h1>
         <p className="mt-4 text-base text-neutral-500">
-          Mantis Biotech — July 2026
+          July 2026
         </p>
         <p className="mt-8 text-xl leading-relaxed text-ink sm:text-2xl">
           Mantis is building the infrastructure layer for the world’s most
