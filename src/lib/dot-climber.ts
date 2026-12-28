@@ -1,47 +1,45 @@
 import type { Limb } from "@/lib/dot-runners";
 
-// Someone climbing a cliff, seen from the side with the cliff on the right.
-// Built from the same kind of limbs as the hero's runners. Lengths are in grid
-// cells, x points at the cliff and y points up. The climber stays put while the
-// cliff slides down, so a hand or foot on a hold slides down with it.
+// Someone climbing a cliff with two ice picks, seen from the side with the
+// cliff on the right. Built from the same kind of limbs as the hero's runners.
+// Lengths are in grid cells, x points at the cliff and y points up. The climber
+// stays put while the cliff slides down, so a pick or a foot in the cliff
+// slides down with it.
 
-/** Poses in one full cycle, in which each hand and foot moves up once. */
-export const POSES = 10;
-/** Rows the cliff slides down per pose. Whole, so its dots stay on the grid. */
-export const ROWS_PER_POSE = 2;
-/** The pose for visitors who prefer reduced motion: one arm reaching up. */
-export const STILL_POSE = 1;
+/** One move: an arm winds up, swings and bites, then she pulls herself up. The
+    numbers are how far the cliff has slid by each pose. They are whole rows, so
+    its dots stay on the grid. */
+const PULL = [0, 0, 0, 3, 6, 8];
+const MOVE = PULL.length;
+const RISE = PULL[MOVE - 1];
+/** The pose for visitors who prefer reduced motion: a pick has just bitten. */
+export const STILL_POSE = 2;
 
-/** Rows between holds. A cycle passes two, one for each side of the body. */
-const HOLD_SPACING = (POSES * ROWS_PER_POSE) / 2;
-/** Poses a hand or foot stays on its hold. It is in the air for the others. */
-const PLANTED = 8;
-
-const THIGH = 10.6;
-const UPPER_ARM = 8.2;
 const TORSO = 11;
+const THIGH = 12.6;
+const UPPER_ARM = 8.2;
 /** Distance from the hips to the cliff. */
-const GAP = 9;
-/** Where a hand and a foot take a new hold, measured from the hips. These are
-    a whole number of holds apart, so the feet use the holds the hands did. */
-const HAND_TOP = 25;
-const FOOT_TOP = HAND_TOP - 3 * HOLD_SPACING;
+const GAP = 13;
+/** Highest point a hand and a foot get to, measured from the hips. */
+const HAND_TOP = 24;
+const FOOT_TOP = -7;
+/** From the hand to the cliff, and up to where the pick goes in. */
+const HAND_GAP = 6;
+const PICK_HEIGHT = 3;
+
+/** Rows the cliff has slid down after a number of poses. */
+export function slide(step: number) {
+  return Math.floor(step / MOVE) * RISE + PULL[step % MOVE];
+}
 
 /** How far the cliff sticks out at a row, in cells. Rows count up from the
     hips in the first pose. */
 export function cliff(row: number) {
-  const rock =
-    2.2 * Math.sin(row / 17) + 1.3 * Math.sin(row / 7.3 + 1) + ledge(row);
-  const above = row - (HAND_TOP % HOLD_SPACING);
-  const intoHold = ((above % HOLD_SPACING) + HOLD_SPACING) % HOLD_SPACING;
-  // A hold is two rows deep, with its flat top where the hands and feet go.
-  const hold = intoHold >= HOLD_SPACING - 2 ? 2 : 0;
-  return Math.round(rock) + hold;
-}
-
-/** Blocky steps in the rock, so its face doesn't look like a smooth wave. */
-function ledge(row: number) {
-  return ((Math.floor(row / 5) * 7) % 3) * 0.8;
+  // Blocky steps in the rock, so its face doesn't look like a smooth wave.
+  const ledge = ((((Math.floor(row / 5) * 7) % 3) + 3) % 3) * 0.8;
+  return Math.round(
+    1.8 * Math.sin(row / 17) + 0.9 * Math.sin(row / 7.3 + 1) + ledge,
+  );
 }
 
 /** Size of the cliff's dots, from 0 to 1, in slanted slabs of rock. */
@@ -51,83 +49,118 @@ export function rock(depth: number, row: number) {
   return 1 - ((((slab + face) % 4) + 4) % 4) * 0.11;
 }
 
-/** Bends a two-part limb so that it ends at a point. */
+/** A two-part limb that ends at a point. The joint sticks out to one side, by
+    no more than a limit, as if the limb also turned toward the viewer. */
 function bend(
-  x: number,
-  y: number,
-  toX: number,
-  toY: number,
+  [x, y]: number[],
+  [toX, toY]: number[],
   bone: number,
   side: 1 | -1,
+  limit: number,
   width: number,
 ): Limb[] {
   const reach = Math.hypot(toX - x, toY - y);
-  const length = Math.min(reach, bone * 2 - 0.1);
-  const ux = (toX - x) / reach;
-  const uy = (toY - y) / reach;
-  const out = Math.sqrt(bone ** 2 - (length / 2) ** 2) * side;
-  const jointX = x + (ux * length) / 2 - uy * out;
-  const jointY = y + (uy * length) / 2 + ux * out;
+  const out =
+    side *
+    Math.min(limit, Math.sqrt(Math.max(0, bone ** 2 - (reach / 2) ** 2)));
+  const jointX = (x + toX) / 2 - ((toY - y) / reach) * out;
+  const jointY = (y + toY) / 2 + ((toX - x) / reach) * out;
   return [
-    [x, y, jointX, jointY, width * 1.2, width],
-    [jointX, jointY, x + ux * length, y + uy * length, width, width * 0.9],
+    [x, y, jointX, jointY, width * 1.15, width],
+    [jointX, jointY, toX, toY, width, width * 0.9],
   ];
 }
 
-/** Where a hand or foot is: on its hold, or swinging up to the next one. */
-function contact(step: number, offset: number, top: number) {
-  const pose = (((step + offset) % POSES) + POSES) % POSES;
-  const slid = (planted: number) => top - planted * ROWS_PER_POSE;
-  const onCliff = (y: number) => -cliff(Math.round(y) + step * ROWS_PER_POSE);
-  if (pose < PLANTED) {
-    const y = slid(pose);
-    return { x: onCliff(y), y };
-  }
-  const lowest = slid(PLANTED - 1);
-  const progress = (pose - PLANTED + 1) / (POSES - PLANTED + 1);
-  const y = lowest + (top - lowest) * progress;
-  return { x: onCliff(y) - 2.5, y };
+/** An ice pick held at the bottom of its shaft, tilted by an angle.
+    Below zero tilts it toward the cliff. */
+function icePick([x, y]: number[], tilt: number): Limb[] {
+  const at = (px: number, py: number) => [
+    x + px * Math.cos(tilt) - py * Math.sin(tilt),
+    y + px * Math.sin(tilt) + py * Math.cos(tilt),
+  ];
+  const line = (from: number[], to: number[], a: number, b: number) =>
+    [...from, ...to, a, b] as Limb;
+  const top = at(0, 8);
+  const bow = at(3, 7.8);
+  return [
+    line(at(0, -1.5), top, 0.6, 0.6),
+    // The curved head: a stub at the back and the long pick in front.
+    line(at(-2.6, 7.2), top, 0.6, 0.9),
+    line(top, bow, 0.9, 0.8),
+    line(bow, at(5, 6), 0.8, 0.6),
+  ];
 }
 
 /**
- * The climber after a number of poses, as layers from front to back. Each layer
- * gets its own outline, which keeps the arms and legs apart from the body. The
- * origin is at the hips' height, on the line that cliff() measures from.
+ * The climber after a number of poses, with the origin at the hips' height on
+ * the line that cliff() measures from. The leg on her far side comes apart from
+ * the rest, so that the near one can be outlined where it crosses in front.
  */
-export function climber(step: number): Limb[][] {
-  const half = POSES / 2;
-  // The body rises a row with each pull.
-  const pull = ((step % half) + half) % half;
-  const hipY = pull > 0 && pull < 4 ? 1 : 0;
-  // Follows the cliff loosely, a whole cell at a time.
-  const center = step * ROWS_PER_POSE;
-  const hipX = -GAP - Math.round(2.2 * Math.sin((center + 4) / 17) + 0.8);
-  const shoulderX = hipX + 2;
-  const shoulderY = hipY + TORSO;
+export function climber(
+  step: number,
+): Record<"body" | "farLeg" | "picks", Limb[]> {
+  const pose = step % MOVE;
+  const slid = slide(step);
+  // Edge of the cliff next to a height, once the cliff has slid.
+  const wall = (y: number) => -cliff(Math.round(y) + slid);
 
-  // The right hand moves together with the left foot, and the other way round.
-  const [near, far] = [0, half].map((offset) => {
-    const hand = contact(step, offset, HAND_TOP);
-    const foot = contact(step, offset + half, FOOT_TOP);
-    return { hand, foot };
-  });
-  const arm = ({ hand }: typeof near) =>
-    bend(shoulderX, shoulderY - 1, hand.x - 0.5, hand.y + 0.8, UPPER_ARM, -1, 0.95);
-  const leg = ({ foot }: typeof near): Limb[] => [
-    ...bend(hipX, hipY, foot.x - 2, foot.y + 2, THIGH, 1, 1.25),
-    [foot.x - 2.2, foot.y + 1.6, foot.x + 0.4, foot.y + 1.3, 1, 0.9],
-  ];
+  // Follows the cliff loosely, a whole cell at a time, and leans in to pull.
+  const hipX = -GAP - Math.round(1.8 * Math.sin((slid + 4) / 17) + 0.8);
+  const shoulderX = hipX - 4 + (pose >= 3 ? 1 : 0);
+  const body: Limb[] = [[hipX, 0, shoulderX, TORSO - 1.5, 2, 2.1]];
+  const farLeg: Limb[] = [];
+  const picks: Limb[] = [];
 
+  for (const side of [0, 1]) {
+    // Each side makes every other move: its pick swings and its foot steps up.
+    // For the rest of the time both are planted.
+    const moves = Math.floor(step / MOVE) % 2 === side;
+    const dropped = moves ? PULL[pose] : RISE + PULL[pose];
+    const swinging = moves && pose < 2;
+
+    let hand = [0, HAND_TOP - dropped];
+    hand[0] = wall(hand[1] + PICK_HEIGHT) - HAND_GAP;
+    let tilt = -0.6;
+    if (swinging) {
+      hand =
+        pose === 0
+          ? [hand[0] - 2.5, hand[1] - 4]
+          : [hand[0] - 2.5, hand[1] - 0.5];
+      tilt = pose === 0 ? 0.5 : -0.1;
+    }
+    body.push(...bend([shoulderX, TORSO - 1], hand, UPPER_ARM, -1, 3.6, 1));
+    picks.push(...icePick(hand, tilt));
+  }
+
+  for (const [side, leg] of [farLeg, body].entries()) {
+    const moves = Math.floor(step / MOVE) % 2 === 1 - side;
+    const dropped = moves ? PULL[pose] : RISE + PULL[pose];
+    const swinging = moves && pose < 2;
+    const y = FOOT_TOP - dropped - (swinging ? (2 - pose) * 4.5 : 0);
+    const toe = wall(y) - 0.5 - (swinging ? 3 : 0);
+    leg.push(
+      ...bend(
+        [hipX, 0],
+        [toe - 2.6, y + 1.6],
+        THIGH,
+        1,
+        7 - dropped * 0.4,
+        1.3,
+      ),
+      [toe - 3, y + 1, toe - 0.4, y + 1, 1, 0.8],
+    );
+  }
+
+  // Centered on a dot, which gives the round head an even shape.
   const headX = shoulderX - 1;
-  const headY = shoulderY + 5;
-  const swing = pull < 2 ? 0.8 : 0;
-  const body: Limb[] = [
-    [hipX, hipY, shoulderX, shoulderY - 1.5, 2, 2.2],
-    [shoulderX, shoulderY, headX, headY, 0.9, 0.9],
-    [headX, headY, headX, headY, 2.9, 2.9],
+  const headY = TORSO + 5;
+  const swing = pose === 3 || pose === 4 ? 1 : 0;
+  body.push(
+    [shoulderX, TORSO - 1, headX, headY, 0.9, 0.9],
+    [headX, headY, headX, headY, 3.35, 3.35],
     // A ponytail, hanging away from the cliff.
-    [headX - 2.6, headY + 0.8, headX - 5 - swing, headY - 1, 0.7, 1.1],
-    [headX - 5 - swing, headY - 1, headX - 5.5, headY - 4, 1.1, 0.5],
-  ];
-  return [arm(near), [...leg(near), ...body], arm(far), leg(far)];
+    [headX - 3, headY + 1, headX - 5.5 - swing, headY - 0.5, 0.6, 0.9],
+    [headX - 5.5 - swing, headY - 0.5, headX - 6, headY - 4 + swing, 0.9, 0.5],
+  );
+  return { body, farLeg, picks };
 }

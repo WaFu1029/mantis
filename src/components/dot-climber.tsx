@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import {
-  cliff,
-  climber,
-  rock,
-  ROWS_PER_POSE,
-  STILL_POSE,
-} from "@/lib/dot-climber";
+import { cliff, climber, rock, slide, STILL_POSE } from "@/lib/dot-climber";
 import { MAX_RADIUS, PITCH } from "@/lib/dot-grid";
 import { distance } from "@/lib/dot-runners";
 
@@ -16,15 +10,19 @@ const YELLOW = "#f0fe73";
 const INK = "#1a181d";
 
 /** Poses per second. Slow enough that each one is seen. */
-const SPEED = 6;
+const SPEED = 7;
 /** Where the face of the cliff sits, as a share of the width. */
 const FACE = 0.48;
-/** Width of the climber's outline, in cells. */
-const OUTLINE = 1;
-/** How far from the hips the climber can reach, in cells. */
-const REACH = 30;
+/** Room she needs beside the cliff, in cells. Only matters on a phone. */
+const ROOM = 30;
+/** Her fill and her outline end this far out from her limbs, in cells. */
+const FILL = 0.3;
+const OUTLINE = 1.35;
+/** How far from the hips the picks can reach, in cells. */
+const REACH = 36;
 
-/** Someone climbing a cliff that slides down past them. Fills its box. */
+/** A climber with two ice picks, on a cliff that slides down past her. Fills its
+    box. */
 export function DotClimber({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -47,9 +45,10 @@ export function DotClimber({ className }: { className?: string }) {
 
       const columns = Math.ceil(width / PITCH);
       const rows = Math.ceil(height / PITCH);
-      const face = Math.round(columns * FACE);
+      const face = Math.max(ROOM, Math.round(columns * FACE));
       const hips = Math.round(rows * 0.54);
-      const layers = climber(step);
+      const { body, farLeg, picks } = climber(step);
+      const slid = slide(step);
       const paths = {
         [PINK]: new Path2D(),
         [INK]: new Path2D(),
@@ -58,20 +57,18 @@ export function DotClimber({ className }: { className?: string }) {
 
       for (let row = 0; row < rows; row++) {
         const up = hips - row;
-        const cliffRow = up + step * ROWS_PER_POSE;
+        const cliffRow = up + slid;
         const edge = face - cliff(cliffRow);
         for (let column = 0; column < columns; column++) {
           let color = "";
           let radius = MAX_RADIUS;
           const across = column - face;
           if (Math.abs(up) <= REACH && Math.abs(across) <= REACH) {
-            for (const limbs of layers) {
-              const d = distance(limbs, across, up);
-              if (d > OUTLINE) continue;
-              color = d > 0 ? INK : YELLOW;
-              radius += 0.3;
-              break;
-            }
+            const d = distance(body, across, up);
+            const far = d > OUTLINE ? distance(farLeg, across, up) : d;
+            if (distance(picks, across, up) <= 0) color = INK;
+            else if (far <= OUTLINE) color = far > FILL ? INK : YELLOW;
+            if (color) radius += 0.3;
           }
           if (!color && column >= edge) {
             color = PINK;
