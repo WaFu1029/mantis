@@ -9,7 +9,8 @@ export function CustomerBar() {
   return (
     <section
       aria-label="Hypothetical customers"
-      className="bg-ink px-10 py-12 text-white sm:px-20 sm:py-14"
+      // No bottom padding: the next section is the same color and brings its own.
+      className="bg-ink px-10 pt-12 text-white sm:px-20 sm:pt-14"
     >
       <CustomerDisclaimer />
 
