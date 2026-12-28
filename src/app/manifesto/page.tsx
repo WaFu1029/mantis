@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Formula } from "@/components/formula";
 
 export const metadata: Metadata = {
   title: "Manifesto",
@@ -23,33 +24,27 @@ const APPENDIX_CONTENTS = [
 ];
 
 const headingClass =
-  "scroll-mt-24 font-heading text-2xl font-normal tracking-tight text-neutral-950 sm:text-3xl";
-const bodyClass = "text-[17px] leading-relaxed text-neutral-700";
-const leadInClass = "font-medium text-neutral-950";
+  "scroll-mt-24 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl";
+const bodyClass = "text-[17px] leading-relaxed text-ink";
+const leadInClass = "font-medium text-ink";
 const labelClass =
   "text-xs font-medium tracking-widest text-neutral-500 uppercase";
 
-// Formulae sit in the mono face so the Greek and the exponents stay legible
-// against the body text.
-function Formula({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="font-mono text-[0.92em] text-neutral-950">{children}</span>
-  );
-}
-
 function Journal({ children }: { children: React.ReactNode }) {
-  return <em className="not-italic text-neutral-950">{children}</em>;
+  return <em className="not-italic text-ink">{children}</em>;
 }
 
 export default function ManifestoPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
       <article className="mx-auto w-full max-w-3xl">
-        <p className={labelClass}>Mantis Biotech — July 2026</p>
-        <h1 className="mt-4 font-heading text-5xl font-normal tracking-tight text-neutral-950 sm:text-7xl">
+        <h1 className="font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
           Manifesto
         </h1>
-        <p className="mt-8 text-xl leading-relaxed text-neutral-950 sm:text-2xl">
+        <p className="mt-4 text-base text-neutral-500">
+          Mantis Biotech — July 2026
+        </p>
+        <p className="mt-8 text-xl leading-relaxed text-ink sm:text-2xl">
           Mantis is building the infrastructure layer for the world’s most
           accurate digital twins of human beings.
         </p>
@@ -103,15 +98,15 @@ export default function ManifestoPage() {
             Human behavior is difficult to predict on a fully encompassing level
             because it is considered a chaotic system. A chaotic system is one
             where two nearly-identical starting states pull apart over time: an
-            initial uncertainty <Formula>δ₀</Formula> grows roughly as{" "}
-            <Formula>δ(t) = δ₀·e^(λt)</Formula>, where <Formula>λ</Formula> is
-            the Lyapunov exponent. The larger <Formula>λ</Formula> is, the
-            faster small errors blow up. Its reciprocal,{" "}
-            <Formula>1/λ</Formula>, is the Lyapunov time: the horizon past which
-            any forecast decays into noise no better than a baseline guess.
-            Earth’s atmosphere has a Lyapunov time of roughly one to two weeks,
-            which is precisely why a weather forecast is useless past that
-            window.
+            initial uncertainty <Formula tex="\delta_0" /> grows roughly as{" "}
+            <Formula tex="\delta(t) = \delta_0 e^{\lambda t}" after="," /> where{" "}
+            <Formula tex="\lambda" /> is the Lyapunov exponent. The larger{" "}
+            <Formula tex="\lambda" /> is, the faster small errors blow up. Its
+            reciprocal, <Formula tex="1/\lambda" after="," /> is the Lyapunov
+            time: the horizon past which any forecast decays into noise no better
+            than a baseline guess. Earth’s atmosphere has a Lyapunov time of
+            roughly one to two weeks, which is precisely why a weather forecast
+            is useless past that window.
           </p>
           <p className={`mt-5 ${bodyClass}`}>
             The core theory of the company is that the right algorithms for
@@ -268,7 +263,7 @@ export default function ManifestoPage() {
 
         <div className="mt-20 border-t border-neutral-200 pt-10">
           <p className={labelClass}>Appendix</p>
-          <h2 className="mt-4 font-heading text-3xl font-normal tracking-tight text-neutral-950 sm:text-4xl">
+          <h2 className="mt-4 font-heading text-3xl font-normal tracking-tight text-ink sm:text-4xl">
             Supporting theory and evidence
           </h2>
         </div>
@@ -337,7 +332,7 @@ export default function ManifestoPage() {
             effectively unpredictable at the single-day level, but its 7-day
             rolling average drifts slowly. Start from a 10% error on that
             average with an uncertainty that doubles roughly weekly, and the
-            forecast stays under 50% error until <Formula>2^(t/7)</Formula>{" "}
+            forecast stays under 50% error until <Formula tex="2^{t/7}" />{" "}
             crosses 5 — about 16 days. That is a two-week actionable window on
             the aggregate, extracted from data that looks like noise if you
             stare at any single day of it. The barrier isn’t the phenomenon —
@@ -399,7 +394,7 @@ export default function ManifestoPage() {
           <h3 id="sources" className={headingClass}>
             Sources
           </h3>
-          <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-neutral-600">
+          <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-ink">
             <li>
               U.S. average daily screen time ≈ 7 hours (~40% of waking hours):
               DataReportal / Statista (2025–2026)

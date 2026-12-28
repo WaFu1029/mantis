@@ -6,8 +6,8 @@ export const metadata: Metadata = {
 };
 
 const fieldClass =
-  "w-full rounded-[4px] border border-neutral-300 bg-white px-3 py-2.5 text-[15px] text-neutral-950 placeholder:text-neutral-400 focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none";
-const labelClass = "block text-[15px] font-medium text-neutral-950";
+  "w-full rounded-[4px] border border-neutral-300 bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-neutral-400 focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none";
+const labelClass = "block text-[15px] font-medium text-ink";
 const helpClass = "mt-1.5 font-mono text-xs leading-relaxed text-neutral-500";
 const sectionLabelClass =
   "border-b border-neutral-200 pb-2 font-mono text-xs tracking-widest text-neutral-500 uppercase";
@@ -16,16 +16,16 @@ export default function ApplyPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
       <div className="mx-auto w-full max-w-3xl">
-        <h1 className="font-heading text-4xl font-normal tracking-tight text-neutral-950 sm:text-5xl">
+        <h1 className="font-heading text-4xl font-normal tracking-tight text-ink sm:text-5xl">
           Show us the numbers.
         </h1>
-        <p className="mt-5 text-[17px] leading-relaxed text-neutral-700">
+        <p className="mt-5 text-[17px] leading-relaxed text-ink">
           What you&apos;ve closed is more important to us than where
           you&apos;ve worked. Have your figures ready and be specific.
           Everything here is required.
         </p>
 
-        <p className="mt-5 text-[17px] leading-relaxed text-neutral-700">
+        <p className="mt-5 text-[17px] leading-relaxed text-ink">
           Questions before you apply? Write to{" "}
           <a
             href="mailto:georgia@mantisbiotech.com"
@@ -40,19 +40,19 @@ export default function ApplyPage() {
           <h2 className="text-[15px] font-medium text-[#FB651E]">
             Required: one to two minutes of video
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-neutral-800">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink">
             Record up to two minutes explaining exactly why you want to work for
             Mantis. You&apos;re applying for a sales job, so treat it as one:
             this is the closest thing to a live pitch we&apos;ll see before we
             meet you.
           </p>
-          <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-neutral-700">
+          <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed text-ink">
             <li className="flex gap-2.5">
               <span aria-hidden className="text-[#FB651E]">
                 &bull;
               </span>
               <span>
-                <strong className="font-medium text-neutral-950">
+                <strong className="font-medium text-ink">
                   Two minutes, maximum.
                 </strong>{" "}
                 One is fine. We stop watching at two.
@@ -63,7 +63,7 @@ export default function ApplyPage() {
                 &bull;
               </span>
               <span>
-                <strong className="font-medium text-neutral-950">
+                <strong className="font-medium text-ink">
                   Unpolished is fine.
                 </strong>{" "}
                 A phone in one take beats anything edited. We&apos;re listening
@@ -75,7 +75,7 @@ export default function ApplyPage() {
                 &bull;
               </span>
               <span>
-                <strong className="font-medium text-neutral-950">
+                <strong className="font-medium text-ink">
                   Paste a link, don&apos;t attach a file.
                 </strong>{" "}
                 <a
@@ -93,7 +93,7 @@ export default function ApplyPage() {
                 &bull;
               </span>
               <span>
-                <strong className="font-medium text-neutral-950">
+                <strong className="font-medium text-ink">
                   Check the sharing setting
                 </strong>{" "}
                 before you send. If we can&apos;t open it, we can&apos;t
@@ -283,7 +283,7 @@ export default function ApplyPage() {
               required
               accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               aria-describedby="resume-help"
-              className={`mt-2 ${fieldClass} file:mr-3 file:rounded-[4px] file:border file:border-neutral-300 file:bg-neutral-50 file:px-3 file:py-1 file:font-mono file:text-xs file:text-neutral-700`}
+              className={`mt-2 ${fieldClass} file:mr-3 file:rounded-[4px] file:border file:border-neutral-300 file:bg-neutral-50 file:px-3 file:py-1 file:font-mono file:text-xs file:text-ink`}
             />
             <p id="resume-help" className={helpClass}>
               PDF or Word, up to 3 MB.
@@ -330,7 +330,7 @@ export default function ApplyPage() {
               />
               <label
                 htmlFor="ad-measurement"
-                className="text-[15px] leading-relaxed text-neutral-700"
+                className="text-[15px] leading-relaxed text-ink"
               >
                 Optional — you may share a hashed, non-reversible form of my
                 email address with the advertising platforms you use to measure

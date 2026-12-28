@@ -97,7 +97,7 @@ export function SiteFooter({ className }: { className?: string }) {
           </nav>
         </div>
 
-        <p className="mt-10 flex flex-wrap items-center gap-x-1.5 text-[15px] text-neutral-600">
+        <p className="mt-10 flex flex-wrap items-center gap-x-1.5 text-[15px] text-ink">
           <span>&copy; 2026</span>
           <span aria-hidden>&middot;</span>
           <span>We don&apos;t sell data.</span>
