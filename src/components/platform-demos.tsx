@@ -30,6 +30,7 @@ const SYSTEMS = {
   Imaging: "bg-[#f0fe73] text-ink",
 };
 
+// Five of the nine events in the video, so the card has room to breathe.
 const EVENTS: {
   icon: LucideIcon;
   system: keyof typeof SYSTEMS;
@@ -39,12 +40,8 @@ const EVENTS: {
   status?: "warning" | "late";
 }[] = [
   { icon: FileText, system: "EDC", title: "Visit 3 completed", details: ["form count: 5"], date: "Jan 7" },
-  { icon: FlaskConical, system: "Lab", title: "Lab sample collected", details: ["sample id: LC-892341"], date: "Jan 8" },
-  { icon: FlaskConical, system: "Lab", title: "Lab sample received at LabCorp", details: ["transit days: 2"], date: "Jan 10" },
   { icon: FlaskConical, system: "Lab", title: "Lab results reported", details: ["turnaround days: 3"], date: "Jan 13" },
-  { icon: FileText, system: "EDC", title: "AE form entered", date: "Jan 14" },
   { icon: CircleQuestionMark, system: "EDC", title: "Query opened: “Missing onset date”", details: ["query id: Q-4421"], date: "Jan 15", status: "warning" },
-  { icon: Camera, system: "Imaging", title: "ECG collected", details: ["vendor: Clario"], date: "Jan 17" },
   { icon: Camera, system: "Imaging", title: "ECG interpretation complete", details: ["turnaround days: 6"], date: "Jan 23" },
   { icon: CircleQuestionMark, system: "EDC", title: "Query still open (23 days)", details: ["query id: Q-4421", "age days: 23"], date: "Feb 4", status: "late" },
 ];
@@ -55,8 +52,8 @@ export function TimelineDemo({ className }: { className?: string }) {
     <div
       ref={ref}
       role="img"
-      aria-label="Subject Timeline from Mantis Medical. Nine events from EDC, lab and imaging for one subject. The lab and imaging work is complete, but a query about a missing onset date is still open after 23 days."
-      className={cn(cardClass, "p-4", className)}
+      aria-label="Subject Timeline from Mantis Medical. Five events from EDC, lab and imaging for one subject. The lab and imaging work is complete, but a query about a missing onset date is still open after 23 days."
+      className={cn(cardClass, "p-5", className)}
     >
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -77,7 +74,7 @@ export function TimelineDemo({ className }: { className?: string }) {
         </ul>
       </div>
 
-      <ol className="mt-3">
+      <ol className="mt-5">
         {EVENTS.map(
           ({ icon: Icon, system, title, details, date, status }, i) => {
             const Status = status ? TriangleAlert : CircleCheck;
@@ -85,25 +82,25 @@ export function TimelineDemo({ className }: { className?: string }) {
               <li
                 key={title}
                 className={cn(
-                  "relative flex h-[41px] gap-2.5",
+                  "relative flex h-[64px] gap-3",
                   after(step, i + 1),
                 )}
               >
                 {i > 0 && (
-                  <span className="absolute -top-[15px] left-[11px] h-[13px] w-0.5 bg-ink/12" />
+                  <span className="absolute -top-[32px] left-[13px] h-[28px] w-0.5 bg-ink/12" />
                 )}
                 <span
                   className={cn(
-                    "flex size-6 shrink-0 items-center justify-center rounded-[7px]",
+                    "flex size-7 shrink-0 items-center justify-center rounded-[8px]",
                     SYSTEMS[system],
                   )}
                 >
-                  <Icon className="size-3" />
+                  <Icon className="size-3.5" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p
                     className={cn(
-                      "flex items-center gap-1.5 text-[13px] leading-[18px] whitespace-nowrap",
+                      "flex items-center gap-1.5 text-sm whitespace-nowrap",
                       status === "late" && "font-semibold",
                     )}
                   >
@@ -116,7 +113,7 @@ export function TimelineDemo({ className }: { className?: string }) {
                     />
                   </p>
                   {details && (
-                    <p className="mt-px flex gap-1.5">
+                    <p className="mt-1.5 flex gap-1.5">
                       {details.map((detail) => (
                         <span key={detail} className={chipClass}>
                           {detail}
@@ -126,8 +123,8 @@ export function TimelineDemo({ className }: { className?: string }) {
                   )}
                 </div>
                 <div className="text-right">
-                  <p className="text-xs leading-[18px] text-ink/60">{date}</p>
-                  <p className="text-[11px] leading-4 uppercase">{system}</p>
+                  <p className="text-[13px] leading-5 text-ink/60">{date}</p>
+                  <p className="mt-1.5 text-[11px] leading-4 uppercase">{system}</p>
                 </div>
               </li>
             );
@@ -137,7 +134,7 @@ export function TimelineDemo({ className }: { className?: string }) {
 
       <p
         className={cn(
-          "border-t border-ink/12 pt-2.5 text-xs leading-normal text-ink/70",
+          "border-t border-ink/12 pt-4 text-xs leading-normal text-ink/70",
           after(step, EVENTS.length + 1),
         )}
       >
