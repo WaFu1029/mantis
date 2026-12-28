@@ -9,13 +9,6 @@ export const metadata: Metadata = {
     "Mantis is hiring its first commercial person in New York, under whichever of four titles fits you best.",
 };
 
-const DUTIES = [
-  "Build, qualify, and forecast the sales pipeline.",
-  "Close new business.",
-  "Onboard new clients and teach them what a prediction from the twin means.",
-  "Look after each account from the first outreach onward.",
-];
-
 const REQUIREMENTS = [
   "At least two years in medical sales. This one is firm.",
   "A computer science degree, or hands-on medical experience with the sales record to back it up.",
@@ -107,13 +100,6 @@ export default function OpenRolesPage() {
           </ul>
         </section>
       </div>
-
-      <section className={rowClass}>
-        <h2 className={headingClass}>What you’ll do</h2>
-        <div className="max-w-xl">
-          <BulletList items={DUTIES} />
-        </div>
-      </section>
 
       <section className={rowClass}>
         <h2 className={headingClass}>What you need</h2>
