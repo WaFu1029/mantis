@@ -30,17 +30,7 @@ export function CustomerDisclaimer() {
     >
       This section is hypothetical. These aren&rsquo;t actual companies
       contracted with Mantis, and none of them are affiliated with this site or
-      endorse Mantis. The people and quotes are made up too. The closest real
-      link is that Mantis&rsquo;s founder has{" "}
-      <a
-        href="https://techcrunch.com/2026/03/30/mantis-biotech-is-making-digital-twins-of-humans-to-help-solve-medicines-data-availability-problem/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline underline-offset-2"
-      >
-        told TechCrunch
-      </a>{" "}
-      that one client is an NBA team, without naming it.
+      endorse Mantis. The people and quotes are made up too.
       <button
         type="button"
         onClick={() => setOpen(false)}

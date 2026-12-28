@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { GradientStops, type GradientStop } from "@/components/gradient-stops";
+import { ColorBands, type ColorBand } from "@/components/color-bands";
 
 export const metadata: Metadata = {
   title: "Brand Assets",
@@ -12,13 +12,13 @@ const WORDMARK = { width: 795, height: 192 };
 // subfolder (the GitHub Pages copy lives under /mantis).
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
-// Sampled down the rendered swatch: brand blue at the top, then the three
-// points where the sunset turns violet, rose, and amber.
-const GRADIENT_STOPS: GradientStop[] = [
-  { hex: "#3763C8", top: "8%" },
-  { hex: "#906EB8", top: "68%" },
-  { hex: "#C57C97", top: "82%" },
-  { hex: "#E79272", top: "96%" },
+// The site's palette, top to bottom in the Colors panel.
+const COLORS: ColorBand[] = [
+  { name: "Off-white", hex: "#F5F5F7", light: true },
+  { name: "Blue", hex: "#3763C8" },
+  { name: "Pink", hex: "#F4B6E4", light: true },
+  { name: "Yellow", hex: "#F0FE73", light: true },
+  { name: "Near-black", hex: "#1A181D" },
 ];
 
 function DownloadIcon() {
@@ -110,26 +110,18 @@ export default function BrandAssetsPage() {
         {/* Each column is its artwork, then its usage note. The columns share
             two rows, so the artwork ends and the notes start level. */}
         <div className="flex flex-col gap-6 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
-          <div className="relative flex min-h-[420px] flex-1 items-center justify-center overflow-hidden bg-brand p-10 lg:min-h-[640px]">
-            {/* Same sunset rising into blue as the hero. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-[linear-gradient(to_top,rgba(255,158,96,0.92)_0%,rgba(255,140,120,0.8)_18%,rgba(238,120,158,0.62)_38%,rgba(168,118,214,0.34)_62%,rgba(120,120,230,0)_100%)]"
-            />
-            <GradientStops stops={GRADIENT_STOPS} />
-          </div>
+          <ColorBands colors={COLORS} />
 
           <div className="flex flex-col justify-between gap-6">
             <div className="flex max-w-prose flex-col gap-4 text-[15px] leading-relaxed text-ink">
               <p>
-                The blue (#3763C8) can be used individually or with the three
-                colors composing the &ldquo;sunset&rdquo; (#906EB8, #C57C97, and
-                #E79272), but the sunset colors should never be split and used
-                individually themselves.
+                Blue (#3763C8) is the main color. Off-white (#F5F5F7) and
+                near-black (#1A181D) are for backgrounds and text, in place of
+                pure white and black.
               </p>
               <p>
-                Mantis focuses on enlargening the forecast horizons of its
-                models; these colors evoke the horizon at sunset.
+                Pink (#F4B6E4) and yellow (#F0FE73) are accents. Use them in
+                small amounts, and never for text on off-white.
               </p>
             </div>
             <span className="text-[13px] font-medium text-neutral-500">
