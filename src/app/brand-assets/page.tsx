@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { ColorBands, type ColorBand } from "@/components/color-bands";
+import { PageTitle } from "@/components/page-title";
 
 export const metadata: Metadata = {
   title: "Brand Assets",
@@ -102,11 +103,11 @@ function GlyphTile({
 export default function BrandAssetsPage() {
   return (
     <main className="-mt-(--header-height) flex flex-1 flex-col bg-white px-10 pt-[calc(var(--header-height)+2.5rem)] pb-16 sm:px-20">
-      <h1 className="font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
+      <PageTitle>
         Brand Assets
-      </h1>
+      </PageTitle>
 
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+      <div className="mt-7 grid gap-6 lg:grid-cols-2">
         {/* Each column is its artwork, then its usage note. The columns share
             two rows, so the artwork ends and the notes start level. */}
         <div className="flex flex-col gap-6 lg:row-span-2 lg:grid lg:grid-rows-subgrid">

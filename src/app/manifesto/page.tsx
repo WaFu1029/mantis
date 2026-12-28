@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContentsPanel } from "@/components/contents-panel";
 import { Formula } from "@/components/formula";
+import { PageTitle } from "@/components/page-title";
 
 export const metadata: Metadata = {
   title: "Manifesto",
@@ -26,8 +27,9 @@ const APPENDIX_CONTENTS = [
 
 const CONTENTS_GROUPS = [CONTENTS, APPENDIX_CONTENTS];
 
+// Section headings are the size of the body text, set apart by weight and space.
 const headingClass =
-  "scroll-mt-24 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl";
+  "scroll-mt-24 text-[17px] leading-relaxed font-medium text-ink";
 const bodyClass = "text-[17px] leading-relaxed text-ink";
 const leadInClass = "font-medium text-ink";
 const labelClass =
@@ -138,10 +140,10 @@ export default function ManifestoPage() {
           plus a gap. */}
       <article className="mx-auto grid w-full max-w-3xl lg:max-w-none lg:grid-cols-[max(16rem,50%-16.5rem)_minmax(0,48rem)] lg:grid-rows-[auto_1fr]">
         <header className="lg:col-start-2">
-          <h1 className="font-heading text-5xl font-normal tracking-tight text-ink sm:text-7xl">
+          <PageTitle>
             Manifesto
-          </h1>
-          <p className="mt-4 text-base text-neutral-500">July 2026</p>
+          </PageTitle>
+          <p className="mt-3 text-base text-neutral-500">July 2026</p>
           <p className="mt-8 text-xl leading-relaxed text-ink sm:text-2xl">
             Mantis is building the infrastructure layer for the world’s most
             accurate digital twins of human beings.
@@ -158,7 +160,7 @@ export default function ManifestoPage() {
           <h2 id="observation" className={headingClass}>
             The observation
           </h2>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             The average American now spends roughly 40% of their waking life
             using a computer.
             <Cite n={1} /> Compounded over an adult lifetime, that is nearly
@@ -183,7 +185,7 @@ export default function ManifestoPage() {
           <h2 id="theory" className={headingClass}>
             The theory
           </h2>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             Human behavior is difficult to predict on a fully encompassing level
             because it is considered a chaotic system. A chaotic system is one
             where two nearly-identical starting states pull apart over time: an
@@ -262,7 +264,7 @@ export default function ManifestoPage() {
           <h2 id="why-nobody" className={headingClass}>
             Why nobody has built it
           </h2>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             Not for lack of data or ML talent. Massive incumbents like Google,
             Apple, and Meta each hold a deep slice of this record and employ the
             best machine learning teams on earth. Structural barriers stop them:
@@ -298,7 +300,7 @@ export default function ManifestoPage() {
           <h2 id="what-mantis-is" className={headingClass}>
             What Mantis is
           </h2>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             Mantis is the neutral infrastructure layer for behavioral modeling.
             It plays the same structural role OAuth plays for identity, Plaid
             plays for banking, and Stripe plays for payments: a broker that
@@ -321,7 +323,7 @@ export default function ManifestoPage() {
           <h2 id="healthcare-first" className={headingClass}>
             Why healthcare first
           </h2>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             We begin in medicine because it is where the value of
             individual-level prediction is highest, the permission to hold
             sensitive data is most clearly defined, and the demand is proven.
@@ -341,7 +343,7 @@ export default function ManifestoPage() {
           <h2 id="horizon" className={headingClass}>
             The horizon
           </h2>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             Every consequential system humans build eventually gets a digital
             twin. The last and most valuable system without one is the human
             being. Mantis is that layer. We allow computers to understand and
@@ -361,7 +363,7 @@ export default function ManifestoPage() {
           <h3 id="regimes" className={headingClass}>
             A. The three regimes of human behavior
           </h3>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             Human behavior is chaotic at the micro level while being remarkably
             stable at the level that matters for prediction. This is the same
             principle that lets thermodynamics work despite the chaos of
@@ -417,7 +419,7 @@ export default function ManifestoPage() {
           <h3 id="worked-example" className={headingClass}>
             B. A worked example of the actionable window
           </h3>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             Suppose an individual’s day-to-day resting heart rate is noisy and
             effectively unpredictable at the single-day level, but its 7-day
             rolling average drifts slowly. Start from a 10% error on that
@@ -435,7 +437,7 @@ export default function ManifestoPage() {
           <h3 id="evidence" className={headingClass}>
             C. Empirical evidence
           </h3>
-          <p className={`mt-5 ${bodyClass}`}>
+          <p className={`mt-2 ${bodyClass}`}>
             The theoretical ceiling on human predictability has been quantified,
             repeatedly, in the peer-reviewed record.
           </p>
@@ -488,7 +490,7 @@ export default function ManifestoPage() {
           <h3 id="sources" className={headingClass}>
             Sources
           </h3>
-          <ol className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink">
+          <ol className="mt-3 space-y-5 text-[15px] leading-relaxed text-ink">
             {SOURCES.map((source, index) => (
               <li
                 key={source.supports}
