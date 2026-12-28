@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { DotClimber } from "@/components/dot-climber";
 
 export function ClimbSection() {
@@ -18,6 +20,16 @@ export function ClimbSection() {
           Your twin tries each choice first, so you can see where it leads
           before you commit.
         </p>
+        <Link
+          href="/demo"
+          className="group mt-8 inline-flex h-9 items-center gap-2 rounded-[5px] bg-brand px-4 text-sm font-medium whitespace-nowrap text-white outline-none transition-colors hover:bg-brand/85 focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+        >
+          Book a demo
+          <ArrowRight
+            aria-hidden
+            className="size-4 transition-transform group-hover:translate-x-0.5"
+          />
+        </Link>
       </div>
       <DotClimber className="h-[480px] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2" />
     </section>
