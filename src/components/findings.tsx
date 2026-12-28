@@ -33,7 +33,7 @@ const FINDINGS: {
     text: "Of 25 COVID-19 cases that showed up in smartwatch data, 22 did so by the time symptoms began, four of them at least nine days early.",
     source: "Mishra et al., Nature Biomedical Engineering (2020)",
     href: "https://doi.org/10.1038/s41551-020-00640-6",
-    className: "bg-white text-ink",
+    className: "bg-[#f0fe73] text-ink",
   },
 ];
 
