@@ -73,13 +73,13 @@ export function VisionSection() {
     <section
       id="vision"
       ref={holderRef}
-      className="relative scroll-mt-0 bg-white"
+      className="relative scroll-mt-0 bg-ink text-white"
       style={{ height: `${HOLD * 100}vh` }}
     >
       {/* Pinned for the length of the holder above, so the trace changes in
           place while the page scrolls past it. */}
       <div className="sticky top-0 flex h-dvh flex-col px-10 py-20 sm:px-20 sm:py-28">
-        <h2 className="max-w-4xl font-heading text-2xl leading-snug font-normal tracking-tight text-balance text-ink sm:text-4xl">
+        <h2 className="max-w-4xl font-heading text-2xl leading-snug font-normal tracking-tight text-balance sm:text-4xl">
           Raw behavior is chaotic, but it&rsquo;s not when you zoom out.
         </h2>
 
@@ -91,7 +91,7 @@ export function VisionSection() {
               className="absolute inset-0 size-full"
             />
           </div>
-          <div className="min-h-64 border border-neutral-300 bg-ink/3" />
+          <div className="min-h-64 border border-white/15 bg-white/5" />
         </div>
       </div>
     </section>

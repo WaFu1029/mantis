@@ -28,9 +28,9 @@ const UNITS = 190;
 const CHAOS_MEAN = 101;
 const CHAOS_GAIN = 1.8;
 
-const LINE = "#3763c8";
+const LINE = "#f0fe73";
 const FILL = "#f4b6e4";
-const EMPTY = "rgba(26,24,29,0.22)";
+const EMPTY = "rgba(245,245,247,0.22)";
 const EMPTY_RADIUS = 0.9;
 
 // Flat, then a smooth transition, then flat again.

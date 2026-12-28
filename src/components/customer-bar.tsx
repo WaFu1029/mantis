@@ -5,31 +5,11 @@ import {
   PfizerLogo,
 } from "@/components/customer-logos";
 
-// These people are invented. Keep them unconnected to the organizations in the
-// bar, which are real and haven't said anything about Mantis.
-const QUOTES = [
-  {
-    text: "We ask the twin first, then decide which study is worth running.",
-    name: "Ines Varholt",
-    role: "Clinical research lead",
-  },
-  {
-    text: "We can talk through a training week before anyone has to live it.",
-    name: "Tobin Kellerast",
-    role: "Head of performance",
-  },
-  {
-    text: "It gave our team one picture of a person to argue about.",
-    name: "Maren Oduvale",
-    role: "Data science director",
-  },
-];
-
 export function CustomerBar() {
   return (
     <section
       aria-label="Hypothetical customers"
-      className="bg-ink px-10 py-16 text-white sm:px-20 sm:py-20"
+      className="bg-ink px-10 py-12 text-white sm:px-20 sm:py-14"
     >
       <CustomerDisclaimer />
 
@@ -59,20 +39,6 @@ export function CustomerBar() {
           <PfizerLogo className="h-10 w-auto" />
         </li>
       </ul>
-
-      <div className="mt-24 grid gap-10 md:grid-cols-3">
-        {QUOTES.map(({ text, name, role }) => (
-          <figure key={name} className="flex flex-col justify-between gap-6">
-            <blockquote className="font-heading text-2xl leading-snug tracking-tight text-balance">
-              &ldquo;{text}&rdquo;
-            </blockquote>
-            <figcaption className="text-sm">
-              {name}
-              <span className="block text-white/70">{role}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
     </section>
   );
 }
