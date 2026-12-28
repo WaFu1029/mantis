@@ -3,25 +3,11 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 
-// Closing the note shrinks it to a tag instead of removing it, so the section
-// always says that it is hypothetical.
+// The section's only visible label, so it starts open on every page load.
 export function CustomerDisclaimer() {
   const [open, setOpen] = useState(true);
 
-  if (!open) {
-    return (
-      <button
-        type="button"
-        // Keeps the keyboard focus here once the close button is gone.
-        autoFocus
-        onClick={() => setOpen(true)}
-        aria-label="Hypothetical, show disclaimer"
-        className="mb-10 cursor-pointer rounded-[4px] bg-white/10 px-2.5 py-1 text-sm text-white outline-none transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white"
-      >
-        Hypothetical
-      </button>
-    );
-  }
+  if (!open) return null;
 
   return (
     <div
