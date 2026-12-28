@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 // site's own. Each card is a picture, so screen readers get its label instead.
 
 const cardClass = "rounded-[8px] border border-ink/15 bg-white text-ink";
-const chipClass = "rounded-[4px] bg-ink/7 px-1.5 py-0.5 text-xs text-ink/70";
+const chipClass = "rounded-[4px] bg-ink/7 px-1.5 text-[11px] leading-4 text-ink/70";
 /** Parts wait their turn without moving the rest. */
 const after = (step: number, start: number) => step < start && "invisible";
 
@@ -56,16 +56,18 @@ export function TimelineDemo({ className }: { className?: string }) {
       ref={ref}
       role="img"
       aria-label="Subject Timeline from Mantis Medical. Nine events from EDC, lab and imaging for one subject. The lab and imaging work is complete, but a query about a missing onset date is still open after 23 days."
-      className={cn(cardClass, "p-5", className)}
+      className={cn(cardClass, "p-4", className)}
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-medium">Subject Timeline</p>
-          <p className="text-[13px] text-ink/60">
+          <p className="text-[15px] leading-tight font-medium">
+            Subject Timeline
+          </p>
+          <p className="mt-0.5 text-xs text-ink/60">
             Cross-system event history for SUBJ-001-001
           </p>
         </div>
-        <ul className="flex gap-3 pt-1 text-xs">
+        <ul className="flex gap-3 text-xs">
           {Object.entries(SYSTEMS).map(([label, color]) => (
             <li key={label} className="flex items-center gap-1.5">
               <span className={cn("size-2 rounded-full", color)} />
@@ -75,7 +77,7 @@ export function TimelineDemo({ className }: { className?: string }) {
         </ul>
       </div>
 
-      <ol className="mt-4">
+      <ol className="mt-3">
         {EVENTS.map(
           ({ icon: Icon, system, title, details, date, status }, i) => {
             const Status = status ? TriangleAlert : CircleCheck;
@@ -83,25 +85,25 @@ export function TimelineDemo({ className }: { className?: string }) {
               <li
                 key={title}
                 className={cn(
-                  "relative flex h-[60px] gap-3",
+                  "relative flex h-[41px] gap-2.5",
                   after(step, i + 1),
                 )}
               >
                 {i > 0 && (
-                  <span className="absolute -top-[26px] left-[13px] h-[22px] w-0.5 bg-ink/12" />
+                  <span className="absolute -top-[15px] left-[11px] h-[13px] w-0.5 bg-ink/12" />
                 )}
                 <span
                   className={cn(
-                    "flex size-7 shrink-0 items-center justify-center rounded-[8px]",
+                    "flex size-6 shrink-0 items-center justify-center rounded-[7px]",
                     SYSTEMS[system],
                   )}
                 >
-                  <Icon className="size-3.5" />
+                  <Icon className="size-3" />
                 </span>
-                <div className="min-w-0 flex-1 pt-0.5">
+                <div className="min-w-0 flex-1">
                   <p
                     className={cn(
-                      "flex items-center gap-1.5 text-sm whitespace-nowrap",
+                      "flex items-center gap-1.5 text-[13px] leading-[18px] whitespace-nowrap",
                       status === "late" && "font-semibold",
                     )}
                   >
@@ -114,7 +116,7 @@ export function TimelineDemo({ className }: { className?: string }) {
                     />
                   </p>
                   {details && (
-                    <p className="mt-1 flex gap-1.5">
+                    <p className="mt-px flex gap-1.5">
                       {details.map((detail) => (
                         <span key={detail} className={chipClass}>
                           {detail}
@@ -123,9 +125,9 @@ export function TimelineDemo({ className }: { className?: string }) {
                     </p>
                   )}
                 </div>
-                <div className="pt-0.5 text-right">
-                  <p className="text-[13px] text-ink/60">{date}</p>
-                  <p className="mt-0.5 text-[11px] uppercase">{system}</p>
+                <div className="text-right">
+                  <p className="text-xs leading-[18px] text-ink/60">{date}</p>
+                  <p className="text-[11px] leading-4 uppercase">{system}</p>
                 </div>
               </li>
             );
@@ -135,7 +137,7 @@ export function TimelineDemo({ className }: { className?: string }) {
 
       <p
         className={cn(
-          "border-t border-ink/12 pt-3 text-xs leading-normal text-ink/70",
+          "border-t border-ink/12 pt-2.5 text-xs leading-normal text-ink/70",
           after(step, EVENTS.length + 1),
         )}
       >
@@ -185,7 +187,7 @@ export function IdentityDemo({ className }: { className?: string }) {
       ref={ref}
       role="img"
       aria-label="Cross-System Identity from Mantis Medical. One site’s canonical ID is mapped to Medidata Rave with a 98% match, Veeva CTMS with 95% and LabCorp with 92%."
-      className={cn(cardClass, "p-5", className)}
+      className={cn(cardClass, "p-4", className)}
     >
       <div className="flex items-center justify-between gap-4">
         <p className="flex items-center gap-2 font-medium">
