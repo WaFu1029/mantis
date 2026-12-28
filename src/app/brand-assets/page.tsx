@@ -101,16 +101,16 @@ const MARKS: {
   },
 ];
 
-// The site's typefaces, with the weights it uses.
+// The site's typefaces, with the weights it uses. Each fills half of a box.
 const FONTS = [
   {
     name: "Geist Serif",
-    className: "font-heading",
+    className: "bg-[#f4b6e4] font-heading text-ink",
     weights: [{ name: "Regular", className: "font-normal" }],
   },
   {
     name: "Geist Sans",
-    className: "font-sans",
+    className: "bg-brand font-sans text-[#f0fe73]",
     weights: [
       { name: "Regular", className: "font-normal" },
       { name: "Medium", className: "font-medium" },
@@ -175,15 +175,18 @@ export default function BrandAssetsPage() {
                 ))}
               </div>
 
-              <div className="flex aspect-square flex-col justify-between border border-neutral-300 p-4 text-ink xl:p-6">
+              <div className="grid aspect-square grid-rows-2">
                 {FONTS.map(({ name, className, weights }) => (
-                  <div key={name} className={className}>
+                  <div
+                    key={name}
+                    className={`flex flex-col justify-center px-4 xl:px-6 ${className}`}
+                  >
                     <p aria-hidden className="text-4xl leading-none tracking-tight xl:text-7xl">
                       Aa
                     </p>
                     <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 text-[15px] xl:mt-3">
                       <p>{name}</p>
-                      <p className="flex gap-3 text-[13px] text-neutral-500">
+                      <p className="flex gap-3 text-[13px]">
                         {weights.map((weight) => (
                           <span key={weight.name} className={weight.className}>
                             {weight.name}
