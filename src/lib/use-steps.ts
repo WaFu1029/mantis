@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Counts from 0 to `count` once the element is in view, and starts over the
-    next time it scrolls in. Stays at `count` for visitors who prefer reduced
-    motion, and before any script runs. */
+/** Counts from 0 to `count` the first time the element is in view, then stays
+    there. Always at `count` for visitors who prefer reduced motion, and before
+    any script runs. */
 export function useSteps<T extends Element>(count: number, interval: number) {
   const ref = useRef<T>(null);
   const [step, setStep] = useState(count);
@@ -15,22 +15,18 @@ export function useSteps<T extends Element>(count: number, interval: number) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let timer: ReturnType<typeof setInterval> | undefined;
-    const stop = () => {
-      clearInterval(timer);
-      timer = undefined;
-    };
     const intersection = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) {
-          stop();
           setStep(0);
-        } else if (entry.intersectionRatio >= 0.35 && !timer) {
+        } else if (entry.intersectionRatio >= 0.35) {
+          // Plays to the end from here, even if it scrolls out of view.
+          intersection.disconnect();
           let next = 0;
           setStep(0);
           timer = setInterval(() => {
             next += 1;
             setStep(next);
-            // The timer id is kept, so it only plays once per visit.
             if (next >= count) clearInterval(timer);
           }, interval);
         }
@@ -39,7 +35,7 @@ export function useSteps<T extends Element>(count: number, interval: number) {
     );
     intersection.observe(element);
     return () => {
-      stop();
+      clearInterval(timer);
       intersection.disconnect();
     };
   }, [count, interval]);
