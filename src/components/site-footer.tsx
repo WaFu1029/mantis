@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import markBlue from "@/assets/mark-blue.svg";
-import wordmark from "@/assets/wordmark-dark.png";
+import markWhite from "@/assets/mark-white.svg";
+import wordmark from "@/assets/wordmark-light.png";
+import { DotTransition } from "@/components/dot-transition";
+import { PixelWordmark } from "@/components/pixel-wordmark";
 
 const COLUMNS = [
   {
@@ -34,15 +36,24 @@ const SOCIALS = [
   },
 ];
 
-export function SiteFooter({ className }: { className?: string }) {
+// The hero upside down: full dots at the top that shrink away into plain blue,
+// where the links sit.
+export function SiteFooter() {
   return (
-    <div className={className}>
-      <div className="border-t border-neutral-300 pt-8">
+    <footer className="overflow-hidden bg-brand text-white">
+      {/* All heights here are whole rows of the 8px dot grid. */}
+      <div className="relative flex h-[328px] justify-center pt-[56px] [--pitch:4px] [--scale:1] sm:[--pitch:8px] xl:h-[448px] xl:[--scale:2] min-[112.5rem]:h-[552px] min-[112.5rem]:[--scale:3]">
+        <DotTransition className="absolute inset-0 size-full -scale-y-100 text-[#f4b6e4]" />
+        <PixelWordmark className="shrink-0" />
+      </div>
+
+      {/* The extra space at the bottom keeps the concept banner off the text. */}
+      <div className="px-10 pt-12 pb-22 in-data-banner-dismissed:pb-12 sm:px-20">
         <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
           <div className="flex h-fit flex-col gap-5">
             <Link href="/" className="flex items-center gap-2.5">
               <Image
-                src={markBlue}
+                src={markWhite}
                 alt=""
                 width={32}
                 height={32}
@@ -62,7 +73,7 @@ export function SiteFooter({ className }: { className?: string }) {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-neutral-500 transition-colors hover:text-brand"
+                    className="block transition-opacity hover:opacity-70"
                   >
                     <span className="sr-only">{social.label}</span>
                     <svg viewBox="0 0 24 24" aria-hidden className="size-5">
@@ -77,15 +88,13 @@ export function SiteFooter({ className }: { className?: string }) {
           <nav aria-label="Footer" className="flex gap-12 sm:gap-20">
             {COLUMNS.map((column) => (
               <div key={column.heading}>
-                <h2 className="text-[13px] font-medium tracking-wide text-neutral-500 uppercase">
-                  {column.heading}
-                </h2>
+                <h2 className="text-[15px] font-medium">{column.heading}</h2>
                 <ul className="mt-3 space-y-2">
                   {column.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-[15px] text-brand hover:underline"
+                        className="text-[15px] underline-offset-4 hover:underline"
                       >
                         {link.label}
                       </Link>
@@ -97,12 +106,12 @@ export function SiteFooter({ className }: { className?: string }) {
           </nav>
         </div>
 
-        <p className="mt-10 flex flex-wrap items-center gap-x-1.5 text-[15px] text-ink">
+        <p className="mt-10 flex flex-wrap items-center gap-x-1.5 text-[15px]">
           <span>&copy; 2026</span>
           <span aria-hidden>&middot;</span>
           <span>We don&apos;t sell data.</span>
         </p>
       </div>
-    </div>
+    </footer>
   );
 }

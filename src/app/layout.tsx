@@ -3,7 +3,6 @@ import { Geist_Mono } from "next/font/google";
 import { GeistSans } from "geist/font/sans";
 import { GeistSerifRegular } from "geist/font/serif/regular";
 import { ConceptBanner } from "@/components/concept-banner";
-import { PixelWordmark } from "@/components/pixel-wordmark";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { conceptBannerScript } from "@/lib/concept-banner";
@@ -30,16 +29,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistSerifRegular.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col pb-10 in-data-banner-dismissed:pb-0">
+      <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: conceptBannerScript }} />
         <div className="flex min-h-dvh flex-col bg-white">
           <SiteHeader />
           {children}
         </div>
-        <div className="@container bg-white px-4 pt-12 pb-10 sm:px-8 sm:pt-20 sm:pb-16">
-          <PixelWordmark />
-          <SiteFooter className="mt-12 sm:mt-16" />
-        </div>
+        <SiteFooter />
         <ConceptBanner />
       </body>
     </html>

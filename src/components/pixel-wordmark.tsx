@@ -1,5 +1,7 @@
+import { cn } from "@/lib/utils";
+
 // Each glyph is a 13-row bitmap rasterized from stroke centerlines, so every
-// stroke lands exactly 3 dots thick. "1" is a dot.
+// stroke lands exactly 3 cells thick. "1" is a lit cell.
 const GLYPHS: Record<string, string[]> = {
   M: [
     "1110000000111",
@@ -94,88 +96,64 @@ const GLYPHS: Record<string, string[]> = {
 };
 
 const WORD = "MANTIS";
+/** Columns of air between letters. */
+const GAP = 2;
+const ROWS = 13;
 
-// Total dot columns across the word, plus 2 columns of air between letters.
-const COLUMNS =
-  WORD.split("").reduce((sum, letter) => sum + GLYPHS[letter][0].length, 0) +
-  (WORD.length - 1) * 2;
-
-const BRAND = [0x37, 0x63, 0xc8];
-// Sunset corners: violet-pink up top left, orange down bottom right, echoing
-// the hero gradient.
-const TOP_LEFT = [0xd0, 0x7a, 0xb4];
-const BOTTOM_RIGHT = [0xff, 0x9e, 0x60];
-
-function mix(from: number[], to: number[], amount: number) {
-  return from.map((channel, i) =>
-    Math.round(channel + (to[i] - channel) * amount),
+// Every lit cell of the word as a unit square.
+const CELLS: string[] = [];
+let columns = 0;
+for (const letter of WORD) {
+  const glyph = GLYPHS[letter];
+  glyph.forEach((row, y) =>
+    [...row].forEach((bit, x) => {
+      if (bit === "1") CELLS.push(`M${columns + x} ${y}h1v1h-1z`);
+    }),
   );
+  columns += glyph[0].length + GAP;
 }
+const COLUMNS = columns - GAP;
+const SHAPE = CELLS.join("");
 
-// Tint strength for a dot at normalized position (x, y), falling off faster
-// across the word than down it, since the banner is far wider than it is tall.
-function cornerTint(x: number, y: number) {
-  return Math.max(0, Math.min(1, 1 - (x * 2.4 + y * 0.7)));
-}
+const MASK = `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${COLUMNS} ${ROWS}" shape-rendering="crispEdges"><path d="${SHAPE}"/></svg>`,
+)}")`;
 
-function dotColor(x: number, y: number) {
-  let rgb = mix(BRAND, TOP_LEFT, cornerTint(x, y) * 0.9);
-  rgb = mix(rgb, BOTTOM_RIGHT, cornerTint(1 - x, 1 - y) * 0.9);
-  return `rgb(${rgb.join(" ")})`;
-}
-
+/**
+ * The word in lit dots, for use on a DotTransition over the brand blue. Each
+ * cell of the word is `scale` grid cells wide, so the letters stay on the grid
+ * as long as the word is centered on it. Set the size with --scale and --pitch.
+ */
 export function PixelWordmark({ className }: { className?: string }) {
   return (
     <div
-      aria-label={WORD}
       role="img"
-      className={className}
-      style={
-        {
-          "--cell": `calc(100cqw / ${COLUMNS})`,
-        } as React.CSSProperties
-      }
+      aria-label={WORD}
+      className={cn("relative", className)}
+      style={{
+        width: `calc(${COLUMNS} * var(--scale) * var(--pitch))`,
+        height: `calc(${ROWS} * var(--scale) * var(--pitch))`,
+      }}
     >
-      <div className="flex justify-center gap-[calc(var(--cell)*2)]">
-        {WORD.split("").map((letter, letterIndex) => {
-          // Column this letter starts at, so tints run across the whole word
-          // rather than restarting per letter.
-          const startColumn = WORD.split("")
-            .slice(0, letterIndex)
-            .reduce((sum, prev) => sum + GLYPHS[prev][0].length + 2, 0);
-          const rows = GLYPHS[letter];
-          return (
-            <div
-              key={`${letter}-${letterIndex}`}
-              className="grid"
-              style={{
-                gridTemplateColumns: `repeat(${GLYPHS[letter][0].length}, var(--cell))`,
-              }}
-            >
-              {rows.flatMap((row, rowIndex) =>
-                row.split("").map((bit, colIndex) => (
-                  <div
-                    key={`${rowIndex}-${colIndex}`}
-                    className="size-[var(--cell)] p-[calc(var(--cell)*0.14)]"
-                  >
-                    {bit === "1" ? (
-                      <div
-                        className="size-full rounded-full"
-                        style={{
-                          backgroundColor: dotColor(
-                            (startColumn + colIndex) / (COLUMNS - 1),
-                            rowIndex / (rows.length - 1),
-                          ),
-                        }}
-                      />
-                    ) : null}
-                  </div>
-                )),
-              )}
-            </div>
-          );
-        })}
-      </div>
+      {/* Clears the background dots under the letters and one cell around,
+          which also joins the air between letters. */}
+      <svg
+        aria-hidden
+        viewBox={`0 0 ${COLUMNS} ${ROWS}`}
+        className="absolute inset-0 size-full overflow-visible"
+      >
+        <path
+          d={SHAPE}
+          fill="var(--color-brand)"
+          stroke="var(--color-brand)"
+          strokeWidth={2}
+        />
+      </svg>
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(circle,#f0fe73_calc(var(--pitch)*0.41),transparent_calc(var(--pitch)*0.41+0.5px))] bg-size-[var(--pitch)_var(--pitch)]"
+        style={{ maskImage: MASK, maskSize: "100% 100%" }}
+      />
     </div>
   );
 }
