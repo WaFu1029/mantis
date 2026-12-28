@@ -2,227 +2,265 @@
 
 import {
   Camera,
-  Check,
+  CircleCheck,
   CircleQuestionMark,
+  ExternalLink,
   FileText,
   FlaskConical,
+  Link2,
   type LucideIcon,
   TriangleAlert,
 } from "lucide-react";
 import { useSteps } from "@/lib/use-steps";
 import { cn } from "@/lib/utils";
 
-// Simplified pieces of the Mantis Medical platform, after its launch video. All
-// names and numbers here are made up. Each one is a picture, so screen readers
-// get its label instead of its parts.
+// Two cards from the site page of Mantis Medical, rebuilt from its launch video:
+// Subject Timeline at 1:58 and Cross-System Identity at 1:50. Labels, order and
+// figures follow the video, so check it before changing them. The colors are the
+// site's own. Each card is a picture, so screen readers get its label instead.
 
 const cardClass = "rounded-[8px] border border-ink/15 bg-white text-ink";
-const chipClass =
-  "rounded-[4px] bg-ink/7 px-1.5 py-0.5 text-xs text-ink/70 tabular-nums";
+const chipClass = "rounded-[4px] bg-ink/7 px-1.5 py-0.5 text-xs text-ink/70";
 /** Parts wait their turn without moving the rest. */
 const after = (step: number, start: number) => step < start && "invisible";
 
 const SYSTEMS = {
-  visits: { label: "Visits", className: "bg-brand text-white" },
-  lab: { label: "Lab", className: "bg-[#f4b6e4] text-ink" },
-  imaging: { label: "Imaging", className: "bg-[#f0fe73] text-ink" },
+  EDC: "bg-brand text-white",
+  Lab: "bg-[#f4b6e4] text-ink",
+  Imaging: "bg-[#f0fe73] text-ink",
 };
 
 const EVENTS: {
   icon: LucideIcon;
   system: keyof typeof SYSTEMS;
   title: string;
-  detail: string;
+  details?: string[];
   date: string;
-  alert?: boolean;
+  status?: "warning" | "late";
 }[] = [
-  { icon: FileText, system: "visits", title: "Visit 3 completed", detail: "5 forms", date: "Mar 2" },
-  { icon: FlaskConical, system: "lab", title: "Lab sample collected", detail: "Sample 20418", date: "Mar 3" },
-  { icon: FlaskConical, system: "lab", title: "Lab results reported", detail: "3 days", date: "Mar 6" },
-  { icon: CircleQuestionMark, system: "visits", title: "Query opened: missing start date", detail: "Query 1187", date: "Mar 9" },
-  { icon: Camera, system: "imaging", title: "ECG reviewed", detail: "6 days", date: "Mar 17" },
-  { icon: TriangleAlert, system: "visits", title: "Query still open", detail: "21 days", date: "Mar 30", alert: true },
+  { icon: FileText, system: "EDC", title: "Visit 3 completed", details: ["form count: 5"], date: "Jan 7" },
+  { icon: FlaskConical, system: "Lab", title: "Lab sample collected", details: ["sample id: LC-892341"], date: "Jan 8" },
+  { icon: FlaskConical, system: "Lab", title: "Lab sample received at LabCorp", details: ["transit days: 2"], date: "Jan 10" },
+  { icon: FlaskConical, system: "Lab", title: "Lab results reported", details: ["turnaround days: 3"], date: "Jan 13" },
+  { icon: FileText, system: "EDC", title: "AE form entered", date: "Jan 14" },
+  { icon: CircleQuestionMark, system: "EDC", title: "Query opened: “Missing onset date”", details: ["query id: Q-4421"], date: "Jan 15", status: "warning" },
+  { icon: Camera, system: "Imaging", title: "ECG collected", details: ["vendor: Clario"], date: "Jan 17" },
+  { icon: Camera, system: "Imaging", title: "ECG interpretation complete", details: ["turnaround days: 6"], date: "Jan 23" },
+  { icon: CircleQuestionMark, system: "EDC", title: "Query still open (23 days)", details: ["query id: Q-4421", "age days: 23"], date: "Feb 4", status: "late" },
 ];
 
 export function TimelineDemo({ className }: { className?: string }) {
-  const [ref, step] = useSteps<HTMLDivElement>(EVENTS.length + 1, 500);
+  const [ref, step] = useSteps<HTMLDivElement>(EVENTS.length + 1, 350);
   return (
     <div
       ref={ref}
       role="img"
-      aria-label="Example timeline for one patient. Visits, lab samples and an ECG are done, but a question about a missing start date has been open for 21 days."
-      className={cn(cardClass, "p-6", className)}
+      aria-label="Subject Timeline from Mantis Medical. Nine events from EDC, lab and imaging for one subject. The lab and imaging work is complete, but a query about a missing onset date is still open after 23 days."
+      className={cn(cardClass, "p-5", className)}
     >
-      <div className="flex items-center justify-between gap-4">
-        <p className="font-medium">Subject timeline</p>
-        <ul className="flex gap-4 text-xs text-ink/70">
-          {Object.values(SYSTEMS).map(({ label, className }) => (
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="font-medium">Subject Timeline</p>
+          <p className="text-[13px] text-ink/60">
+            Cross-system event history for SUBJ-001-001
+          </p>
+        </div>
+        <ul className="flex gap-3 pt-1 text-xs">
+          {Object.entries(SYSTEMS).map(([label, color]) => (
             <li key={label} className="flex items-center gap-1.5">
-              <span className={cn("size-2.5 rounded-full", className)} />
+              <span className={cn("size-2 rounded-full", color)} />
               {label}
             </li>
           ))}
         </ul>
       </div>
 
-      <ol className="mt-5">
-        {EVENTS.map(({ icon: Icon, system, title, detail, date, alert }, i) => (
-          <li
-            key={title}
-            className={cn("relative flex gap-3.5 pb-5", after(step, i + 1))}
-          >
-            {i > 0 && (
-              <span className="absolute -top-5 left-[15px] h-5 w-0.5 bg-ink/15" />
-            )}
-            <span
-              className={cn(
-                "flex size-8 shrink-0 items-center justify-center rounded-[8px]",
-                alert ? "bg-ink text-[#f0fe73]" : SYSTEMS[system].className,
-              )}
-            >
-              <Icon className="size-4" />
-            </span>
-            <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 self-center text-[15px]">
-              <span className={cn(alert && "font-semibold")}>{title}</span>
-              <span className={chipClass}>{detail}</span>
-            </span>
-            <span className="self-center text-[13px] text-ink/60 tabular-nums">
-              {date}
-            </span>
-          </li>
-        ))}
+      <ol className="mt-4">
+        {EVENTS.map(
+          ({ icon: Icon, system, title, details, date, status }, i) => {
+            const Status = status ? TriangleAlert : CircleCheck;
+            return (
+              <li
+                key={title}
+                className={cn(
+                  "relative flex h-[60px] gap-3",
+                  after(step, i + 1),
+                )}
+              >
+                {i > 0 && (
+                  <span className="absolute -top-[26px] left-[13px] h-[22px] w-0.5 bg-ink/12" />
+                )}
+                <span
+                  className={cn(
+                    "flex size-7 shrink-0 items-center justify-center rounded-full",
+                    SYSTEMS[system],
+                  )}
+                >
+                  <Icon className="size-3.5" />
+                </span>
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <p
+                    className={cn(
+                      "flex items-center gap-1.5 text-sm whitespace-nowrap",
+                      status === "late" && "font-semibold",
+                    )}
+                  >
+                    {title}
+                    <Status
+                      className={cn(
+                        "size-3.5 shrink-0",
+                        status ? "fill-[#f0fe73]" : "text-brand",
+                      )}
+                    />
+                  </p>
+                  {details && (
+                    <p className="mt-1 flex gap-1.5">
+                      {details.map((detail) => (
+                        <span key={detail} className={chipClass}>
+                          {detail}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
+                <div className="pt-0.5 text-right">
+                  <p className="text-[13px] text-ink/60">{date}</p>
+                  <p className="mt-0.5 text-[11px] uppercase">{system}</p>
+                </div>
+              </li>
+            );
+          },
+        )}
       </ol>
 
       <p
         className={cn(
-          "rounded-[6px] bg-[#f0fe73] px-4 py-3 text-[15px] leading-snug",
+          "border-t border-ink/12 pt-3 text-xs leading-normal text-ink/70",
           after(step, EVENTS.length + 1),
         )}
       >
-        The lab and imaging work is done. One open query is holding up this
-        patient&rsquo;s data.
+        <span className="font-medium text-ink">Cross-system insight:</span> This
+        timeline reveals cross-system dependencies invisible in any single
+        system. The open query is blocking data cleaning despite completed lab
+        and imaging work.
       </p>
     </div>
   );
 }
 
-const MATCHES = [
-  { name: "Trial database", id: "TDB-0482-014", basis: "Name and address", match: 98 },
-  { name: "Trial management", id: "MGMT-SITE-14", basis: "Site number and lead", match: 95 },
-  { name: "Central lab", id: "L-2214", basis: "Site ID table", match: 92 },
+const MAPPINGS = [
+  {
+    mark: "MR",
+    color: "bg-brand text-white",
+    name: "Medidata Rave (EDC)",
+    id: "RAVE-trial-beacon-001-site-001",
+    basis: "Investigator name + address normalization",
+    verified: "2026-01-10",
+    match: 98,
+  },
+  {
+    mark: "VC",
+    color: "bg-ink text-white",
+    name: "Veeva CTMS",
+    id: "VEEVA-SITE-001",
+    basis: "Site number match + PI name",
+    verified: "2026-01-10",
+    match: 95,
+  },
+  {
+    mark: "L",
+    color: "bg-[#f4b6e4] text-ink",
+    name: "LabCorp",
+    id: "S001",
+    basis: "Site ID mapping table",
+    verified: "2026-01-08",
+    match: 92,
+  },
 ];
-/** Steps each match takes to count up. */
-const COUNT = 5;
 
 export function IdentityDemo({ className }: { className?: string }) {
-  const last = MATCHES.length * COUNT + 1;
-  const [ref, step] = useSteps<HTMLDivElement>(last, 130);
+  const [ref, step] = useSteps<HTMLDivElement>(MAPPINGS.length + 1, 500);
   return (
     <div
       ref={ref}
       role="img"
-      aria-label="Example of one research site matched across three systems, with 98%, 95% and 92% match scores."
-      className={cn("space-y-3", className)}
+      aria-label="Cross-System Identity from Mantis Medical. One site’s canonical ID is mapped to Medidata Rave with a 98% match, Veeva CTMS with 95% and LabCorp with 92%."
+      className={cn(cardClass, "p-5", className)}
     >
-      <div className={cn(cardClass, "flex items-center justify-between gap-4 p-5")}>
-        <div>
-          <p className="text-[13px] text-ink/60">Mantis ID</p>
-          <p className="mt-0.5 font-mono text-[15px]">site-014</p>
-        </div>
+      <div className="flex items-center justify-between gap-4">
+        <p className="flex items-center gap-2 font-medium">
+          <Link2 className="size-4 -rotate-45 text-ink/50" />
+          Cross-System Identity
+        </p>
         <span
           className={cn(
-            "flex items-center gap-1.5 rounded-full bg-brand py-1 pr-3 pl-2 text-[13px] font-medium text-white",
-            after(step, last),
+            "flex items-center gap-1 rounded-[4px] bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand",
+            after(step, MAPPINGS.length + 1),
           )}
         >
-          <Check className="size-3.5" />
+          <CircleCheck className="size-3" />
           Verified
         </span>
       </div>
-      <ul className={cn(cardClass, "divide-y divide-ink/10 px-5")}>
-        {MATCHES.map(({ name, id, basis, match }, i) => {
-          const progress = Math.min(1, Math.max(0, (step - i * COUNT) / COUNT));
-          return (
-            <li key={id} className={cn("py-4", progress === 0 && "invisible")}>
-              <div className="flex items-baseline justify-between gap-4">
-                <p className="text-[15px] font-medium">{name}</p>
-                <p className="text-[13px] font-medium tabular-nums">
-                  {Math.round(match * progress)}% match
+
+      <div className="mt-4 rounded-[6px] bg-ink/4 px-3 py-2.5">
+        <p className="text-[11px] tracking-wide text-ink/60 uppercase">
+          Mantis canonical ID
+        </p>
+        <p className="mt-0.5 font-mono text-[13px]">trial-beacon-001-site-001</p>
+      </div>
+
+      <p className="mt-4 text-[13px] font-medium">System Mappings</p>
+      <ul className="mt-2.5 space-y-2.5">
+        {MAPPINGS.map(({ mark, color, name, id, basis, verified, match }, i) => (
+          <li
+            key={mark}
+            className={cn(
+              "rounded-[6px] border border-ink/12 p-2.5",
+              after(step, i + 1),
+            )}
+          >
+            <div className="flex items-start gap-2.5">
+              <span
+                className={cn(
+                  "flex size-7 shrink-0 items-center justify-center rounded-[4px] text-[11px] font-semibold",
+                  color,
+                )}
+              >
+                {mark}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] leading-tight font-medium">{name}</p>
+                <p className="truncate font-mono text-[11px] text-ink/60">
+                  {id}
                 </p>
               </div>
-              <div className="mt-1.5 flex items-center justify-between gap-4">
-                <p className="font-mono text-xs text-ink/60">{id}</p>
-                <span className={chipClass}>{basis}</span>
-              </div>
-            </li>
-          );
-        })}
+              <span
+                className={cn(
+                  "rounded-[4px] px-1.5 py-0.5 text-xs font-medium whitespace-nowrap",
+                  match < 95 ? "bg-[#f0fe73]" : "bg-brand/10 text-brand",
+                )}
+              >
+                {match}% match
+              </span>
+              <ExternalLink className="mt-1 size-3.5 shrink-0 text-ink/50" />
+            </div>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink/60">
+              <span className="rounded-[4px] bg-ink/7 px-1.5 py-0.5 text-ink/70">
+                Match basis: {basis}
+              </span>
+              <span>&bull;&ensp;Verified: {verified}</span>
+            </p>
+          </li>
+        ))}
       </ul>
-    </div>
-  );
-}
 
-const CAUSES = [
-  { name: "Missing data", share: 65, className: "bg-brand" },
-  { name: "Data quality", share: 22, className: "bg-[#f4b6e4]" },
-  { name: "Protocol", share: 10, className: "bg-ink" },
-  { name: "Enrollment", share: 3, className: "bg-ink/40" },
-];
-/** Steps the bars take to fill. */
-const FILL = 6;
-
-export function CausesDemo({ className }: { className?: string }) {
-  const [ref, step] = useSteps<HTMLDivElement>(FILL + 7, 150);
-  const progress = Math.min(1, step / FILL);
-  return (
-    <div
-      ref={ref}
-      role="img"
-      aria-label="Example chart of what is delaying a trial. Missing data causes 65% of issues, and opens down to one site where a blood pressure reading is empty."
-      className={cn("space-y-3", className)}
-    >
-      <div className={cn(cardClass, "p-5")}>
-        <p className="font-medium">Issues by cause</p>
-        <ul className="mt-4 space-y-3">
-          {CAUSES.map(({ name, share, className }) => (
-            <li key={name}>
-              <div className="flex justify-between text-[13px]">
-                <span>{name}</span>
-                <span className="tabular-nums">
-                  {Math.round(share * progress)}%
-                </span>
-              </div>
-              <div className="mt-1 h-2.5 rounded-[3px] bg-ink/7">
-                <div
-                  className={cn("h-full rounded-[3px]", className)}
-                  style={{ width: `${share * progress}%` }}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className={cn(cardClass, "p-5", after(step, FILL + 3))}>
-        <p className="text-[13px] text-ink/60">
-          Missing data / Site 014 / Day 14 visit
+      <div className="mt-4 flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-ink/12 pt-3 text-xs">
+        <p className="text-ink/60">Reconciliation is auditable and versioned</p>
+        <p className="flex gap-3 text-brand">
+          <span>View History</span>
+          <span>Export Audit</span>
         </p>
-        <dl
-          className={cn(
-            "mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-[13px]",
-            after(step, FILL + 6),
-          )}
-        >
-          <dt className="text-ink/60">Field</dt>
-          <dd className="font-mono">systolic_bp</dd>
-          <dt className="text-ink/60">Expected</dt>
-          <dd>Required at this visit</dd>
-          <dt className="text-ink/60">Actual</dt>
-          <dd>
-            <span className="rounded-[4px] bg-[#f0fe73] px-1.5 py-0.5 font-medium">
-              Empty
-            </span>
-          </dd>
-        </dl>
       </div>
     </div>
   );
