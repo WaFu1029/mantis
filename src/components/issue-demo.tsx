@@ -87,7 +87,7 @@ function Row({
 
 function Inspection() {
   return (
-    <div className="border-t border-ink/12 bg-[#f0fe73]/25 p-2.5">
+    <div className="border-t border-ink/12 bg-[#f0fe73]/25 p-2">
       <div className="flex justify-between text-xs font-medium">
         <p>Data Inspection Results:</p>
         <p className="flex items-center gap-1">
@@ -98,7 +98,7 @@ function Inspection() {
       {FIELDS.map((field) => (
         <dl
           key={field}
-          className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 rounded-[6px] border border-ink/25 bg-white p-2.5 text-xs"
+          className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 rounded-[6px] border border-ink/25 bg-white px-2.5 py-1.5 text-xs"
         >
           <dt className="flex items-center gap-1 text-ink/60">
             <X aria-hidden className="size-3 text-ink" />
@@ -143,27 +143,36 @@ export function IssueDemo({ className }: { className?: string }) {
     <div
       ref={ref}
       className={cn(
-        "rounded-[8px] border border-ink/15 bg-white p-5 text-ink",
+        "flex flex-col rounded-[8px] border border-ink/15 bg-white p-4 text-ink",
         className,
       )}
     >
-      <p className="font-medium">Issue Attribution Analysis</p>
-      <p className="mt-0.5 text-[13px] text-ink/60">
+      <p className="text-[15px] leading-tight font-medium">
+        Issue Attribution Analysis
+      </p>
+      <p className="mt-0.5 text-xs text-ink/60">
         Click categories &rarr; sites &rarr; records &rarr; inspection
       </p>
 
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-3 flex min-h-0 flex-1 flex-col gap-1.5">
         {CATEGORIES.map(({ name, note, share, count, color }, i) => (
-          <li key={name} className="rounded-[6px] border border-ink/12">
+          <li
+            key={name}
+            className={cn(
+              "flex flex-col rounded-[6px] border border-ink/12",
+              // The open one gets whatever room the others leave.
+              i === 0 && level >= 1 ? "min-h-0 flex-1" : "shrink-0",
+            )}
+          >
             <Row
               open={i === 0 && level >= 1}
               onToggle={i === 0 ? toggle(1) : undefined}
-              className="flex-wrap px-2.5 pt-2 pb-2.5 text-[13px]"
+              className="shrink-0 flex-wrap gap-y-0.5 px-2.5 pt-1 pb-1.5 text-[13px] leading-[18px]"
             >
               <span
                 className={cn("mt-1 size-2.5 shrink-0 rounded-[3px]", color)}
               />
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1 truncate">
                 <span className="font-medium">{name}</span>{" "}
                 <span className="text-xs text-ink/60">({note})</span>
               </span>
@@ -171,10 +180,10 @@ export function IssueDemo({ className }: { className?: string }) {
               <span className="min-w-8 text-right font-semibold tabular-nums">
                 {count}
               </span>
-              <span className="mt-0.5 block h-[18px] w-full rounded-[4px] bg-ink/6">
+              <span className="block h-[13px] w-full rounded-[4px] bg-ink/6">
                 <span
                   className={cn(
-                    "flex h-full min-w-1 items-center justify-end overflow-hidden rounded-[4px] text-[11px]",
+                    "flex h-full min-w-1 items-center justify-end overflow-hidden rounded-[4px] text-[11px] leading-none",
                     color,
                     count > 0 && "min-w-8 pr-1.5",
                   )}
@@ -186,7 +195,7 @@ export function IssueDemo({ className }: { className?: string }) {
             </Row>
 
             {i === 0 && level >= 1 && (
-              <div className="border-t border-ink/12 bg-ink/3 p-2.5">
+              <div className="flex min-h-0 flex-1 flex-col border-t border-ink/12 bg-ink/3 px-2.5 pt-2">
                 <p className="text-xs font-medium">
                   135 sites contributing to this issue:
                 </p>
@@ -195,7 +204,7 @@ export function IssueDemo({ className }: { className?: string }) {
                   tabIndex={0}
                   role="region"
                   aria-label="Contributing sites"
-                  className="relative mt-2 h-[250px] overflow-y-auto rounded-[6px] outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  className="relative mt-1.5 min-h-0 flex-1 overflow-y-auto rounded-[6px] pb-7 outline-none mask-[linear-gradient(to_bottom,black_calc(100%-28px),transparent)] focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <ul className="space-y-2">
                     {SITES.map(({ number, name, queries, points }, site) => (
@@ -206,7 +215,7 @@ export function IssueDemo({ className }: { className?: string }) {
                         <Row
                           open={site === 0 && level >= 2}
                           onToggle={site === 0 ? toggle(2) : undefined}
-                          className="p-2.5 text-xs"
+                          className="px-2.5 py-2 text-xs"
                         >
                           <span className="min-w-0 flex-1">
                             <span className="font-semibold">{number}</span>
@@ -229,7 +238,7 @@ export function IssueDemo({ className }: { className?: string }) {
                         </Row>
 
                         {site === 0 && level >= 2 && (
-                          <div className="border-t border-ink/12 bg-ink/3 p-2.5">
+                          <div className="border-t border-ink/12 bg-ink/3 p-2">
                             <p className="flex items-center gap-1.5 text-xs font-medium">
                               <Link2
                                 aria-hidden
@@ -249,7 +258,7 @@ export function IssueDemo({ className }: { className?: string }) {
                                     onToggle={
                                       record === 0 ? toggle(3) : undefined
                                     }
-                                    className="p-2.5 text-xs"
+                                    className="px-2.5 py-2 text-xs"
                                   >
                                     <span className="min-w-0 flex-1">
                                       <span className="block font-mono text-[11px]">
@@ -262,13 +271,13 @@ export function IssueDemo({ className }: { className?: string }) {
                                           {number}-{record + 1}
                                         </span>
                                       </span>
-                                      <span className="mt-1 block">
+                                      <span className="mt-0.5 block">
                                         {issue}{" "}
                                         <span className="text-ink/60">
                                           &bull; {fields} fields checked
                                         </span>
                                       </span>
-                                      <span className="mt-1 block text-ink/60">
+                                      <span className="mt-0.5 block text-ink/60">
                                         Medidata Rave (EDC) &bull; {date}, 04:10
                                         PM
                                       </span>
@@ -294,7 +303,7 @@ export function IssueDemo({ className }: { className?: string }) {
         ))}
       </ul>
 
-      <dl className="mt-4 grid grid-cols-3 border-t border-ink/12 pt-4 text-center">
+      <dl className="mt-3 grid grid-cols-3 border-t border-ink/12 pt-2.5 text-center">
         {[
           ["Total Issues", "2349"],
           ["Sites Affected", "239"],
@@ -302,7 +311,7 @@ export function IssueDemo({ className }: { className?: string }) {
         ].map(([label, value]) => (
           <div key={label} className="flex flex-col-reverse">
             <dt className="text-xs text-ink/60">{label}</dt>
-            <dd className="text-lg font-semibold">{value}</dd>
+            <dd className="leading-tight font-semibold">{value}</dd>
           </div>
         ))}
       </dl>

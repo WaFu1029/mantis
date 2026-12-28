@@ -8,32 +8,35 @@ function Panel({
   title,
   text,
   halo,
-  className,
+  wide = false,
   children,
 }: {
   title: string;
   text: string;
   halo: string;
-  className?: string;
+  /** Spans the grid, with the words beside the component instead of above. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
     <article
       className={cn(
-        "relative flex flex-col rounded-[8px] bg-white p-8 sm:p-10",
-        className,
+        "relative flex flex-col gap-6 rounded-[8px] bg-white p-7",
+        wide && "lg:col-span-2 lg:flex-row lg:gap-10 lg:p-8",
       )}
     >
-      <h3 className="font-heading text-2xl leading-tight tracking-tight">
-        {title}
-      </h3>
-      <p className="mt-3 max-w-sm text-[15px] leading-normal text-pretty">
-        {text}
-      </p>
-      <div className="relative mt-10 flex flex-1 items-center justify-center py-10">
+      <div className={cn(wide && "lg:w-[240px] lg:shrink-0")}>
+        <h3 className="font-heading text-2xl leading-tight tracking-tight text-balance">
+          {title}
+        </h3>
+        <p className="mt-2 max-w-md text-[15px] leading-normal text-pretty">
+          {text}
+        </p>
+      </div>
+      <div className="relative flex min-w-0 flex-1 items-center justify-center">
         <DotHalo
           color={halo}
-          className="absolute top-1/2 left-1/2 h-[calc(100%+3rem)] w-[calc(100%+3rem)] max-w-[1160px] -translate-1/2"
+          className="absolute top-1/2 left-1/2 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)] max-w-[1160px] -translate-1/2"
         />
         {children}
       </div>
@@ -63,11 +66,12 @@ export function PlatformSection() {
           title="Trace every issue to its source"
           text="Open a category to see the sites, the records and the exact checks that failed."
           halo="#f4b6e4"
-          className="lg:col-span-2"
+          wide
         >
-          {/* Tall enough for the open list, so the page below stays put. */}
-          <div className="relative w-full max-w-[880px] lg:min-h-[830px]">
-            <IssueDemo />
+          {/* A set height, so opening a row never moves the page. With the words
+              it has to fit a laptop window. */}
+          <div className="relative h-[620px] w-full max-w-[880px]">
+            <IssueDemo className="max-h-full" />
           </div>
         </Panel>
         <Panel
