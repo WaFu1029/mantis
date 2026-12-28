@@ -36,7 +36,13 @@ function setRole(slug: string | null) {
 }
 
 function Heading({ role }: { role?: Role }) {
-  return <PageTitle>{role ? `Apply: ${role.title}` : "Apply"}</PageTitle>;
+  if (!role) return <PageTitle>Apply</PageTitle>;
+  // The serif's y touches the colon, so nudge it without adding a space.
+  return (
+    <PageTitle>
+      Apply<span className="ml-[0.08em]">:</span> {role.title}
+    </PageTitle>
+  );
 }
 
 function HeadingFromUrl() {
