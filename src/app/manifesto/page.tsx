@@ -27,9 +27,9 @@ const APPENDIX_CONTENTS = [
 
 const CONTENTS_GROUPS = [CONTENTS, APPENDIX_CONTENTS];
 
-// Section headings are the size of the body text, set apart by weight and space.
+// Section headings are the size of the body text, set apart by the serif and space.
 const headingClass =
-  "scroll-mt-24 text-[17px] leading-relaxed font-medium text-ink";
+  "scroll-mt-24 font-heading text-[17px] leading-relaxed font-normal text-ink";
 const bodyClass = "text-[17px] leading-relaxed text-ink";
 const leadInClass = "font-medium text-ink";
 const labelClass =
