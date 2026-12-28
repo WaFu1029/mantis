@@ -131,7 +131,7 @@ export default function BrandAssetsPage() {
                 models; these colors evoke the horizon at sunset.
               </p>
             </div>
-            <span className="text-[13px] font-medium tracking-wide text-neutral-500 uppercase">
+            <span className="text-[13px] font-medium text-neutral-500">
               Colors
             </span>
           </div>
@@ -199,8 +199,8 @@ export default function BrandAssetsPage() {
                 the closing gap between prediction and reality.
               </p>
             </div>
-            <span className="text-[13px] font-medium tracking-wide text-neutral-500 uppercase">
-              Logo, Wordmark
+            <span className="text-[13px] font-medium text-neutral-500">
+              Logo, wordmark
             </span>
           </div>
         </div>
