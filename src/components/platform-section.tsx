@@ -75,7 +75,7 @@ export function PlatformSection() {
         >
           {/* A set height, so opening a row never moves the page. With the words
               it has to fit a laptop window. */}
-          <div className="relative h-[600px] w-full max-w-[880px]">
+          <div className="relative h-[620px] w-full max-w-[880px]">
             <IssueDemo className="max-h-full" />
           </div>
         </Panel>
