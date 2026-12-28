@@ -67,16 +67,6 @@ export default function ApplyPage() {
                     </span>
                     <span>
                       <strong className="font-medium text-ink">
-                        Two minutes, maximum.
-                      </strong>
-                    </span>
-                  </li>
-                  <li className="flex gap-2.5">
-                    <span aria-hidden>
-                      &bull;
-                    </span>
-                    <span>
-                      <strong className="font-medium text-ink">
                         Unpolished is fine.
                       </strong>{" "}
                       A phone in one take beats anything edited.
