@@ -34,6 +34,99 @@ function Journal({ children }: { children: React.ReactNode }) {
   return <em className="not-italic text-ink">{children}</em>;
 }
 
+type Source = {
+  authors: string;
+  /** Title and link are left out when we have no page that backs the figure. */
+  title?: string;
+  href?: string;
+  journal?: string;
+  details: string;
+  supports: string;
+};
+
+// Numbered in this order; <Cite n={1} /> in the text points at the first one.
+const SOURCES: Source[] = [
+  {
+    authors: "DataReportal, We Are Social & Meltwater",
+    title:
+      "Daily time spent using the internet among online users in the United States as of 3rd quarter 2024, by device",
+    href: "https://www.statista.com/statistics/1454707/internet-time-spent-by-device/",
+    details: "Statista (2025)",
+    supports:
+      "U.S. internet users average 6 hours 40 minutes online per day, about 40% of waking hours.",
+  },
+  {
+    authors: "Reinsel, Gantz & Rydning",
+    title: "The Digitization of the World: From Edge to Core",
+    href: "https://www.seagate.com/files/www-content/our-story/trends/files/dataage-idc-report-final.pdf",
+    details: "IDC white paper, sponsored by Seagate (2018, data refreshed 2020)",
+    supports:
+      "A projected 4,909 digital interactions per connected person per day by 2025.",
+  },
+  {
+    authors: "IDC / Statista",
+    details: "(2024–2025)",
+    supports:
+      "About 402.7 million TB of new data created daily (~147–180 ZB per year).",
+  },
+  {
+    authors: "OpenVault",
+    title: "Average Broadband Usage on Pace for 700 GB/Month in 2024; 1 TB by 2028",
+    href: "https://openvault.com/average-broadband-usage-on-pace-for-700-gb-month-in-2024-1-tb-by-2028/",
+    details: "Broadband Insights, Q4 2023 (2024)",
+    supports: "The average U.S. broadband household uses 641 GB per month.",
+  },
+  {
+    authors: "Song, Qu, Blumm & Barabási",
+    title: "Limits of Predictability in Human Mobility",
+    href: "https://doi.org/10.1126/science.1177170",
+    journal: "Science",
+    details: "327, 1018–1021 (2010)",
+    supports: "A 93% upper bound on the predictability of individual mobility.",
+  },
+  {
+    authors: "Kosinski, Stillwell & Graepel",
+    title:
+      "Private traits and attributes are predictable from digital records of human behavior",
+    href: "https://doi.org/10.1073/pnas.1218772110",
+    journal: "PNAS",
+    details: "110, 5802–5805 (2013)",
+    supports: "Facebook Likes predict sensitive personal traits.",
+  },
+  {
+    authors: "Youyou, Kosinski & Stillwell",
+    title:
+      "Computer-based personality judgments are more accurate than those made by humans",
+    href: "https://doi.org/10.1073/pnas.1418680112",
+    journal: "PNAS",
+    details: "112, 1036–1040 (2015)",
+    supports: "Computer models judge personality better than friends and family.",
+  },
+  {
+    authors: "Mishra et al.",
+    title: "Pre-symptomatic detection of COVID-19 from smartwatch data",
+    href: "https://doi.org/10.1038/s41551-020-00640-6",
+    journal: "Nature Biomedical Engineering",
+    details: "4, 1208–1220 (2020)",
+    supports:
+      "Smartwatches pick up signs of illness before symptoms (Snyder Lab, Stanford).",
+  },
+];
+
+function Cite({ n }: { n: number }) {
+  return (
+    <sup className="ml-0.5 text-[0.65em] leading-none">
+      <a
+        href={`#source-${n}`}
+        aria-label={`Source ${n}`}
+        className="text-brand underline-offset-2 hover:underline"
+      >
+        {n}
+      </a>
+    </sup>
+  );
+}
+
 export default function ManifestoPage() {
   return (
     <main className="flex flex-1 flex-col bg-white px-10 pt-[8vh] pb-24 sm:px-20">
@@ -74,11 +167,14 @@ export default function ManifestoPage() {
           </h2>
           <p className={`mt-5 ${bodyClass}`}>
             The average American now spends roughly 40% of their waking life
-            using a computer. Compounded over an adult lifetime, that is nearly
+            using a computer.
+            <Cite n={1} /> Compounded over an adult lifetime, that is nearly
             two decades of continuous, recorded interaction with machines. By
             2025, the average connected person will generate nearly 5,000
-            discrete digital interactions per day, and humanity as a whole will
+            discrete digital interactions per day,
+            <Cite n={2} /> and humanity as a whole will
             produce around 400 million terabytes of new data every 24 hours.
+            <Cite n={3} />
           </p>
           <p className={`mt-5 ${bodyClass}`}>
             For the first time in history, a person’s behavior is being
@@ -306,6 +402,7 @@ export default function ManifestoPage() {
             you sleep, your commute, your spending categories. This is the
             regime the <Journal>Science</Journal> mobility work measured,
             topping out around 93% predictability.
+            <Cite n={5} />
           </p>
           <p className={`mt-5 ${bodyClass}`}>
             <strong className={leadInClass}>
@@ -354,7 +451,8 @@ export default function ManifestoPage() {
             2010 <Journal>Science</Journal> study, Song, Qu, Blumm, and Barabási
             analyzed the anonymized mobility trajectories of millions of
             mobile-phone users and found a 93% theoretical upper bound on the
-            predictability of an individual’s location — and, strikingly, that
+            predictability of an individual’s location
+            <Cite n={5} /> — and, strikingly, that
             this figure barely varied across people, independent of how far they
             routinely traveled. The intuition that frequent travelers are less
             predictable turned out to be wrong; nearly everyone is about equally
@@ -369,11 +467,13 @@ export default function ManifestoPage() {
             Graepel showed that ordinary Facebook Likes — nothing more — could
             accurately predict sexual orientation, ethnicity, religious and
             political views, intelligence, personality, substance use, and even
-            whether a person’s parents had separated. A 2015 follow-up in{" "}
+            whether a person’s parents had separated.
+            <Cite n={6} /> A 2015 follow-up in{" "}
             <Journal>PNAS</Journal> went further: a model using a person’s Likes
             judged their personality more accurately than their coworkers,
             friends, roommates, and family, and with enough data (around 300
-            Likes) rivaled the accuracy of their own spouse. Machines already
+            Likes) rivaled the accuracy of their own spouse.
+            <Cite n={7} /> Machines already
             read us better than the people closest to us do.
           </p>
           <p className={`mt-5 ${bodyClass}`}>
@@ -385,7 +485,8 @@ export default function ManifestoPage() {
             lab at Stanford, 81% of COVID-19 cases showed detectable
             physiological deviations — in resting heart rate, sleep, and
             activity — at or before symptom onset, some as much as nine days
-            early. The signal that you are getting sick exists in your data
+            early.
+            <Cite n={8} /> The signal that you are getting sick exists in your data
             before it exists in your awareness.
           </p>
         </section>
@@ -394,47 +495,45 @@ export default function ManifestoPage() {
           <h3 id="sources" className={headingClass}>
             Sources
           </h3>
-          <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-ink">
-            <li>
-              U.S. average daily screen time ≈ 7 hours (~40% of waking hours):
-              DataReportal / Statista (2025–2026)
-            </li>
-            <li>
-              ~4,909 digital interactions per person per day by 2025: IDC Data
-              Age projection
-            </li>
-            <li>
-              ~402.7 million TB of new data created daily worldwide (~147–180
-              ZB/year): IDC / Statista (2024–2025)
-            </li>
-            <li>
-              Average U.S. broadband household ≈ 641 GB/month: OpenVault
-              Broadband Insights
-            </li>
-            <li>
-              93% theoretical upper bound on individual mobility predictability:
-              Song, Qu, Blumm &amp; Barabási, “Limits of Predictability in Human
-              Mobility,” <Journal>Science</Journal> 327, 1018–1021 (2010)
-            </li>
-            <li>
-              Facebook Likes predicting sensitive traits: Kosinski, Stillwell
-              &amp; Graepel, “Private traits and attributes are predictable from
-              digital records of human behavior,” <Journal>PNAS</Journal> 110,
-              5802–5805 (2013)
-            </li>
-            <li>
-              Computer models out-judging friends and family on personality:
-              Youyou, Kosinski &amp; Stillwell, “Computer-based personality
-              judgments are more accurate than those made by humans,”{" "}
-              <Journal>PNAS</Journal> (2015)
-            </li>
-            <li>
-              Smartwatch presymptomatic illness detection: Mishra et al. (Snyder
-              Lab, Stanford), “Pre-symptomatic detection of COVID-19 from
-              smartwatch data,” <Journal>Nature Biomedical Engineering</Journal>{" "}
-              (2020)
-            </li>
-          </ul>
+          <ol className="mt-6 space-y-5 text-[15px] leading-relaxed text-ink">
+            {SOURCES.map((source, index) => (
+              <li
+                key={source.supports}
+                id={`source-${index + 1}`}
+                className="flex scroll-mt-24 gap-4"
+              >
+                <span
+                  aria-hidden
+                  className="w-4 shrink-0 text-right text-neutral-500 tabular-nums"
+                >
+                  {index + 1}
+                </span>
+                <div className="min-w-0">
+                  <p>
+                    {source.authors}
+                    {source.title && (
+                      <>
+                        ,{" "}
+                        <a
+                          href={source.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-brand underline-offset-4 hover:underline"
+                        >
+                          “{source.title},”
+                        </a>
+                      </>
+                    )}{" "}
+                    {source.journal && <em>{source.journal}</em>}{" "}
+                    {source.details}
+                  </p>
+                  <p className="mt-0.5 text-sm text-neutral-500">
+                    {source.supports}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
       </article>
     </main>
