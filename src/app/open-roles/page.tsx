@@ -23,9 +23,9 @@ export default function OpenRolesPage() {
             Get hired by the end of the week
           </PageTitle>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink">
-            We have one opening: the first person to sell Mantis. It’s listed
-            under four titles with the same work, requirements, and pay, so
-            apply under the one that sounds like you.
+            We have one opening: the first person to sell Mantis. This position
+            is listed under four titles with the same work, requirements, and
+            pay. Apply under the one that sounds like you.
           </p>
         </div>
 
