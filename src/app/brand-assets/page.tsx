@@ -249,7 +249,8 @@ export default function BrandAssetsPage() {
                 &ldquo;Mantis.&rdquo; It is simple, but meaningful. Viewed from left to right, it symbolizes
                 the convergence of broad, scattered observations into
                 predictable patterns; viewed from top to bottom, it symbolizes
-                the closing gap between prediction and reality.
+                the closing gap between prediction and reality. Its sharpness
+                also matches that of the logo.
               </p>
               <p>
                 Geist Serif is for titles and larger headings. Geist Sans is for
