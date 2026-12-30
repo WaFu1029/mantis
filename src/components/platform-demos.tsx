@@ -52,7 +52,7 @@ export function TimelineDemo({ className }: { className?: string }) {
     <div
       ref={ref}
       role="img"
-      aria-label="Subject Timeline from Mantis Medical. Five events from EDC, lab and imaging for one subject. The lab and imaging work is complete, but a query about a missing onset date is still open after 23 days."
+      aria-label="Subject Timeline from Mantis Medical. Five events from EDC, lab, and imaging for one subject. The lab and imaging work is complete, but a query about a missing onset date is still open after 23 days."
       className={cn(cardClass, "p-5", className)}
     >
       <div className="flex items-start justify-between gap-4">

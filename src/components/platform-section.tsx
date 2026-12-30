@@ -81,7 +81,7 @@ export function PlatformSection() {
         </Panel>
         <Panel
           title="Follow every subject"
-          text="EDC, lab and imaging events share one timeline, so you can see what no single system shows."
+          text="EDC, lab, and imaging events share one timeline, so you can see what no single system shows."
           halo="#f0fe73"
         >
           <TimelineDemo className="relative w-full max-w-[500px]" />
