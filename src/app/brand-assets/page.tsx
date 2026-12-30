@@ -138,6 +138,10 @@ export default function BrandAssetsPage() {
                 Pink (#F4B6E4) and yellow (#F0FE73) are accents. Use them in
                 small amounts, and never for text on off-white.
               </p>
+              <p>
+                This yellow was chosen because it is slightly reminiscent of a
+                praying mantis&rsquo;s arms.
+              </p>
             </div>
             <span className="text-[13px] font-medium text-neutral-500">
               Colors
